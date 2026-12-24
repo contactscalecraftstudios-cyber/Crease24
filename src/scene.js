@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { LIGHTING, STADIUMS } from './data.js';
+import { applyRealTeamPalette, playRealAnim } from './model_loader.js';
 
 export const PITCH_HALF_LEN = 10.06;
 export const STRIKER_STUMP_Z = PITCH_HALF_LEN;
@@ -541,6 +542,9 @@ function createPlayerRig(opts = {}) {
 function applyPlayerProfile(rig, player) {
   if (!player) return;
   const h = player.h || 1.0;
+  if (rig.realModel) {
+    rig.realModel.scale.setScalar(h * 1.0);
+  }
   rig.body.scale.set(0.96 + (h - 1) * 0.35, h, 0.96 + (h - 1) * 0.35);
   if (player.skin) rig.mats.skinMat.color.set(player.skin);
   const num = player.num || 18;
@@ -552,6 +556,10 @@ function applyPlayerProfile(rig, player) {
 }
 
 function updatePlayerColors(rig, team, whites = false) {
+  if (rig.realKit) {
+    applyRealTeamPalette(rig, team, whites);
+    return;
+  }
   if (whites) {
     rig.mats.jerseyMat.color.set('#f8fafc');
     rig.mats.accentMat.color.set(team.jersey);
@@ -1053,6 +1061,9 @@ export class CricketScene {
     if (!fielder) return;
     fielder.diveTimer = 0.72;
     fielder.diveSide = side;
+    if (fielder.realModel) {
+      playRealAnim(fielder, side >= 0 ? 'diveRight' : 'diveLeft', false, 1.35);
+    }
     // Small turf dust burst
     for (let i = 0; i < 8; i++) {
       const m = new THREE.Mesh(
@@ -1251,6 +1262,34 @@ export class CricketScene {
 
   poseStriker(animType = 'idle', p = 0, leftHanded = false, stance = 'orthodox') {
     this.striker.root.scale.x = leftHanded ? -1 : 1;
+    // Drive real 53-bone GLB human skeleton when loaded!
+    if (this.striker.realModel) {
+      if (animType === 'run') {
+        playRealAnim(this.striker, 'sprint', true, 1.15);
+        return;
+      }
+      playRealAnim(this.striker, 'idle', true, 1.0);
+      const b = this.striker.realBones;
+      if (b && animType !== 'idle') {
+        const e = Math.sin(Math.min(p, 1) * Math.PI * 0.9);
+        if (animType === 'backlift') {
+          if (b.upperR) b.upperR.rotation.x = -0.95;
+          if (b.upperL) b.upperL.rotation.x = -0.75;
+        } else if (animType === 'defend') {
+          if (b.upperR) b.upperR.rotation.x = -0.45 - e * 0.5;
+          if (b.spine) b.spine.rotation.x = 0.25 * e;
+        } else if (animType === 'drive') {
+          if (b.upperR) b.upperR.rotation.x = -1.2 * e - 0.3;
+          if (b.upperL) b.upperL.rotation.x = -0.9 * e - 0.2;
+          if (b.spine) b.spine.rotation.y = -0.42 * e;
+        } else if (animType === 'loft' || animType === 'helicopter') {
+          if (b.upperR) b.upperR.rotation.x = -1.85 * e - 0.3;
+          if (b.upperL) b.upperL.rotation.x = -1.55 * e - 0.25;
+          if (b.spine) b.spine.rotation.y = (animType === 'helicopter' ? -0.95 : -0.62) * e;
+        }
+      }
+      return;
+    }
     const { torso, armL, armR, batPivot, legL, legR, body } = this.striker;
     body.position.z = 0;
     if (animType === 'idle') {
@@ -1324,6 +1363,13 @@ export class CricketScene {
     this.striker.root.rotation.y = targetEnd < startEnd ? Math.PI : 0;
     this.nonStriker.root.rotation.y = targetEnd < startEnd ? 0 : Math.PI;
 
+    if (this.striker.realModel) {
+      playRealAnim(this.striker, isSprinting ? 'sprint' : 'idle', true, 1.25);
+    }
+    if (this.nonStriker.realModel) {
+      playRealAnim(this.nonStriker, isSprinting ? 'sprint' : 'idle', true, 1.25);
+    }
+
     const animateRunner = (rig) => {
       if (isSprinting) {
         const s = Math.sin(this.time * 18);
@@ -1344,6 +1390,22 @@ export class CricketScene {
   }
 
   poseBowler(runPhase = 0, bowling = false) {
+    if (this.bowler.realModel) {
+      if (!bowling) {
+        playRealAnim(this.bowler, 'idle', true, 1.0);
+        this.bowler.realModel.position.y = 0;
+        return;
+      }
+      playRealAnim(this.bowler, runPhase > 0.35 ? 'sprint' : 'jog', true, 1.25);
+      if (runPhase > 0.72) {
+        const ap = (runPhase - 0.72) / 0.28;
+        this.bowler.realModel.position.y = Math.sin(ap * Math.PI) * 0.36;
+        if (this.bowler.realBones?.upperR) this.bowler.realBones.upperR.rotation.x = -ap * Math.PI * 1.9;
+      } else {
+        this.bowler.realModel.position.y = 0;
+      }
+      return;
+    }
     const { legL, legR, armL, armR, torso, body } = this.bowler;
     if (!bowling) {
       body.position.y = 0;
@@ -1440,10 +1502,13 @@ export class CricketScene {
     this.time += dt;
     if (this.bannerTex) this.bannerTex.offset.x += dt * 0.036;
 
-    // Step AnimationMixer for any loaded real .glb human models!
+    // Step AnimationMixer for ALL 13 real 53-bone CC0 human athletes!
     if (this.striker.mixer) this.striker.mixer.update(dt);
     if (this.nonStriker.mixer) this.nonStriker.mixer.update(dt);
     if (this.bowler.mixer) this.bowler.mixer.update(dt);
+    if (this.keeper.mixer) this.keeper.mixer.update(dt);
+    if (this.umpire.mixer) this.umpire.mixer.update(dt);
+    for (const f of this.fielders) { if (f.mixer) f.mixer.update(dt); }
 
     // Gentle keeper crouch bob & non-striker backing up idle
     this.keeper.torso.rotation.x = 0.34 + Math.sin(this.time * 4) * 0.03;

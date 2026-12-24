@@ -185,10 +185,11 @@ export class CricketGame {
     this.lastFrame = performance.now();
     this.hudTick = 0;
     this.emitHud();
-    // Auto-load any optional real .glb models placed in ./assets/models/
-    tryLoadBundledRealModels(this.scene3d).then((loaded) => {
+    // Auto-load ALL 13 real 53-bone CC0 human athletes from ./assets/models/!
+    tryLoadBundledRealModels(this.scene3d, this.batTeam, this.bowlTeam, this.config.whites).then((loaded) => {
       if (loaded.length) {
-        this.commentary = `Loaded real 3D model(s): ${loaded.join(', ')}`;
+        this.applySceneTeams();
+        this.commentary = `Loaded ${loaded.join(', ')}!`;
         this.emitHud();
       }
     }).catch(() => {});
