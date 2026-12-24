@@ -42,6 +42,7 @@
             <div class="mini-stat" id="hud-striker">R. Sharma * <span>0 (0)</span></div>
             <div class="mini-stat" id="hud-nonstriker">S. Gill <span>0 (0)</span></div>
             <div class="mini-stat bwl" id="hud-bowler">J. Bumrah <span>0/0 (0.0)</span></div>
+            <div class="mini-stat" id="hud-pship">P'ship <span>0 (0)</span></div>
             <span class="speed-pill hidden" id="hud-speed">142.4 km/h</span>
             <span class="format-pill" id="hud-format">Wankhede • 10 OV</span>
           </div>
@@ -49,6 +50,7 @@
 
         <div class="top-actions interactive">
           <button class="icon-btn accent hidden" id="btn-declare">Declare</button>
+          <button class="icon-btn" id="btn-hawk" title="Hawk-Eye & Partnership">Hawk-Eye</button>
           <button class="icon-btn" id="btn-sim-over" title="Simulate 1 Over">Sim Ov</button>
           <button class="icon-btn" id="btn-voice" title="Voice Commentary">🎙</button>
           <button class="icon-btn" id="btn-cam">Cam</button>
@@ -59,6 +61,7 @@
     </div>
 
     <div class="center-stage">
+      <button class="cutscene-pill interactive hidden" id="hud-cutscene-badge">● LIVE • CROWD CELEBRATION (TAP TO SKIP)</button>
       <div class="replay-indicator hidden" id="hud-replay-badge">● SLOW-MO 3D REPLAY</div>
       <div class="timing-popup hidden" id="hud-timing-popup"></div>
       <div class="manual-run-bar interactive hidden" id="hud-run-bar">
@@ -308,6 +311,12 @@
 
         <!-- CUPS & IPL SHEET -->
         <div id="tab-tour" class="hidden">
+          <div class="field-label" style="color:#f87171">LIVE FEATURED TOURNAMENTS</div>
+          <div class="live-events-strip">
+            <button class="live-event-chip" id="live-evt-bg"><small>● LIVE TEST</small><b>IND vs AUS Border-Gavaskar</b></button>
+            <button class="live-event-chip" id="live-evt-t20"><small>● LIVE T20</small><b>Mega T20 Super League</b></button>
+            <button class="live-event-chip" id="live-evt-leg"><small>● LIVE CLASSIC</small><b>IND '11 vs AUS '03 Final</b></button>
+          </div>
           <div id="tour-active" class="hidden"></div>
           <div id="tour-picker">
             <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
@@ -397,6 +406,30 @@
     </div>
   </div>
 
+  <!-- Hawk-Eye Pitch Map, Beehive & Partnership Circle Modal -->
+  <div class="overlay hidden" id="overlay-hawk">
+    <div class="card" style="text-align:center;max-width:600px;border-color:#38bdf8">
+      <div class="brand-title" style="font-size:21px;color:#38bdf8">BROADCAST HAWK-EYE &amp; PARTNERSHIP</div>
+      <div class="brand-sub" id="hawk-pship-sub">Partnership: 0 runs (0 balls)</div>
+      <div class="hawk-grid">
+        <div>
+          <div class="panel-label">Pitch Map</div>
+          <canvas id="hawk-pitch-canvas" width="160" height="200"></canvas>
+        </div>
+        <div>
+          <div class="panel-label">Stump Beehive</div>
+          <canvas id="hawk-hive-canvas" width="160" height="200"></canvas>
+        </div>
+        <div style="text-align:center">
+          <div class="panel-label">Contribution</div>
+          <canvas id="pship-ring-canvas" width="110" height="110"></canvas>
+          <div id="pship-legend" style="font-size:10px;color:#cbd5e1;margin-top:4px"></div>
+        </div>
+      </div>
+      <button class="primary-btn" id="btn-hawk-close">Back to Match</button>
+    </div>
+  </div>
+
   <!-- In-Match Settings Overlay -->
   <div class="overlay hidden" id="overlay-pause">
     <div class="card" style="text-align:center;max-width:410px">
@@ -444,6 +477,10 @@
           </div>
           <div id="glb-status" style="font-size:10px;color:#94a3b8;margin-top:4px">Or place files in assets/models/ for APK packing.</div>
         </div>
+        <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12)">
+          <div class="field-label" style="color:#a3e635;margin-bottom:3px">Last Over 3D Slow-Mo Replays</div>
+          <div class="replay-list" id="settings-replay-list"><span style="font-size:10px;color:#94a3b8">Bowl a delivery to unlock 3D replays.</span></div>
+        </div>
       </div>
       <button class="primary-btn" id="btn-resume">Resume Match</button>
       <button class="secondary-btn" id="btn-pause-menu">Quit to Hub</button>
@@ -453,7 +490,7 @@
   <script type="module">
     import { TEAMS, INTERNATIONAL_TEAMS, STADIUMS, TOURNAMENTS, SHOT_DIRS, FIELD_PRESETS } from './src/data.js';
     import { getUpgradeCost } from './src/career.js';
-    import { drawFieldRadar, drawWagonWheel } from './src/scene.js';
+    import { drawFieldRadar, drawWagonWheel, drawHawkEyePitch, drawHawkEyeBeehive, drawPartnershipRing } from './src/scene.js';
     import { CricketGame } from './src/game.js';
 
     const $ = (id) => document.getElementById(id);
@@ -608,10 +645,35 @@
       $('overlay-menu').classList.toggle('hidden', s.phase !== 'menu');
       $('overlay-toss').classList.toggle('hidden', s.phase !== 'toss');
       $('overlay-summary').classList.toggle('hidden', s.phase !== 'innings_break' && s.phase !== 'result');
-      $('overlay-pause').classList.toggle('hidden', !s.paused || !!s.adModal || !!s.drsModal);
+      $('overlay-pause').classList.toggle('hidden', !s.paused || !!s.adModal || !!s.drsModal || !!s.hawkModalOpen);
       $('overlay-ad').classList.toggle('hidden', !s.adModal);
       $('overlay-drs').classList.toggle('hidden', !s.drsModal);
+      $('overlay-hawk').classList.toggle('hidden', !s.hawkModalOpen);
       $('hud').classList.toggle('hidden', s.phase === 'menu' || s.phase === 'toss');
+      $('hud-pship').innerHTML = `P'ship <span>${s.partnership.runs} (${s.partnership.balls})</span>`;
+
+      const cb = $('hud-cutscene-badge');
+      cb.classList.toggle('hidden', !s.cutscene);
+      if (s.cutscene === 'crowd') cb.textContent = '● LIVE • CROWD VIEW (TAP TO SKIP)';
+      else if (s.cutscene === 'commbox') cb.textContent = '● ON AIR • COMMENTARY BOX (TAP TO SKIP)';
+
+      // Render Last Over Replay list inside Settings!
+      const rl = $('settings-replay-list');
+      if (s.overReplays && s.overReplays.length) {
+        rl.innerHTML = s.overReplays.map((r) => `<button class="replay-item-btn" data-ovrep="${r.idx}">${r.ballNum} • <span style="color:${r.color}">${r.label}</span> (${r.speed} km/h)</button>`).join('');
+        rl.querySelectorAll('[data-ovrep]').forEach((b) => b.addEventListener('click', () => game.playOverReplay(Number(b.dataset.ovrep))));
+      } else {
+        rl.innerHTML = '<span style="font-size:10px;color:#94a3b8">Bowl a delivery to unlock 3D replays.</span>';
+      }
+
+      // Render Hawk-Eye Pitch Map, Beehive & Partnership ring when open!
+      if (s.hawkModalOpen) {
+        $('hawk-pship-sub').textContent = `Partnership: ${s.partnership.runs} runs (${s.partnership.balls} balls) • ${s.hawkBalls.length} balls tracked`;
+        drawHawkEyePitch($('hawk-pitch-canvas').getContext('2d'), 160, 200, s.hawkBalls);
+        drawHawkEyeBeehive($('hawk-hive-canvas').getContext('2d'), 160, 200, s.hawkBalls);
+        drawPartnershipRing($('pship-ring-canvas').getContext('2d'), 110, s.partnership.p1Runs, s.partnership.p2Runs);
+        $('pship-legend').innerHTML = `<span style="color:#a3e635">●</span> ${s.partnership.p1Name}: <b>${s.partnership.p1Runs}</b><br/><span style="color:#38bdf8">●</span> ${s.partnership.p2Name}: <b>${s.partnership.p2Runs}</b>`;
+      }
 
       // Swap hero backdrop live for Day/Test vs Night!
       $('hero-bg').classList.toggle('day', s.config.lighting === 'day' || s.config.isTest);
@@ -670,9 +732,11 @@
         uc.stroke();
       }
 
+      // Show Manual Run Bar INSTANTLY right after bat hits ball (even on DEFEND!)
       const rb = $('hud-run-bar');
-      rb.classList.toggle('hidden', !s.manualRunActive);
-      if (s.manualRunActive) {
+      const showRun = s.manualRunActive || s.manualRunHint;
+      rb.classList.toggle('hidden', !showRun);
+      if (showRun) {
         rb.className = `manual-run-bar interactive call-${s.runCall}`;
         const b = $('run-call-badge');
         if (s.isRunningNow) { b.textContent = `RUNNING FOR #${s.manualRunsTaken + 1}... (${Math.round(s.runProgress * 100)}%)`; b.style.color = '#38bdf8'; }
@@ -816,6 +880,12 @@
       else game.openToss();
     });
     $('btn-sum-menu').addEventListener('click', () => game.goMenu());
+    $('btn-hawk').addEventListener('click', () => game.toggleHawkModal(true));
+    $('btn-hawk-close').addEventListener('click', () => game.toggleHawkModal(false));
+    $('hud-cutscene-badge').addEventListener('click', () => game.skipCutscene());
+    $('live-evt-bg').addEventListener('click', () => { game.setConfig({ mode: 'quick', userTeamId: 'IND', oppTeamId: 'AUS', isTest: true, stadium: 'mcg', lighting: 'day' }); $('hub-sheet').classList.add('hidden'); game.openToss(); });
+    $('live-evt-t20').addEventListener('click', () => { game.startNewTournament('t20_wc', 'IND', 10); });
+    $('live-evt-leg').addEventListener('click', () => { game.setConfig({ mode: 'quick', userTeamId: 'IND11', oppTeamId: 'AUS03', isTest: false, overs: 10, stadium: 'wankhede', lighting: 'night' }); $('hub-sheet').classList.add('hidden'); game.openToss(); });
     $('btn-declare').addEventListener('click', () => game.declareInnings());
     $('btn-sim-over').addEventListener('click', () => game.simOneOver());
     $('btn-voice').addEventListener('click', () => game.toggleVoice());

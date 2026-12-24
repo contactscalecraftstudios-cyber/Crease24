@@ -1,4 +1,4 @@
-const CACHE = 'crease24-v7';
+const CACHE = 'crease24-v8';
 const ASSETS = [
   './',
   './index.html',
