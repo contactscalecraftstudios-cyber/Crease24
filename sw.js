@@ -1,4 +1,4 @@
-const CACHE = 'crease24-v5';
+const CACHE = 'crease24-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './src/data.js',
   './src/career.js',
   './src/audio.js',
+  './src/model_loader.js',
   './src/scene.js',
   './src/game.js'
 ];

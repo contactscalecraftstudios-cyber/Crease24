@@ -11,7 +11,8 @@
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
     }
   </script>
@@ -378,7 +379,16 @@
           <button class="seg-btn" data-pcam="stump">Stump</button>
           <button class="seg-btn" data-pcam="birdseye">Sky</button>
         </div>
-        <label class="toggle-row" style="margin-top:8px"><span>🎙 Spoken Voice Commentary</span><input type="checkbox" id="chk-voice" /></label>
+        <label class="toggle-row" style="margin-top:8px"><span>🎙 Spoken Voice Commentary (TTS)</span><input type="checkbox" id="chk-voice" /></label>
+        <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(15,28,54,0.85);border:1px dashed rgba(56,189,248,0.45);text-align:left">
+          <div class="field-label" style="margin-bottom:5px;color:#38bdf8">Load Real 3D Model (.GLB / Mixamo)</div>
+          <div class="seg-row">
+            <label class="seg-btn" style="text-align:center;cursor:pointer">Batter .glb<input type="file" id="glb-batter" accept=".glb,.gltf" style="display:none" /></label>
+            <label class="seg-btn" style="text-align:center;cursor:pointer">Bowler .glb<input type="file" id="glb-bowler" accept=".glb,.gltf" style="display:none" /></label>
+            <label class="seg-btn" style="text-align:center;cursor:pointer">Stadium .glb<input type="file" id="glb-stadium" accept=".glb,.gltf" style="display:none" /></label>
+          </div>
+          <div id="glb-status" style="font-size:10px;color:#94a3b8;margin-top:4px">Or commit files to assets/models/ for permanent APK packing.</div>
+        </div>
       </div>
       <button class="primary-btn" id="btn-resume">Resume Match</button>
       <button class="secondary-btn" id="btn-pause-menu">Quit to Hub</button>
@@ -787,6 +797,15 @@
     $('btn-drs-close').addEventListener('click', () => game.closeDrs());
     $('btn-run-extra').addEventListener('click', () => game.requestRun());
     $('btn-run-stop').addEventListener('click', () => game.stopAndHoldCrease());
+    [['glb-batter', 'batter'], ['glb-bowler', 'bowler'], ['glb-stadium', 'stadium']].forEach(([id, slot]) => {
+      $(id).addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        $('glb-status').textContent = `Loading ${f.name}...`;
+        const res = await game.importLocalGlb(f, slot);
+        $('glb-status').textContent = res.ok ? `Loaded ${f.name} (${res.clips} anims)!` : `Failed to load ${f.name}.`;
+      });
+    });
 
     $('btn-play').addEventListener('click', () => { game.setConfig({ mode: 'quick' }); game.openToss(); });
     $('btn-heads').addEventListener('click', () => game.flipToss('heads'));
