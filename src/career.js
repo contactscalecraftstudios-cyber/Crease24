@@ -3,6 +3,7 @@
 import {
   INTERNATIONAL_TEAMS,
   IPL_TEAMS,
+  LEGENDS_TEAMS,
   TOURNAMENTS,
   CAREER_TIERS,
   STADIUMS
@@ -26,13 +27,17 @@ export function saveCareer(c) {
   } catch {}
 }
 
-export function createCareer({ name, role = 'AR', batHand = 'RHB', jerseyNum = 18, teamId = 'IND' }) {
+export function createCareer({ name, role = 'AR', batHand = 'RHB', stance = 'orthodox', jerseyNum = 18, teamId = 'IND' }) {
   const c = {
     name: (name || 'Rising Star').trim().slice(0, 18),
     role, // BAT | AR | BWL
     batHand, // RHB | LHB
+    stance, // orthodox | aggressive | power | tall
     jerseyNum: Math.min(99, Math.max(1, Number(jerseyNum) || 18)),
     teamId,
+    myPlayerOnly: true, // WCC3-style: play only your player's balls!
+    allowBowlOverride: true, // Let even specialist batters/keepers bowl whenever you want!
+    photoDataUrl: null, // Optional user-picked gallery portrait
     xp: 0,
     coins: 250,
     matches: 0,
@@ -48,13 +53,20 @@ export function createCareer({ name, role = 'AR', batHand = 'RHB', jerseyNum = 1
     skills: {
       timing: 65,
       power: 62,
-      bowling: role === 'BWL' ? 74 : role === 'AR' ? 68 : 45,
+      bowling: role === 'BWL' ? 74 : role === 'AR' ? 68 : 54,
       fielding: 64,
       stamina: 66
     }
   };
   saveCareer(c);
   return c;
+}
+
+export function updateCareerPrefs(career, patch) {
+  if (!career) return null;
+  Object.assign(career, patch);
+  saveCareer(career);
+  return career;
 }
 
 export function getCareerTier(career) {
@@ -125,6 +137,7 @@ export function createTournament(tourId, userTeamId, oversChoice) {
   const cfg = TOURNAMENTS[tourId] || TOURNAMENTS.ipl;
   const pool =
     cfg.pool === 'ipl' ? IPL_TEAMS :
+    cfg.pool === 'legends' ? LEGENDS_TEAMS :
     cfg.pool === 'asia' ? INTERNATIONAL_TEAMS.filter((t) => ['IND', 'PAK', 'SL', 'BAN', 'AFG'].includes(t.id)) :
     INTERNATIONAL_TEAMS;
 

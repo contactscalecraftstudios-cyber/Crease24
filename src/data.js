@@ -334,7 +334,112 @@ export const IPL_TEAMS = [
   }
 ];
 
-export const TEAMS = [...INTERNATIONAL_TEAMS, ...IPL_TEAMS];
+export const LEGENDS_TEAMS = [
+  {
+    id: 'IND11', name: "India '11 Legends", short: 'IND11', group: 'legends',
+    jersey: '#0284c7', accent: '#f97316', helmet: '#1e3a8a', pants: '#0369a1', pads: '#e0f2fe', flag: '🏆',
+    players: [
+      { name: 'V. Sehwag', role: 'BAT', bat: 95, bowl: 48, type: 'spin-off', stance: 'aggressive', h: 0.96, skin: '#b97e54', num: 44 },
+      { name: 'S. Tendulkar', role: 'BAT', bat: 99, bowl: 56, type: 'spin-leg', stance: 'orthodox', h: 0.92, skin: '#c48a5f', num: 10 },
+      { name: 'G. Gambhir', role: 'BAT', bat: 91, bowl: 18, stance: 'orthodox', h: 0.95, skin: '#cc966d', num: 5 },
+      { name: 'V. Kohli (11)', role: 'BAT', bat: 94, bowl: 34, type: 'fast', stance: 'orthodox', h: 0.98, skin: '#c68d64', num: 18 },
+      { name: 'Y. Singh', role: 'AR', bat: 93, bowl: 78, type: 'spin-off', stance: 'power', h: 1.04, skin: '#ca9268', num: 12 },
+      { name: 'M.S. Dhoni', role: 'WK', bat: 96, bowl: 32, type: 'fast', stance: 'power', h: 1.0, skin: '#b57b52', num: 7 },
+      { name: 'S. Raina', role: 'AR', bat: 88, bowl: 64, type: 'spin-off', stance: 'aggressive', h: 0.96, skin: '#c48a60', num: 3 },
+      { name: 'H. Singh', role: 'BWL', bat: 52, bowl: 92, type: 'spin-off', stance: 'orthodox', h: 1.01, skin: '#c99167', num: 3 },
+      { name: 'Z. Khan', role: 'BWL', bat: 38, bowl: 95, type: 'fast', stance: 'tall', h: 1.04, skin: '#bd845a', num: 34 },
+      { name: 'M. Patel', role: 'BWL', bat: 26, bowl: 87, type: 'fast', stance: 'tall', h: 1.07, skin: '#b37950', num: 13 },
+      { name: 'S. Sreesanth', role: 'BWL', bat: 28, bowl: 88, type: 'fast', stance: 'orthodox', h: 1.02, skin: '#ad724a', num: 36 }
+    ]
+  },
+  {
+    id: 'AUS03', name: "Australia '03 Kings", short: 'AUS03', group: 'legends',
+    jersey: '#facc15', accent: '#15803d', helmet: '#14532d', pants: '#166534', pads: '#fef9c3', flag: '👑',
+    players: [
+      { name: 'A. Gilchrist', role: 'WK', bat: 96, bowl: 15, stance: 'aggressive', h: 1.03, skin: '#ecc3a1', num: 18 },
+      { name: 'M. Hayden', role: 'BAT', bat: 95, bowl: 18, stance: 'power', h: 1.09, skin: '#eac09d', num: 28 },
+      { name: 'R. Ponting', role: 'BAT', bat: 98, bowl: 28, stance: 'orthodox', h: 0.99, skin: '#e8bd9a', num: 14 },
+      { name: 'D. Martyn', role: 'BAT', bat: 91, bowl: 30, stance: 'orthodox', h: 1.01, skin: '#e7be9c', num: 30 },
+      { name: 'A. Symonds', role: 'AR', bat: 90, bowl: 80, type: 'fast', stance: 'power', h: 1.06, skin: '#9d6844', num: 63 },
+      { name: 'M. Bevan', role: 'BAT', bat: 92, bowl: 45, stance: 'orthodox', h: 1.0, skin: '#ecc4a4', num: 12 },
+      { name: 'S. Warne', role: 'BWL', bat: 56, bowl: 99, type: 'spin-leg', stance: 'orthodox', h: 1.01, skin: '#eec5a2', num: 23 },
+      { name: 'B. Lee', role: 'BWL', bat: 48, bowl: 96, type: 'fast', stance: 'tall', h: 1.05, skin: '#efc9a8', num: 58 },
+      { name: 'G. McGrath', role: 'BWL', bat: 24, bowl: 98, type: 'fast', stance: 'tall', h: 1.12, skin: '#edc4a1', num: 11 },
+      { name: 'J. Gillespie', role: 'BWL', bat: 34, bowl: 92, type: 'fast', stance: 'tall', h: 1.08, skin: '#ddb08b', num: 4 },
+      { name: 'B. Hogg', role: 'BWL', bat: 36, bowl: 89, type: 'spin-leg', stance: 'orthodox', h: 0.99, skin: '#ecc3a1', num: 31 }
+    ]
+  },
+  {
+    id: 'WI80', name: "Windies '83 Kings", short: 'WI83', group: 'legends',
+    jersey: '#7f1d1d', accent: '#facc15', helmet: '#450a0a', pants: '#f1f5f9', pads: '#f8fafc', flag: '🔥',
+    players: [
+      { name: 'G. Greenidge', role: 'BAT', bat: 95, bowl: 18, stance: 'power', h: 1.01, skin: '#5c3b24', num: 1 },
+      { name: 'D. Haynes', role: 'BAT', bat: 93, bowl: 15, stance: 'orthodox', h: 1.02, skin: '#593922', num: 2 },
+      { name: 'V. Richards', role: 'BAT', bat: 99, bowl: 52, type: 'spin-off', stance: 'aggressive', h: 1.0, skin: '#4f311d', num: 4 },
+      { name: 'C. Lloyd', role: 'BAT', bat: 94, bowl: 28, stance: 'tall', h: 1.08, skin: '#553520', num: 6 },
+      { name: 'L. Gomes', role: 'BAT', bat: 88, bowl: 48, stance: 'orthodox', h: 1.01, skin: '#8c613e', num: 9 },
+      { name: 'J. Dujon', role: 'WK', bat: 85, bowl: 15, stance: 'orthodox', h: 0.99, skin: '#6e492e', num: 12 },
+      { name: 'M. Marshall', role: 'BWL', bat: 56, bowl: 99, type: 'fast', stance: 'orthodox', h: 1.01, skin: '#4c2f1b', num: 7 },
+      { name: 'M. Holding', role: 'BWL', bat: 42, bowl: 97, type: 'fast', stance: 'tall', h: 1.1, skin: '#573722', num: 15 },
+      { name: 'J. Garner', role: 'BWL', bat: 34, bowl: 98, type: 'fast', stance: 'tall', h: 1.15, skin: '#4a2e1a', num: 22 },
+      { name: 'A. Roberts', role: 'BWL', bat: 32, bowl: 95, type: 'fast', stance: 'tall', h: 1.05, skin: '#52331e', num: 19 },
+      { name: 'C. Croft', role: 'BWL', bat: 28, bowl: 92, type: 'fast', stance: 'tall', h: 1.07, skin: '#4d301c', num: 21 }
+    ]
+  },
+  {
+    id: 'PAK92', name: "Pakistan '92 Heroes", short: 'PAK92', group: 'legends',
+    jersey: '#16a34a', accent: '#a3e635', helmet: '#14532d', pants: '#15803d', pads: '#ecfccb', flag: '⭐',
+    players: [
+      { name: 'R. Raja', role: 'BAT', bat: 89, bowl: 20, stance: 'orthodox', h: 1.01, skin: '#ca936b', num: 8 },
+      { name: 'A. Sohail', role: 'AR', bat: 88, bowl: 64, type: 'spin-off', stance: 'aggressive', h: 0.99, skin: '#c48d65', num: 15 },
+      { name: 'J. Miandad', role: 'BAT', bat: 96, bowl: 22, stance: 'orthodox', h: 0.95, skin: '#c78f66', num: 10 },
+      { name: 'Inzamam', role: 'BAT', bat: 95, bowl: 18, stance: 'power', h: 1.07, skin: '#cb956d', num: 8 },
+      { name: 'I. Khan', role: 'AR', bat: 92, bowl: 96, type: 'fast', stance: 'tall', h: 1.04, skin: '#d19d76', num: 1 },
+      { name: 'S. Malik', role: 'BAT', bat: 90, bowl: 30, stance: 'orthodox', h: 0.99, skin: '#c28a61', num: 14 },
+      { name: 'M. Khan', role: 'WK', bat: 83, bowl: 15, stance: 'aggressive', h: 0.96, skin: '#bc835a', num: 9 },
+      { name: 'W. Akram', role: 'BWL', bat: 68, bowl: 99, type: 'fast', stance: 'tall', h: 1.05, skin: '#c38b62', num: 3 },
+      { name: 'W. Younis', role: 'BWL', bat: 38, bowl: 97, type: 'fast', stance: 'orthodox', h: 1.02, skin: '#be855c', num: 99 },
+      { name: 'M. Ahmed', role: 'BWL', bat: 34, bowl: 94, type: 'spin-leg', stance: 'orthodox', h: 0.95, skin: '#b97e54', num: 17 },
+      { name: 'A. Javed', role: 'BWL', bat: 26, bowl: 88, type: 'fast', stance: 'tall', h: 1.06, skin: '#c58e66', num: 22 }
+    ]
+  },
+  {
+    id: 'ENG05', name: "England '05 Legends", short: 'ENG05', group: 'legends',
+    jersey: '#1e3a8a', accent: '#dc2626', helmet: '#172554', pants: '#f8fafc', pads: '#f8fafc', flag: '🛡️',
+    players: [
+      { name: 'M. Trescothick', role: 'BAT', bat: 92, bowl: 24, stance: 'power', h: 1.05, skin: '#ebc2a2', num: 12 },
+      { name: 'A. Strauss', role: 'BAT', bat: 90, bowl: 15, stance: 'orthodox', h: 1.02, skin: '#edc5a5', num: 14 },
+      { name: 'M. Vaughan', role: 'BAT', bat: 93, bowl: 38, stance: 'orthodox', h: 1.03, skin: '#ebc2a2', num: 21 },
+      { name: 'K. Pietersen', role: 'BAT', bat: 96, bowl: 38, stance: 'aggressive', h: 1.09, skin: '#efc8aa', num: 24 },
+      { name: 'A. Flintoff', role: 'AR', bat: 91, bowl: 94, type: 'fast', stance: 'power', h: 1.11, skin: '#ecc3a2', num: 11 },
+      { name: 'P. Collingwood', role: 'AR', bat: 86, bowl: 68, type: 'fast', stance: 'orthodox', h: 1.01, skin: '#ebc2a1', num: 5 },
+      { name: 'G. Jones', role: 'WK', bat: 80, bowl: 15, stance: 'orthodox', h: 1.0, skin: '#eac09e', num: 19 },
+      { name: 'A. Giles', role: 'BWL', bat: 48, bowl: 87, type: 'spin-off', stance: 'tall', h: 1.08, skin: '#ebc2a2', num: 8 },
+      { name: 'S. Harmison', role: 'BWL', bat: 26, bowl: 93, type: 'fast', stance: 'tall', h: 1.12, skin: '#edc5a5', num: 37 },
+      { name: 'M. Hoggard', role: 'BWL', bat: 28, bowl: 90, type: 'fast', stance: 'tall', h: 1.05, skin: '#ecc3a3', num: 2 },
+      { name: 'S. Jones', role: 'BWL', bat: 24, bowl: 92, type: 'fast', stance: 'tall', h: 1.06, skin: '#ebc2a2', num: 3 }
+    ]
+  },
+  {
+    id: 'SA99', name: "S. Africa '99 Icons", short: 'SA99', group: 'legends',
+    jersey: '#15803d', accent: '#facc15', helmet: '#14532d', pants: '#166534', pads: '#fef08a', flag: '💎',
+    players: [
+      { name: 'G. Kirsten', role: 'BAT', bat: 93, bowl: 18, stance: 'orthodox', h: 0.99, skin: '#ecc3a1', num: 12 },
+      { name: 'H. Gibbs', role: 'BAT', bat: 92, bowl: 18, stance: 'aggressive', h: 0.98, skin: '#a97550', num: 1 },
+      { name: 'J. Kallis', role: 'AR', bat: 98, bowl: 92, type: 'fast', stance: 'orthodox', h: 1.02, skin: '#e8bd9c', num: 3 },
+      { name: 'H. Cronje', role: 'AR', bat: 88, bowl: 72, type: 'fast', stance: 'orthodox', h: 1.05, skin: '#eac09e', num: 5 },
+      { name: 'J. Rhodes', role: 'BAT', bat: 89, bowl: 15, stance: 'aggressive', h: 0.95, skin: '#ecc4a3', num: 8 },
+      { name: 'L. Klusener', role: 'AR', bat: 94, bowl: 90, type: 'fast', stance: 'power', h: 1.03, skin: '#e9bf9e', num: 69 },
+      { name: 'M. Boucher', role: 'WK', bat: 86, bowl: 15, stance: 'orthodox', h: 0.97, skin: '#ecc3a2', num: 9 },
+      { name: 'S. Pollock', role: 'AR', bat: 78, bowl: 95, type: 'fast', stance: 'tall', h: 1.06, skin: '#eec6a6', num: 7 },
+      { name: 'A. Donald', role: 'BWL', bat: 26, bowl: 97, type: 'fast', stance: 'tall', h: 1.07, skin: '#edc5a5', num: 10 },
+      { name: 'N. Boje', role: 'BWL', bat: 44, bowl: 84, type: 'spin-off', stance: 'orthodox', h: 1.01, skin: '#ecc3a1', num: 14 },
+      { name: 'M. Ntini', role: 'BWL', bat: 24, bowl: 90, type: 'fast', stance: 'tall', h: 1.05, skin: '#54341e', num: 16 }
+    ]
+  }
+];
+
+export const TEAMS = [...INTERNATIONAL_TEAMS, ...IPL_TEAMS, ...LEGENDS_TEAMS];
 
 export const STADIUMS = {
   wankhede: {
@@ -538,6 +643,19 @@ export const TOURNAMENTS = {
     isTest: true,
     stadiums: ['lords', 'mcg', 'wankhede', 'eden'],
     teamsCount: 2
+  },
+  legends_cup: {
+    id: 'legends_cup',
+    name: 'Legends Classic Cup',
+    badge: '🏛️',
+    desc: "IND '11, AUS '03, WI '83, PAK '92 & Icons!",
+    defaultOvers: 20,
+    allowedOvers: [10, 20, 50],
+    pool: 'legends',
+    ballColor: 'white',
+    whites: false,
+    stadiums: ['lords', 'mcg', 'eden', 'wankhede'],
+    teamsCount: 6
   }
 };
 

@@ -257,6 +257,21 @@ function makeGlowTexture(colorHex = '#fff6d6') {
   return new THREE.CanvasTexture(c);
 }
 
+function createJerseyNumberTexture(num) {
+  const c = document.createElement('canvas');
+  c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 128, 128);
+  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.font = '900 72px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(String(num || 18), 64, 68);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 // Anatomical, smooth broadcast-realistic cricketer rig
 function createPlayerRig(opts = {}) {
   const {
@@ -268,13 +283,14 @@ function createPlayerRig(opts = {}) {
   const body = new THREE.Group();
   root.add(body);
 
-  const skinMat = new THREE.MeshStandardMaterial({ color: '#c88d61', roughness: 0.58 });
+  const skinMat = new THREE.MeshStandardMaterial({ color: '#c88d61', roughness: 0.54 });
   const jerseyMat = new THREE.MeshStandardMaterial({ color: jersey, roughness: 0.62 });
   const accentMat = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.45 });
   const pantsMat = new THREE.MeshStandardMaterial({ color: pants, roughness: 0.68 });
-  const helmetMat = new THREE.MeshStandardMaterial({ color: helmet, roughness: 0.28, metalness: 0.28 });
+  const helmetMat = new THREE.MeshStandardMaterial({ color: helmet, roughness: 0.25, metalness: 0.3 });
   const padMat = new THREE.MeshStandardMaterial({ color: pads, roughness: 0.52 });
   const shoeMat = new THREE.MeshStandardMaterial({ color: '#f1f5f9', roughness: 0.42 });
+  const numMat = new THREE.MeshBasicMaterial({ map: createJerseyNumberTexture(18), transparent: true, opacity: 0.85, depthWrite: false });
 
   // Ground shadow blob
   const shadow = new THREE.Mesh(
@@ -355,6 +371,12 @@ function createPlayerRig(opts = {}) {
   const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.105, 0.06, 12), accentMat);
   collar.position.y = 0.31;
   torso.add(collar);
+
+  // Back jersey number decal (visible from behind batsman camera!)
+  const numPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.24), numMat);
+  numPlane.position.set(0, 0.03, -0.172);
+  numPlane.rotation.y = Math.PI;
+  torso.add(numPlane);
 
   // Neck + sculpted head + helmet/cap
   const head = new THREE.Group();
@@ -469,8 +491,22 @@ function createPlayerRig(opts = {}) {
 
   return {
     root, body, torso, head, legL, legR, armL, armR, batPivot,
-    mats: { jerseyMat, accentMat, helmetMat, pantsMat, padMat }
+    mats: { jerseyMat, accentMat, helmetMat, pantsMat, padMat, skinMat, numMat },
+    diveTimer: 0, diveSide: 1, lastNum: 18
   };
+}
+
+function applyPlayerProfile(rig, player) {
+  if (!player) return;
+  const h = player.h || 1.0;
+  rig.body.scale.set(0.96 + (h - 1) * 0.35, h, 0.96 + (h - 1) * 0.35);
+  if (player.skin) rig.mats.skinMat.color.set(player.skin);
+  const num = player.num || 18;
+  if (rig.lastNum !== num) {
+    rig.lastNum = num;
+    rig.mats.numMat.map = createJerseyNumberTexture(num);
+    rig.mats.numMat.needsUpdate = true;
+  }
 }
 
 function updatePlayerColors(rig, team, whites = false) {
@@ -666,6 +702,26 @@ export class CricketScene {
     fascia.rotation.x = Math.PI / 2;
     fascia.position.y = roofY - 0.3;
     this.stadiumGroup.add(fascia);
+
+    // Subtle city skyline silhouettes outside stadium roof for real-world depth!
+    const cityMat = new THREE.MeshBasicMaterial({ color: '#081226', transparent: true, opacity: 0.72 });
+    for (let i = 0; i < 24; i++) {
+      const ang = (i / 24) * Math.PI * 2;
+      const bw = 12 + Math.random() * 14;
+      const bh = 22 + Math.random() * 44;
+      const bldg = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bw * 0.8), cityMat);
+      bldg.position.set(Math.cos(ang) * (R + 68), bh / 2, Math.sin(ang) * (R + 68));
+      bldg.lookAt(0, bh / 2, 0);
+      this.stadiumGroup.add(bldg);
+    }
+
+    // Elevated glass broadcast press box / commentary gantry
+    const pressBox = new THREE.Mesh(
+      new THREE.BoxGeometry(26, 4.5, 4.2),
+      new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.6, roughness: 0.25, emissive: '#1e3a8a', emissiveIntensity: 0.35 })
+    );
+    pressBox.position.set(0, roofY - 4.5, R + 21);
+    this.stadiumGroup.add(pressBox);
 
     // Lord's iconic cream heritage pavilion facade behind striker sightscreen
     if (stad.style === 'pavilion') {
@@ -875,6 +931,64 @@ export class CricketScene {
     this.pitchMarkerInner = inner;
     this.pitchMarker.position.set(0.25, 0.045, 5.2);
     this.scene.add(this.pitchMarker);
+
+    // DRS Hawk-Eye 3D Ball Tracking projection group
+    this.drsGroup = new THREE.Group();
+    this.drsGroup.visible = false;
+    this.scene.add(this.drsGroup);
+  }
+
+  showDrsVisual(pitchPt, hitPt, stumpPt, hitting = false) {
+    while (this.drsGroup.children.length) this.drsGroup.remove(this.drsGroup.children[0]);
+    const color = hitting ? '#ef4444' : '#22c55e';
+    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.72 });
+
+    // Glowing pitching mat marker
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.30, 24), mat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(pitchPt.x, 0.05, pitchPt.z);
+    this.drsGroup.add(ring);
+
+    // Trajectory tube from bounce -> impact -> stumps
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(pitchPt.x, 0.08, pitchPt.z),
+      new THREE.Vector3(hitPt.x, Math.max(0.22, hitPt.y), hitPt.z),
+      new THREE.Vector3(stumpPt.x, Math.max(0.2, stumpPt.y), stumpPt.z)
+    ]);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.075, 8, false), mat);
+    this.drsGroup.add(tube);
+
+    const hitBall = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), new THREE.MeshBasicMaterial({ color: '#facc15' }));
+    hitBall.position.set(hitPt.x, Math.max(0.2, hitPt.y), hitPt.z);
+    this.drsGroup.add(hitBall);
+
+    this.drsGroup.visible = true;
+  }
+
+  clearDrsVisual() {
+    this.drsGroup.visible = false;
+  }
+
+  applyPlayerVisuals(strikerObj, nonStrikerObj, bowlerObj) {
+    applyPlayerProfile(this.striker, strikerObj);
+    applyPlayerProfile(this.nonStriker, nonStrikerObj);
+    applyPlayerProfile(this.bowler, bowlerObj);
+  }
+
+  triggerFielderDive(fielder, side = 1) {
+    if (!fielder) return;
+    fielder.diveTimer = 0.72;
+    fielder.diveSide = side;
+    // Small turf dust burst
+    for (let i = 0; i < 8; i++) {
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.12, 5, 5),
+        new THREE.MeshBasicMaterial({ color: '#c8a978', transparent: true, opacity: 0.7 })
+      );
+      m.position.copy(fielder.root.position).add(new THREE.Vector3((Math.random() - 0.5) * 0.6, 0.15, (Math.random() - 0.5) * 0.6));
+      this.scene.add(m);
+      this.particles.push({ mesh: m, vel: new THREE.Vector3((Math.random() - 0.5) * 3, 1.8 + Math.random(), (Math.random() - 0.5) * 3), life: 0.45 });
+    }
   }
 
   setBallColor(mode = 'white') {
@@ -1058,17 +1172,27 @@ export class CricketScene {
     this.ballShadow.scale.set(s, s, 1);
   }
 
-  poseStriker(animType = 'idle', p = 0, leftHanded = false) {
+  poseStriker(animType = 'idle', p = 0, leftHanded = false, stance = 'orthodox') {
     this.striker.root.scale.x = leftHanded ? -1 : 1;
     const { torso, armL, armR, batPivot, legL, legR } = this.striker;
     if (animType === 'idle') {
-      const tap = Math.sin(this.time * 5.0) * 0.055;
-      torso.rotation.set(0.18, 0.05, 0);
-      armL.rotation.set(-0.62, 0.18, 0.25);
-      armR.rotation.set(-0.68 + tap, -0.15, -0.18);
-      batPivot.rotation.set(0.55 + tap, 0.1, 0);
-      legL.rotation.set(0.07, 0, -0.07);
-      legR.rotation.set(-0.08, 0, 0.07);
+      const breathe = Math.sin(this.time * 2.4) * 0.025;
+      const tap = Math.sin(this.time * 4.8) * 0.05;
+      const crouch = stance === 'aggressive' ? 0.28 : stance === 'tall' ? 0.1 : 0.19;
+      const openRot = stance === 'aggressive' ? 0.22 : stance === 'power' ? -0.1 : 0.05;
+      torso.rotation.set(crouch + breathe, openRot, 0);
+      armL.rotation.set(-0.62 - (stance === 'power' ? 0.15 : 0), 0.18, 0.25);
+      armR.rotation.set(-0.68 + tap - (stance === 'power' ? 0.18 : 0), -0.15, -0.18);
+      batPivot.rotation.set((stance === 'power' ? 0.85 : 0.55) + tap, 0.1, 0);
+      legL.rotation.set(0.08 + breathe * 0.5, 0, -0.09);
+      legR.rotation.set(-0.08, 0, 0.09);
+      return;
+    }
+    if (animType === 'run') {
+      const s = Math.sin(this.time * 16);
+      legL.rotation.set(s * 0.72, 0, 0); legR.rotation.set(-s * 0.72, 0, 0);
+      armL.rotation.set(-s * 0.55, 0, 0.12); armR.rotation.set(s * 0.55, 0, -0.12);
+      torso.rotation.set(0.32, 0, 0); batPivot.rotation.set(0.45, 0, 0);
       return;
     }
     if (animType === 'backlift') {
@@ -1138,6 +1262,12 @@ export class CricketScene {
       const a = this.time * 0.14;
       this.camPosGoal.set(Math.sin(a) * 44, 14.5, Math.cos(a) * 44);
       this.camTarget.set(0, 2.2, 0);
+    } else if (mode === 'stump') {
+      this.camPosGoal.set(0.05, 0.78, STRIKER_STUMP_Z + 1.45);
+      this.camTarget.set(0, 0.9, -2.5);
+    } else if (mode === 'birdseye') {
+      this.camPosGoal.set(0, 48, 22);
+      this.camTarget.set(0, 0, 0);
     } else if (mode === 'broadcast') {
       this.camPosGoal.set(2.3, 7.2, -23.5);
       this.camTarget.set(0, 1.3, 6.2);
@@ -1169,6 +1299,20 @@ export class CricketScene {
     this.keeper.torso.rotation.x = 0.34 + Math.sin(this.time * 4) * 0.03;
     this.keeper.legL.rotation.x = -0.25;
     this.keeper.legR.rotation.x = -0.25;
+
+    // Animate diving fielders smoothly back upright
+    for (const f of this.fielders) {
+      if (f.diveTimer > 0) {
+        f.diveTimer -= dt;
+        const p = Math.max(0, f.diveTimer / 0.72);
+        f.body.rotation.z = f.diveSide * Math.sin(p * Math.PI) * 1.18;
+        f.body.position.y = Math.sin(p * Math.PI) * -0.35;
+        f.armR.rotation.set(-1.5 * p, 0, -0.8 * p);
+      } else {
+        f.body.rotation.z = 0;
+        f.body.position.y = 0;
+      }
+    }
 
     // Fluttering stadium flags
     for (const fl of this.flags) {

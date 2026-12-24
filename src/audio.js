@@ -213,6 +213,42 @@ class CricketAudio {
     osc.start(t);
     osc.stop(t + 0.055);
   }
+
+  dive() {
+    this._noiseBurst(0.22, 420, 0.8, 0.22, 'lowpass');
+  }
+
+  drsBeep() {
+    if (!this.enabled || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(920, t);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.08, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+    osc.connect(g);
+    g.connect(this.ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.18);
+  }
+
+  // Real spoken English commentary using Web Speech API (zero download, works offline)
+  speak(text, voiceOn = true) {
+    if (!this.enabled || !voiceOn || !text) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 1.08;
+      u.pitch = 1.0;
+      u.volume = 0.88;
+      const voices = window.speechSynthesis.getVoices();
+      const eng = voices.find((v) => /en-(IN|GB|AU)/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang));
+      if (eng) u.voice = eng;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
 }
 
 export const audio = new CricketAudio();
