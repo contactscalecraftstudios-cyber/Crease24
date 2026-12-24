@@ -50,6 +50,7 @@
 
         <div class="top-actions interactive">
           <button class="icon-btn accent hidden" id="btn-declare">Declare</button>
+          <button class="icon-btn" id="btn-edit-field" title="Custom Field Editor">Field</button>
           <button class="icon-btn" id="btn-hawk" title="Hawk-Eye & Partnership">Hawk-Eye</button>
           <button class="icon-btn" id="btn-sim-over" title="Simulate 1 Over">Sim Ov</button>
           <button class="icon-btn" id="btn-voice" title="Voice Commentary">🎙</button>
@@ -430,6 +431,23 @@
     </div>
   </div>
 
+  <!-- Custom Drag-and-Drop 360° Field Editor Overlay -->
+  <div class="overlay hidden" id="overlay-field-editor">
+    <div class="card" style="text-align:center;max-width:440px;border-color:#a3e635">
+      <div class="brand-title" style="font-size:21px">CUSTOM FIELD EDITOR</div>
+      <div class="brand-sub" id="field-circle-stat">Drag any fielder (F1–F9) anywhere on the ground!</div>
+      <canvas id="field-editor-canvas" width="320" height="320" style="width:min(310px,82vw);height:min(310px,82vw);touch-action:none;cursor:grab;border-radius:50%;border:2px solid rgba(255,255,255,0.4)"></canvas>
+      <div class="seg-row" style="margin-top:8px">
+        <button class="seg-btn" data-fe-preset="powerplay">Powerplay</button>
+        <button class="seg-btn" data-fe-preset="balanced">Balanced</button>
+        <button class="seg-btn" data-fe-preset="attacking">Attacking</button>
+        <button class="seg-btn" data-fe-preset="death">Death</button>
+      </div>
+      <button class="primary-btn" id="btn-fe-apply">Apply Custom Field</button>
+      <button class="secondary-btn" id="btn-fe-cancel">Cancel</button>
+    </div>
+  </div>
+
   <!-- In-Match Settings Overlay -->
   <div class="overlay hidden" id="overlay-pause">
     <div class="card" style="text-align:center;max-width:410px">
@@ -645,10 +663,11 @@
       $('overlay-menu').classList.toggle('hidden', s.phase !== 'menu');
       $('overlay-toss').classList.toggle('hidden', s.phase !== 'toss');
       $('overlay-summary').classList.toggle('hidden', s.phase !== 'innings_break' && s.phase !== 'result');
-      $('overlay-pause').classList.toggle('hidden', !s.paused || !!s.adModal || !!s.drsModal || !!s.hawkModalOpen);
+      $('overlay-pause').classList.toggle('hidden', !s.paused || !!s.adModal || !!s.drsModal || !!s.hawkModalOpen || !!s.fieldEditorOpen);
       $('overlay-ad').classList.toggle('hidden', !s.adModal);
       $('overlay-drs').classList.toggle('hidden', !s.drsModal);
       $('overlay-hawk').classList.toggle('hidden', !s.hawkModalOpen);
+      $('overlay-field-editor').classList.toggle('hidden', !s.fieldEditorOpen);
       $('hud').classList.toggle('hidden', s.phase === 'menu' || s.phase === 'toss');
       $('hud-pship').innerHTML = `P'ship <span>${s.partnership.runs} (${s.partnership.balls})</span>`;
 
@@ -839,8 +858,10 @@
         dc.querySelectorAll('[data-del]').forEach((el) => el.addEventListener('click', () => game.setDelivery(Number(el.dataset.del))));
 
         const fc = $('field-chips');
-        fc.innerHTML = Object.entries(FIELD_PRESETS).map(([k, v]) => `<button class="chip-btn ${k === s.fieldPreset ? 'field-active' : ''}" data-fld="${k}">${v.label}</button>`).join('');
+        fc.innerHTML = Object.entries(FIELD_PRESETS).map(([k, v]) => `<button class="chip-btn ${k === s.fieldPreset ? 'field-active' : ''}" data-fld="${k}">${v.label}</button>`).join('')
+          + `<button class="chip-btn ${s.fieldPreset === 'custom' ? 'field-active' : ''}" id="btn-open-fe-chip">✎ Custom</button>`;
         fc.querySelectorAll('[data-fld]').forEach((el) => el.addEventListener('click', () => game.setFieldPreset(el.dataset.fld)));
+        $('btn-open-fe-chip').addEventListener('click', () => openFieldEditor());
 
         const bc = $('bowler-chips');
         if (s.balls % 6 === 0 && s.phase === 'ready') {
@@ -880,6 +901,94 @@
       else game.openToss();
     });
     $('btn-sum-menu').addEventListener('click', () => game.goMenu());
+    // Interactive Drag-and-Drop 360° Custom Field Editor
+    const feCanvas = $('field-editor-canvas');
+    const feCtx = feCanvas.getContext('2d');
+    let feDraft = [];
+    let feDragIdx = -1;
+
+    function drawFieldEditor() {
+      const s = 320, cx = 160, cy = 160, rad = 146;
+      const bR = lastHud?.stadium?.boundaryR || 64;
+      feCtx.clearRect(0, 0, s, s);
+      // Lush oval stripes
+      feCtx.save();
+      feCtx.beginPath(); feCtx.arc(cx, cy, rad, 0, Math.PI * 2); feCtx.clip();
+      for (let i = 0; i < 16; i++) {
+        feCtx.fillStyle = i % 2 === 0 ? '#1b6b30' : '#237d3a';
+        feCtx.fillRect(i * (s / 16), 0, s / 16 + 1, s);
+      }
+      feCtx.restore();
+      // 30-yard circle
+      feCtx.beginPath(); feCtx.arc(cx, cy, rad * (27.5 / bR), 0, Math.PI * 2);
+      feCtx.setLineDash([5, 5]); feCtx.strokeStyle = 'rgba(255,255,255,0.75)'; feCtx.lineWidth = 1.6; feCtx.stroke(); feCtx.setLineDash([]);
+      // Pitch
+      feCtx.fillStyle = '#dfc393'; feCtx.fillRect(cx - 5, cy - 24, 10, 48);
+      // Striker/Bowler/Keeper markers
+      feCtx.fillStyle = '#f8fafc'; feCtx.font = 'bold 9px system-ui'; feCtx.textAlign = 'center';
+      feCtx.fillText('WK', cx, cy + 38); feCtx.fillText('BWL', cx, cy - 34);
+
+      let inside = 0;
+      feDraft.forEach(([fx, fz], i) => {
+        if (Math.hypot(fx, fz) <= 27.5) inside += 1;
+        const px = cx + (fx / bR) * rad;
+        const py = cy + (fz / bR) * rad;
+        feCtx.beginPath(); feCtx.arc(px, py, 12, 0, Math.PI * 2);
+        feCtx.fillStyle = i === feDragIdx ? '#a3e635' : '#facc15'; feCtx.fill();
+        feCtx.lineWidth = 2; feCtx.strokeStyle = '#0f172a'; feCtx.stroke();
+        feCtx.fillStyle = '#0f172a'; feCtx.font = '900 9px system-ui'; feCtx.textBaseline = 'middle';
+        feCtx.fillText(`F${i + 1}`, px, py);
+      });
+      $('field-circle-stat').textContent = `Drag any fielder (F1–F9) • Inside 30-yd circle: ${inside}/9`;
+    }
+
+    function openFieldEditor() {
+      feDraft = (lastHud?.fieldPositions || FIELD_PRESETS.balanced.positions).map(([x, z]) => [x, z]);
+      game.toggleFieldEditor(true);
+      drawFieldEditor();
+    }
+
+    function fePointerPos(e) {
+      const r = feCanvas.getBoundingClientRect();
+      return { x: ((e.clientX - r.left) / r.width) * 320, y: ((e.clientY - r.top) / r.height) * 320 };
+    }
+    feCanvas.addEventListener('pointerdown', (e) => {
+      const p = fePointerPos(e);
+      const bR = lastHud?.stadium?.boundaryR || 64;
+      let best = -1, bd = 24;
+      feDraft.forEach(([fx, fz], i) => {
+        const d = Math.hypot(160 + (fx / bR) * 146 - p.x, 160 + (fz / bR) * 146 - p.y);
+        if (d < bd) { bd = d; best = i; }
+      });
+      feDragIdx = best;
+      if (best >= 0) feCanvas.setPointerCapture(e.pointerId);
+      drawFieldEditor();
+    });
+    feCanvas.addEventListener('pointermove', (e) => {
+      if (feDragIdx < 0) return;
+      const p = fePointerPos(e);
+      const bR = lastHud?.stadium?.boundaryR || 64;
+      let nx = ((p.x - 160) / 146) * bR;
+      let nz = ((p.y - 160) / 146) * bR;
+      const dist = Math.hypot(nx, nz);
+      const maxR = bR - 2.5;
+      if (dist > maxR) { nx = (nx / dist) * maxR; nz = (nz / dist) * maxR; }
+      if (dist < 10) { nx = (nx / Math.max(0.1, dist)) * 10; nz = (nz / Math.max(0.1, dist)) * 10; }
+      feDraft[feDragIdx] = [nx, nz];
+      drawFieldEditor();
+    });
+    window.addEventListener('pointerup', () => { feDragIdx = -1; });
+    document.querySelectorAll('[data-fe-preset]').forEach((b) => b.addEventListener('click', () => {
+      feDraft = FIELD_PRESETS[b.dataset.fePreset].positions.map(([x, z]) => [x, z]);
+      drawFieldEditor();
+    }));
+    $('btn-fe-apply').addEventListener('click', () => {
+      game.setCustomFieldPositions(feDraft);
+      game.toggleFieldEditor(false);
+    });
+    $('btn-fe-cancel').addEventListener('click', () => game.toggleFieldEditor(false));
+    $('btn-edit-field').addEventListener('click', () => openFieldEditor());
+
     $('btn-hawk').addEventListener('click', () => game.toggleHawkModal(true));
     $('btn-hawk-close').addEventListener('click', () => game.toggleHawkModal(false));
     $('hud-cutscene-badge').addEventListener('click', () => game.skipCutscene());
