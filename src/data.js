@@ -1,187 +1,581 @@
-// Core teams, players, lighting presets, shots, deliveries, and fielding setups
+// Crease 24 v2.0 — International teams, IPL franchises, 6 Stadiums, Tournaments, Formats, Shots & Deliveries
 
-export const TEAMS = [
+export const INTERNATIONAL_TEAMS = [
   {
-    id: 'IND',
-    name: 'India',
-    short: 'IND',
-    jersey: '#1d4ed8',
-    accent: '#f97316',
-    helmet: '#1e3a8a',
-    pants: '#1e40af',
-    pads: '#dbeafe',
-    flag: '🇮🇳',
+    id: 'IND', name: 'India', short: 'IND', group: 'int',
+    jersey: '#1d4ed8', accent: '#f97316', helmet: '#172554', pants: '#1e3a8a', pads: '#e0f2fe', flag: '🇮🇳',
     players: [
-      { name: 'R. Sharma', role: 'BAT', bat: 93, bowl: 28, style: 'Right-hand Opener' },
-      { name: 'S. Gill', role: 'BAT', bat: 90, bowl: 25, style: 'Right-hand Stroke' },
-      { name: 'V. Kohli', role: 'BAT', bat: 96, bowl: 30, style: 'Right-hand Anchor' },
+      { name: 'R. Sharma', role: 'BAT', bat: 94, bowl: 28, style: 'RHB Opener' },
+      { name: 'S. Gill', role: 'BAT', bat: 91, bowl: 25, style: 'RHB Stroke' },
+      { name: 'V. Kohli', role: 'BAT', bat: 97, bowl: 30, style: 'RHB Anchor' },
       { name: 'S. Yadav', role: 'BAT', bat: 92, bowl: 22, style: '360° Finisher' },
-      { name: 'H. Pandya', role: 'AR', bat: 87, bowl: 82, type: 'fast', style: 'Fast All-rounder' },
-      { name: 'R. Pant', role: 'WK', bat: 88, bowl: 15, style: 'Aggressive WK' },
-      { name: 'R. Jadeja', role: 'AR', bat: 83, bowl: 88, type: 'spin-off', style: 'Left-arm Spin AR' },
-      { name: 'K. Yadav', role: 'BWL', bat: 42, bowl: 90, type: 'spin-leg', style: 'Wrist Spinner' },
-      { name: 'J. Bumrah', role: 'BWL', bat: 36, bowl: 96, type: 'fast', style: 'Express Pacer' },
-      { name: 'M. Shami', role: 'BWL', bat: 34, bowl: 91, type: 'fast', style: 'Seam Bowler' },
-      { name: 'Arshdeep', role: 'BWL', bat: 30, bowl: 87, type: 'fast', style: 'Left-arm Swing' }
+      { name: 'H. Pandya', role: 'AR', bat: 88, bowl: 83, type: 'fast', style: 'Pace AR' },
+      { name: 'R. Pant', role: 'WK', bat: 89, bowl: 15, style: 'LHB Keeper' },
+      { name: 'R. Jadeja', role: 'AR', bat: 84, bowl: 89, type: 'spin-off', style: 'LA Spin AR' },
+      { name: 'K. Yadav', role: 'BWL', bat: 42, bowl: 91, type: 'spin-leg', style: 'Wrist Spin' },
+      { name: 'J. Bumrah', role: 'BWL', bat: 36, bowl: 97, type: 'fast', style: 'Express Pace' },
+      { name: 'M. Shami', role: 'BWL', bat: 34, bowl: 92, type: 'fast', style: 'Seam Master' },
+      { name: 'Arshdeep', role: 'BWL', bat: 30, bowl: 88, type: 'fast', style: 'LA Swing' }
     ]
   },
   {
-    id: 'AUS',
-    name: 'Australia',
-    short: 'AUS',
-    jersey: '#eab308',
-    accent: '#15803d',
-    helmet: '#14532d',
-    pants: '#166534',
-    pads: '#fef9c3',
-    flag: '🇦🇺',
+    id: 'AUS', name: 'Australia', short: 'AUS', group: 'int',
+    jersey: '#eab308', accent: '#15803d', helmet: '#14532d', pants: '#166534', pads: '#fef9c3', flag: '🇦🇺',
     players: [
-      { name: 'T. Head', role: 'BAT', bat: 92, bowl: 45, style: 'Explosive Opener' },
-      { name: 'M. Marsh', role: 'AR', bat: 87, bowl: 72, type: 'fast', style: 'Power Hitter' },
-      { name: 'S. Smith', role: 'BAT', bat: 91, bowl: 48, style: 'Classic Batter' },
-      { name: 'G. Maxwell', role: 'AR', bat: 89, bowl: 74, type: 'spin-off', style: 'Big-hit AR' },
+      { name: 'T. Head', role: 'BAT', bat: 93, bowl: 45, style: 'LHB Opener' },
+      { name: 'M. Marsh', role: 'AR', bat: 88, bowl: 73, type: 'fast', style: 'Power AR' },
+      { name: 'S. Smith', role: 'BAT', bat: 92, bowl: 48, style: 'Classic BAT' },
+      { name: 'G. Maxwell', role: 'AR', bat: 90, bowl: 75, type: 'spin-off', style: 'Big-Hit AR' },
       { name: 'M. Stoinis', role: 'AR', bat: 85, bowl: 76, type: 'fast', style: 'Finisher AR' },
-      { name: 'J. Inglis', role: 'WK', bat: 84, bowl: 15, style: 'Attacking WK' },
+      { name: 'J. Inglis', role: 'WK', bat: 84, bowl: 15, style: 'Attack WK' },
       { name: 'T. David', role: 'BAT', bat: 84, bowl: 28, style: 'Power Finisher' },
-      { name: 'P. Cummins', role: 'BWL', bat: 56, bowl: 93, type: 'fast', style: 'Fast Captain' },
-      { name: 'M. Starc', role: 'BWL', bat: 48, bowl: 94, type: 'fast', style: 'Left-arm Thunder' },
-      { name: 'A. Zampa', role: 'BWL', bat: 32, bowl: 90, type: 'spin-leg', style: 'Leg Spinner' },
-      { name: 'J. Hazlewood', role: 'BWL', bat: 28, bowl: 91, type: 'fast', style: 'Line & Length' }
+      { name: 'P. Cummins', role: 'BWL', bat: 56, bowl: 94, type: 'fast', style: 'Fast Captain' },
+      { name: 'M. Starc', role: 'BWL', bat: 48, bowl: 95, type: 'fast', style: 'LA Thunder' },
+      { name: 'A. Zampa', role: 'BWL', bat: 32, bowl: 91, type: 'spin-leg', style: 'Leg Spin' },
+      { name: 'J. Hazlewood', role: 'BWL', bat: 28, bowl: 92, type: 'fast', style: 'Line & Length' }
     ]
   },
   {
-    id: 'ENG',
-    name: 'England',
-    short: 'ENG',
-    jersey: '#dc2626',
-    accent: '#1e3a8a',
-    helmet: '#172554',
-    pants: '#1e3a8a',
-    pads: '#fee2e2',
-    flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+    id: 'ENG', name: 'England', short: 'ENG', group: 'int',
+    jersey: '#dc2626', accent: '#1e3a8a', helmet: '#172554', pants: '#1e3a8a', pads: '#fee2e2', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
     players: [
       { name: 'J. Buttler', role: 'WK', bat: 93, bowl: 15, style: 'Dynamic WK' },
       { name: 'P. Salt', role: 'BAT', bat: 88, bowl: 18, style: 'Power Opener' },
       { name: 'W. Jacks', role: 'AR', bat: 86, bowl: 68, type: 'spin-off', style: 'Batting AR' },
-      { name: 'H. Brook', role: 'BAT', bat: 89, bowl: 28, style: 'Strike Maker' },
-      { name: 'L. Livingstone', role: 'AR', bat: 85, bowl: 74, type: 'spin-leg', style: 'Big Hitter' },
-      { name: 'B. Stokes', role: 'AR', bat: 87, bowl: 81, type: 'fast', style: 'Clutch AR' },
-      { name: 'S. Curran', role: 'AR', bat: 78, bowl: 84, type: 'fast', style: 'Left-arm Swing' },
-      { name: 'M. Wood', role: 'BWL', bat: 38, bowl: 92, type: 'fast', style: '150+ km/h Pace' },
+      { name: 'H. Brook', role: 'BAT', bat: 90, bowl: 28, style: 'Strike Maker' },
+      { name: 'J. Root', role: 'BAT', bat: 93, bowl: 62, type: 'spin-off', style: 'Test Master' },
+      { name: 'B. Stokes', role: 'AR', bat: 88, bowl: 82, type: 'fast', style: 'Clutch AR' },
+      { name: 'S. Curran', role: 'AR', bat: 78, bowl: 84, type: 'fast', style: 'LA Swing' },
+      { name: 'M. Wood', role: 'BWL', bat: 38, bowl: 92, type: 'fast', style: '152 km/h Pace' },
       { name: 'J. Archer', role: 'BWL', bat: 42, bowl: 93, type: 'fast', style: 'Bounce & Pace' },
       { name: 'A. Rashid', role: 'BWL', bat: 40, bowl: 90, type: 'spin-leg', style: 'Googly Master' },
       { name: 'R. Topley', role: 'BWL', bat: 26, bowl: 84, type: 'fast', style: 'Tall Swing' }
     ]
   },
   {
-    id: 'SA',
-    name: 'South Africa',
-    short: 'SA',
-    jersey: '#16a34a',
-    accent: '#facc15',
-    helmet: '#14532d',
-    pants: '#15803d',
-    pads: '#dcfce7',
-    flag: '🇿🇦',
+    id: 'SA', name: 'South Africa', short: 'SA', group: 'int',
+    jersey: '#16a34a', accent: '#facc15', helmet: '#14532d', pants: '#15803d', pads: '#dcfce7', flag: '🇿🇦',
     players: [
-      { name: 'Q. de Kock', role: 'WK', bat: 90, bowl: 15, style: 'Left-hand WK' },
-      { name: 'R. Hendricks', role: 'BAT', bat: 85, bowl: 22, style: 'Elegant Opener' },
+      { name: 'Q. de Kock', role: 'WK', bat: 90, bowl: 15, style: 'LHB Keeper' },
+      { name: 'R. Hendricks', role: 'BAT', bat: 85, bowl: 22, style: 'Opener' },
       { name: 'A. Markram', role: 'AR', bat: 88, bowl: 68, type: 'spin-off', style: 'Captain AR' },
       { name: 'H. Klaasen', role: 'BAT', bat: 94, bowl: 18, style: 'Spin Destroyer' },
-      { name: 'D. Miller', role: 'BAT', bat: 89, bowl: 20, style: 'Ice Finisher' },
+      { name: 'D. Miller', role: 'BAT', bat: 89, bowl: 20, style: 'Finisher' },
       { name: 'T. Stubbs', role: 'BAT', bat: 86, bowl: 40, style: 'Power Striker' },
-      { name: 'M. Jansen', role: 'AR', bat: 76, bowl: 86, type: 'fast', style: 'Tall Left-arm' },
-      { name: 'K. Maharaj', role: 'BWL', bat: 48, bowl: 86, type: 'spin-off', style: 'Left-arm Spin' },
-      { name: 'K. Rabada', role: 'BWL', bat: 38, bowl: 93, type: 'fast', style: 'Express Pace' },
+      { name: 'M. Jansen', role: 'AR', bat: 76, bowl: 86, type: 'fast', style: 'Tall LA Pace' },
+      { name: 'K. Maharaj', role: 'BWL', bat: 48, bowl: 87, type: 'spin-off', style: 'LA Spin' },
+      { name: 'K. Rabada', role: 'BWL', bat: 38, bowl: 94, type: 'fast', style: 'Express Pace' },
       { name: 'A. Nortje', role: 'BWL', bat: 26, bowl: 91, type: 'fast', style: 'Raw Thunder' },
       { name: 'T. Shamsi', role: 'BWL', bat: 24, bowl: 87, type: 'spin-leg', style: 'Wrist Spin' }
     ]
   },
   {
-    id: 'NZ',
-    name: 'New Zealand',
-    short: 'NZ',
-    jersey: '#18181b',
-    accent: '#e4e4e7',
-    helmet: '#09090b',
-    pants: '#18181b',
-    pads: '#d4d4d8',
-    flag: '🇳🇿',
+    id: 'NZ', name: 'New Zealand', short: 'NZ', group: 'int',
+    jersey: '#18181b', accent: '#e4e4e7', helmet: '#09090b', pants: '#18181b', pads: '#d4d4d8', flag: '🇳🇿',
     players: [
-      { name: 'D. Conway', role: 'WK', bat: 89, bowl: 15, style: 'Left-hand Anchor' },
+      { name: 'D. Conway', role: 'WK', bat: 89, bowl: 15, style: 'LHB Anchor' },
       { name: 'F. Allen', role: 'BAT', bat: 86, bowl: 18, style: 'Fast Starter' },
-      { name: 'K. Williamson', role: 'BAT', bat: 93, bowl: 32, style: 'Master Timer' },
-      { name: 'R. Ravindra', role: 'AR', bat: 88, bowl: 72, type: 'spin-off', style: 'All-round Gem' },
+      { name: 'K. Williamson', role: 'BAT', bat: 94, bowl: 32, style: 'Master Timer' },
+      { name: 'R. Ravindra', role: 'AR', bat: 89, bowl: 72, type: 'spin-off', style: 'All-round Gem' },
       { name: 'D. Mitchell', role: 'AR', bat: 88, bowl: 64, type: 'fast', style: 'Middle Order' },
       { name: 'G. Phillips', role: 'AR', bat: 86, bowl: 70, type: 'spin-off', style: 'Athletic Hitter' },
-      { name: 'M. Santner', role: 'AR', bat: 72, bowl: 88, type: 'spin-off', style: 'Tight Spinner' },
-      { name: 'T. Southee', role: 'BWL', bat: 52, bowl: 87, type: 'fast', style: 'Swing Veteran' },
+      { name: 'M. Santner', role: 'AR', bat: 72, bowl: 88, type: 'spin-off', style: 'Tight Spin' },
+      { name: 'T. Southee', role: 'BWL', bat: 52, bowl: 87, type: 'fast', style: 'Swing Vet' },
       { name: 'T. Boult', role: 'BWL', bat: 44, bowl: 93, type: 'fast', style: 'New-ball Swing' },
       { name: 'L. Ferguson', role: 'BWL', bat: 28, bowl: 90, type: 'fast', style: 'High Pace' },
       { name: 'I. Sodhi', role: 'BWL', bat: 30, bowl: 85, type: 'spin-leg', style: 'Leg Break' }
     ]
   },
   {
-    id: 'PAK',
-    name: 'Pakistan',
-    short: 'PAK',
-    jersey: '#047857',
-    accent: '#a3e635',
-    helmet: '#064e3b',
-    pants: '#065f46',
-    pads: '#d1fae5',
-    flag: '🇵🇰',
+    id: 'PAK', name: 'Pakistan', short: 'PAK', group: 'int',
+    jersey: '#047857', accent: '#a3e635', helmet: '#064e3b', pants: '#065f46', pads: '#d1fae5', flag: '🇵🇰',
     players: [
       { name: 'M. Rizwan', role: 'WK', bat: 89, bowl: 15, style: 'Busy WK' },
-      { name: 'B. Azam', role: 'BAT', bat: 93, bowl: 20, style: 'Cover Drive Pro' },
-      { name: 'F. Zaman', role: 'BAT', bat: 87, bowl: 22, style: 'Fearless Opener' },
+      { name: 'B. Azam', role: 'BAT', bat: 93, bowl: 20, style: 'Cover Drive' },
+      { name: 'F. Zaman', role: 'BAT', bat: 87, bowl: 22, style: 'Opener' },
       { name: 'S. Ayub', role: 'BAT', bat: 85, bowl: 48, style: 'No-look Shot' },
-      { name: 'I. Ahmed', role: 'AR', bat: 82, bowl: 68, type: 'spin-off', style: 'Power Finisher' },
+      { name: 'I. Ahmed', role: 'AR', bat: 82, bowl: 68, type: 'spin-off', style: 'Finisher' },
       { name: 'S. Khan', role: 'AR', bat: 78, bowl: 84, type: 'spin-leg', style: 'Leg-spin AR' },
-      { name: 'I. Wasim', role: 'AR', bat: 74, bowl: 81, type: 'spin-off', style: 'Left-arm Tight' },
-      { name: 'S. Afridi', role: 'BWL', bat: 46, bowl: 94, type: 'fast', style: 'Left-arm York' },
+      { name: 'I. Wasim', role: 'AR', bat: 74, bowl: 81, type: 'spin-off', style: 'LA Tight' },
+      { name: 'S. Afridi', role: 'BWL', bat: 46, bowl: 94, type: 'fast', style: 'LA York' },
       { name: 'N. Shah', role: 'BWL', bat: 32, bowl: 89, type: 'fast', style: 'Pace & Seam' },
       { name: 'H. Rauf', role: 'BWL', bat: 28, bowl: 90, type: 'fast', style: 'Raw Speed' },
       { name: 'A. Ahmed', role: 'BWL', bat: 25, bowl: 86, type: 'spin-leg', style: 'Mystery Spin' }
     ]
+  },
+  {
+    id: 'SL', name: 'Sri Lanka', short: 'SL', group: 'int',
+    jersey: '#1e40af', accent: '#facc15', helmet: '#172554', pants: '#1d4ed8', pads: '#fef08a', flag: '🇱🇰',
+    players: [
+      { name: 'P. Nissanka', role: 'BAT', bat: 87, bowl: 18, style: 'Opener' },
+      { name: 'K. Mendis', role: 'WK', bat: 86, bowl: 15, style: 'WK Bat' },
+      { name: 'C. Asalanka', role: 'AR', bat: 85, bowl: 62, type: 'spin-off', style: 'Captain' },
+      { name: 'K. Perera', role: 'BAT', bat: 83, bowl: 18, style: 'Aggressive' },
+      { name: 'A. Mathews', role: 'AR', bat: 82, bowl: 74, type: 'fast', style: 'Vet AR' },
+      { name: 'W. Hasaranga', role: 'AR', bat: 76, bowl: 92, type: 'spin-leg', style: 'Googly King' },
+      { name: 'D. Shanaka', role: 'AR', bat: 79, bowl: 72, type: 'fast', style: 'Finisher' },
+      { name: 'M. Theekshana', role: 'BWL', bat: 38, bowl: 88, type: 'spin-off', style: 'Mystery' },
+      { name: 'M. Pathirana', role: 'BWL', bat: 22, bowl: 90, type: 'fast', style: 'Slinger' },
+      { name: 'D. Madushanka', role: 'BWL', bat: 24, bowl: 86, type: 'fast', style: 'LA Swing' },
+      { name: 'N. Thushara', role: 'BWL', bat: 22, bowl: 84, type: 'fast', style: 'Yorker' }
+    ]
+  },
+  {
+    id: 'BAN', name: 'Bangladesh', short: 'BAN', group: 'int',
+    jersey: '#065f46', accent: '#ef4444', helmet: '#064e3b', pants: '#047857', pads: '#fee2e2', flag: '🇧🇩',
+    players: [
+      { name: 'L. Das', role: 'WK', bat: 85, bowl: 15, style: 'Elegant WK' },
+      { name: 'T. Hasan', role: 'BAT', bat: 80, bowl: 18, style: 'Opener' },
+      { name: 'N. Shanto', role: 'BAT', bat: 84, bowl: 24, style: 'Anchor' },
+      { name: 'S. Al Hasan', role: 'AR', bat: 86, bowl: 88, type: 'spin-off', style: 'Legend AR' },
+      { name: 'T. Hridoy', role: 'BAT', bat: 83, bowl: 20, style: 'Hitter' },
+      { name: 'Mahmudullah', role: 'AR', bat: 82, bowl: 64, type: 'spin-off', style: 'Finisher' },
+      { name: 'M. Miraz', role: 'AR', bat: 78, bowl: 86, type: 'spin-off', style: 'Spin AR' },
+      { name: 'R. Hossain', role: 'BWL', bat: 42, bowl: 85, type: 'spin-leg', style: 'Leg Spin' },
+      { name: 'T. Ahmed', role: 'BWL', bat: 30, bowl: 88, type: 'fast', style: 'Hit Deck' },
+      { name: 'M. Rahman', role: 'BWL', bat: 26, bowl: 89, type: 'fast', style: 'Cutter King' },
+      { name: 'S. Islam', role: 'BWL', bat: 25, bowl: 84, type: 'fast', style: 'LA Pace' }
+    ]
+  },
+  {
+    id: 'AFG', name: 'Afghanistan', short: 'AFG', group: 'int',
+    jersey: '#1d4ed8', accent: '#ef4444', helmet: '#1e3a8a', pants: '#1e40af', pads: '#fecaca', flag: '🇦🇫',
+    players: [
+      { name: 'R. Gurbaz', role: 'WK', bat: 88, bowl: 15, style: 'Power WK' },
+      { name: 'I. Zadran', role: 'BAT', bat: 86, bowl: 18, style: 'Classic' },
+      { name: 'A. Omarzai', role: 'AR', bat: 84, bowl: 82, type: 'fast', style: 'Pace AR' },
+      { name: 'G. Naib', role: 'AR', bat: 80, bowl: 78, type: 'fast', style: 'All-rounder' },
+      { name: 'M. Nabi', role: 'AR', bat: 82, bowl: 84, type: 'spin-off', style: 'Vet Spin' },
+      { name: 'R. Khan', role: 'AR', bat: 76, bowl: 96, type: 'spin-leg', style: 'Wizard' },
+      { name: 'K. Janat', role: 'AR', bat: 74, bowl: 78, type: 'fast', style: 'Seam AR' },
+      { name: 'M. Ur Rahman', role: 'BWL', bat: 34, bowl: 88, type: 'spin-off', style: 'Carrom Ball' },
+      { name: 'Noor Ahmad', role: 'BWL', bat: 28, bowl: 89, type: 'spin-leg', style: 'LA Wrist' },
+      { name: 'F. Farooqi', role: 'BWL', bat: 24, bowl: 89, type: 'fast', style: 'LA Swing' },
+      { name: 'Naveen', role: 'BWL', bat: 26, bowl: 86, type: 'fast', style: 'Slower King' }
+    ]
+  },
+  {
+    id: 'WI', name: 'West Indies', short: 'WI', group: 'int',
+    jersey: '#7f1d1d', accent: '#facc15', helmet: '#450a0a', pants: '#7f1d1d', pads: '#fef08a', flag: '🇯🇲',
+    players: [
+      { name: 'B. King', role: 'BAT', bat: 86, bowl: 18, style: 'Opener' },
+      { name: 'N. Pooran', role: 'WK', bat: 92, bowl: 15, style: '6-Hitter WK' },
+      { name: 'S. Hope', role: 'BAT', bat: 87, bowl: 15, style: 'Anchor' },
+      { name: 'R. Powell', role: 'BAT', bat: 88, bowl: 45, style: 'Captain Power' },
+      { name: 'S. Hetmyer', role: 'BAT', bat: 86, bowl: 18, style: 'LHB Finisher' },
+      { name: 'A. Russell', role: 'AR', bat: 91, bowl: 84, type: 'fast', style: 'Muscle AR' },
+      { name: 'J. Holder', role: 'AR', bat: 76, bowl: 85, type: 'fast', style: 'Tall Seam' },
+      { name: 'A. Hosein', role: 'BWL', bat: 56, bowl: 88, type: 'spin-off', style: 'LA Powerplay' },
+      { name: 'A. Joseph', role: 'BWL', bat: 36, bowl: 89, type: 'fast', style: 'Express' },
+      { name: 'G. Motie', role: 'BWL', bat: 34, bowl: 86, type: 'spin-off', style: 'Spin' },
+      { name: 'S. Joseph', role: 'BWL', bat: 30, bowl: 87, type: 'fast', style: 'Bounce' }
+    ]
   }
 ];
+
+export const IPL_TEAMS = [
+  {
+    id: 'MUM', name: 'Mumbai Titans', short: 'MUM', group: 'ipl',
+    jersey: '#0284c7', accent: '#facc15', helmet: '#0c4a6e', pants: '#0369a1', pads: '#e0f2fe', flag: '🔵',
+    home: 'wankhede', players: INTERNATIONAL_TEAMS[0].players
+  },
+  {
+    id: 'CHE', name: 'Chennai Kings', short: 'CHE', group: 'ipl',
+    jersey: '#eab308', accent: '#1d4ed8', helmet: '#854d0e', pants: '#ca8a04', pads: '#fef9c3', flag: '🟡',
+    home: 'eden', players: [
+      { name: 'R. Gaikwad', role: 'BAT', bat: 89, bowl: 20, style: 'Captain Opener' },
+      { name: 'D. Conway', role: 'BAT', bat: 89, bowl: 15, style: 'LHB Anchor' },
+      { name: 'R. Ravindra', role: 'AR', bat: 87, bowl: 74, type: 'spin-off', style: 'AR' },
+      { name: 'S. Dube', role: 'AR', bat: 88, bowl: 58, type: 'fast', style: 'Spin Basher' },
+      { name: 'R. Jadeja', role: 'AR', bat: 84, bowl: 89, type: 'spin-off', style: 'All-rounder' },
+      { name: 'M. Dhoni', role: 'WK', bat: 88, bowl: 15, style: 'Legend Finisher' },
+      { name: 'S. Curran', role: 'AR', bat: 78, bowl: 84, type: 'fast', style: 'LA AR' },
+      { name: 'M. Santner', role: 'BWL', bat: 72, bowl: 88, type: 'spin-off', style: 'Spin' },
+      { name: 'M. Pathirana', role: 'BWL', bat: 24, bowl: 91, type: 'fast', style: 'Slinger' },
+      { name: 'D. Chahar', role: 'BWL', bat: 42, bowl: 86, type: 'fast', style: 'Swing' },
+      { name: 'M. Theekshana', role: 'BWL', bat: 30, bowl: 88, type: 'spin-off', style: 'Mystery' }
+    ]
+  },
+  {
+    id: 'BLR', name: 'Bengaluru Royals', short: 'BLR', group: 'ipl',
+    jersey: '#b91c1c', accent: '#111827', helmet: '#450a0a', pants: '#18181b', pads: '#fee2e2', flag: '🔴',
+    home: 'dubai', players: [
+      { name: 'V. Kohli', role: 'BAT', bat: 97, bowl: 28, style: 'Chase Master' },
+      { name: 'P. Salt', role: 'WK', bat: 89, bowl: 15, style: 'Explosive WK' },
+      { name: 'R. Patidar', role: 'BAT', bat: 88, bowl: 18, style: 'Spin Smasher' },
+      { name: 'L. Livingstone', role: 'AR', bat: 87, bowl: 74, type: 'spin-leg', style: 'Power AR' },
+      { name: 'G. Maxwell', role: 'AR', bat: 89, bowl: 75, type: 'spin-off', style: 'Big Show' },
+      { name: 'J. Sharma', role: 'BAT', bat: 84, bowl: 15, style: 'Finisher' },
+      { name: 'K. Pandya', role: 'AR', bat: 78, bowl: 83, type: 'spin-off', style: 'LA AR' },
+      { name: 'B. Kumar', role: 'BWL', bat: 42, bowl: 89, type: 'fast', style: 'Swing Pro' },
+      { name: 'J. Hazlewood', role: 'BWL', bat: 28, bowl: 92, type: 'fast', style: 'Seam' },
+      { name: 'M. Siraj', role: 'BWL', bat: 30, bowl: 90, type: 'fast', style: 'Fire Pace' },
+      { name: 'Y. Chahal', role: 'BWL', bat: 25, bowl: 91, type: 'spin-leg', style: 'Leg Spin' }
+    ]
+  },
+  {
+    id: 'KOL', name: 'Kolkata Knights', short: 'KOL', group: 'ipl',
+    jersey: '#581c87', accent: '#facc15', helmet: '#3b0764', pants: '#4c1d95', pads: '#f3e8ff', flag: '🟣',
+    home: 'eden', players: [
+      { name: 'S. Narine', role: 'AR', bat: 86, bowl: 92, type: 'spin-off', style: 'Mystery AR' },
+      { name: 'Q. de Kock', role: 'WK', bat: 89, bowl: 15, style: 'WK Opener' },
+      { name: 'S. Iyer', role: 'BAT', bat: 89, bowl: 20, style: 'Captain' },
+      { name: 'V. Iyer', role: 'AR', bat: 85, bowl: 64, type: 'fast', style: 'LHB AR' },
+      { name: 'R. Singh', role: 'BAT', bat: 89, bowl: 18, style: 'Clutch Finisher' },
+      { name: 'A. Russell', role: 'AR', bat: 91, bowl: 84, type: 'fast', style: 'Power AR' },
+      { name: 'R. Singh2', role: 'AR', bat: 80, bowl: 68, type: 'fast', style: 'Finisher' },
+      { name: 'V. Chakravarthy', role: 'BWL', bat: 26, bowl: 91, type: 'spin-off', style: 'Mystery' },
+      { name: 'M. Starc', role: 'BWL', bat: 44, bowl: 94, type: 'fast', style: 'LA Thunder' },
+      { name: 'H. Rana', role: 'BWL', bat: 34, bowl: 87, type: 'fast', style: 'Bounce' },
+      { name: 'A. Nortje', role: 'BWL', bat: 24, bowl: 90, type: 'fast', style: 'Express' }
+    ]
+  },
+  {
+    id: 'HYD', name: 'Hyderabad Sunrisers', short: 'HYD', group: 'ipl',
+    jersey: '#ea580c', accent: '#111827', helmet: '#9a3412', pants: '#18181b', pads: '#ffedd5', flag: '🟠',
+    home: 'ahmedabad', players: [
+      { name: 'T. Head', role: 'BAT', bat: 93, bowl: 42, style: 'Thunder Open' },
+      { name: 'A. Sharma', role: 'AR', bat: 91, bowl: 68, type: 'spin-off', style: '6-Hitter' },
+      { name: 'I. Kishan', role: 'WK', bat: 88, bowl: 15, style: 'LHB WK' },
+      { name: 'N. Reddy', role: 'AR', bat: 84, bowl: 74, type: 'fast', style: 'All-rounder' },
+      { name: 'H. Klaasen', role: 'BAT', bat: 94, bowl: 15, style: 'Destroyer' },
+      { name: 'A. Samad', role: 'BAT', bat: 82, bowl: 45, style: 'Finisher' },
+      { name: 'P. Cummins', role: 'BWL', bat: 56, bowl: 93, type: 'fast', style: 'Captain' },
+      { name: 'M. Shami', role: 'BWL', bat: 34, bowl: 91, type: 'fast', style: 'Seam' },
+      { name: 'H. Patel', role: 'BWL', bat: 40, bowl: 87, type: 'fast', style: 'Slower Ball' },
+      { name: 'R. Chahar', role: 'BWL', bat: 30, bowl: 86, type: 'spin-leg', style: 'Leg Spin' },
+      { name: 'T. Natarajan', role: 'BWL', bat: 20, bowl: 87, type: 'fast', style: 'Yorker King' }
+    ]
+  },
+  {
+    id: 'RAJ', name: 'Rajasthan Royals', short: 'RAJ', group: 'ipl',
+    jersey: '#ec4899', accent: '#1e3a8a', helmet: '#831843', pants: '#1e3a8a', pads: '#fce7f3', flag: '🩷',
+    home: 'dubai', players: [
+      { name: 'Y. Jaiswal', role: 'BAT', bat: 91, bowl: 28, style: 'LHB Opener' },
+      { name: 'S. Samson', role: 'WK', bat: 90, bowl: 15, style: 'Captain WK' },
+      { name: 'R. Parag', role: 'AR', bat: 86, bowl: 62, type: 'spin-leg', style: 'Finisher' },
+      { name: 'D. Jurel', role: 'BAT', bat: 84, bowl: 15, style: 'Calm Bat' },
+      { name: 'S. Hetmyer', role: 'BAT', bat: 86, bowl: 18, style: 'LHB Hitter' },
+      { name: 'R. Ashwin', role: 'AR', bat: 72, bowl: 90, type: 'spin-off', style: 'Off Spin' },
+      { name: 'W. Hasaranga', role: 'AR', bat: 72, bowl: 90, type: 'spin-leg', style: 'Googly' },
+      { name: 'J. Archer', role: 'BWL', bat: 42, bowl: 93, type: 'fast', style: 'Pace' },
+      { name: 'T. Boult', role: 'BWL', bat: 40, bowl: 92, type: 'fast', style: 'Swing' },
+      { name: 'S. Sharma', role: 'BWL', bat: 28, bowl: 86, type: 'fast', style: 'Swing' },
+      { name: 'M. Theekshana', role: 'BWL', bat: 28, bowl: 87, type: 'spin-off', style: 'Mystery' }
+    ]
+  },
+  {
+    id: 'DEL', name: 'Delhi Capitals', short: 'DEL', group: 'ipl',
+    jersey: '#2563eb', accent: '#dc2626', helmet: '#1e3a8a', pants: '#1d4ed8', pads: '#dbeafe', flag: '🔷',
+    home: 'ahmedabad', players: [
+      { name: 'J. Fraser', role: 'BAT', bat: 88, bowl: 18, style: 'Power Open' },
+      { name: 'K.L. Rahul', role: 'WK', bat: 91, bowl: 15, style: 'Classic WK' },
+      { name: 'A. Porel', role: 'BAT', bat: 83, bowl: 18, style: 'LHB' },
+      { name: 'T. Stubbs', role: 'BAT', bat: 87, bowl: 40, style: 'Finisher' },
+      { name: 'H. Brook', role: 'BAT', bat: 89, bowl: 28, style: 'Strike Maker' },
+      { name: 'A. Patel', role: 'AR', bat: 84, bowl: 88, type: 'spin-off', style: 'LA AR' },
+      { name: 'K. Yadav', role: 'BWL', bat: 40, bowl: 91, type: 'spin-leg', style: 'Wrist Spin' },
+      { name: 'M. Starc', role: 'BWL', bat: 42, bowl: 93, type: 'fast', style: 'Pace' },
+      { name: 'M. Kumar', role: 'BWL', bat: 26, bowl: 86, type: 'fast', style: 'Seam' },
+      { name: 'T. Natarajan', role: 'BWL', bat: 22, bowl: 87, type: 'fast', style: 'Yorker' },
+      { name: 'M. Sharma', role: 'BWL', bat: 24, bowl: 85, type: 'fast', style: 'Cutter' }
+    ]
+  },
+  {
+    id: 'GUJ', name: 'Gujarat Lions', short: 'GUJ', group: 'ipl',
+    jersey: '#0f172a', accent: '#38bdf8', helmet: '#020617', pants: '#1e293b', pads: '#e0f2fe', flag: '⚫',
+    home: 'ahmedabad', players: [
+      { name: 'S. Gill', role: 'BAT', bat: 92, bowl: 24, style: 'Captain' },
+      { name: 'J. Buttler', role: 'WK', bat: 93, bowl: 15, style: 'Dynamic WK' },
+      { name: 'S. Sudharsan', role: 'BAT', bat: 88, bowl: 18, style: 'LHB Anchor' },
+      { name: 'G. Phillips', role: 'AR', bat: 86, bowl: 70, type: 'spin-off', style: 'Hitter' },
+      { name: 'R. Tewatia', role: 'AR', bat: 82, bowl: 70, type: 'spin-leg', style: 'Finisher' },
+      { name: 'W. Sundar', role: 'AR', bat: 78, bowl: 84, type: 'spin-off', style: 'Off Spin' },
+      { name: 'R. Khan', role: 'AR', bat: 76, bowl: 96, type: 'spin-leg', style: 'Wizard' },
+      { name: 'K. Rabada', role: 'BWL', bat: 36, bowl: 93, type: 'fast', style: 'Express' },
+      { name: 'M. Siraj', role: 'BWL', bat: 30, bowl: 89, type: 'fast', style: 'Pace' },
+      { name: 'P. Krishna', role: 'BWL', bat: 26, bowl: 87, type: 'fast', style: 'Bounce' },
+      { name: 'G. Coetzee', role: 'BWL', bat: 34, bowl: 88, type: 'fast', style: 'Hit Deck' }
+    ]
+  },
+  {
+    id: 'LCK', name: 'Lucknow Giants', short: 'LCK', group: 'ipl',
+    jersey: '#0ea5e9', accent: '#f97316', helmet: '#0369a1', pants: '#0284c7', pads: '#e0f2fe', flag: '🩵',
+    home: 'eden', players: [
+      { name: 'M. Marsh', role: 'AR', bat: 88, bowl: 74, type: 'fast', style: 'Power Open' },
+      { name: 'A. Markram', role: 'AR', bat: 88, bowl: 68, type: 'spin-off', style: 'Anchor' },
+      { name: 'N. Pooran', role: 'WK', bat: 93, bowl: 15, style: '6-Hitter' },
+      { name: 'R. Pant', role: 'WK', bat: 90, bowl: 15, style: 'Captain WK' },
+      { name: 'D. Miller', role: 'BAT', bat: 89, bowl: 18, style: 'Finisher' },
+      { name: 'A. Badoni', role: 'BAT', bat: 82, bowl: 48, style: '360°' },
+      { name: 'S. Ahmad', role: 'AR', bat: 76, bowl: 82, type: 'spin-off', style: 'LA AR' },
+      { name: 'R. Bishnoi', role: 'BWL', bat: 26, bowl: 90, type: 'spin-leg', style: 'Googly' },
+      { name: 'M. Yadav', role: 'BWL', bat: 24, bowl: 91, type: 'fast', style: '155 km/h' },
+      { name: 'A. Khan', role: 'BWL', bat: 28, bowl: 87, type: 'fast', style: 'Death Pace' },
+      { name: 'M. Khan', role: 'BWL', bat: 22, bowl: 86, type: 'fast', style: 'LA Seam' }
+    ]
+  },
+  {
+    id: 'PUN', name: 'Punjab Kings', short: 'PUN', group: 'ipl',
+    jersey: '#dc2626', accent: '#facc15', helmet: '#7f1d1d', pants: '#991b1b', pads: '#fee2e2', flag: '❤️',
+    home: 'mcg', players: [
+      { name: 'P. Singh', role: 'WK', bat: 84, bowl: 15, style: 'Opener' },
+      { name: 'J. Inglis', role: 'WK', bat: 85, bowl: 15, style: 'Attack' },
+      { name: 'S. Iyer', role: 'BAT', bat: 90, bowl: 20, style: 'Captain' },
+      { name: 'G. Maxwell', role: 'AR', bat: 89, bowl: 76, type: 'spin-off', style: 'All-rounder' },
+      { name: 'M. Stoinis', role: 'AR', bat: 86, bowl: 78, type: 'fast', style: 'Power AR' },
+      { name: 'S. Singh', role: 'BAT', bat: 84, bowl: 20, style: 'Finisher' },
+      { name: 'M. Jansen', role: 'AR', bat: 76, bowl: 87, type: 'fast', style: 'LA Pace' },
+      { name: 'Y. Chahal', role: 'BWL', bat: 24, bowl: 91, type: 'spin-leg', style: 'Leg Spin' },
+      { name: 'Arshdeep', role: 'BWL', bat: 28, bowl: 90, type: 'fast', style: 'LA Swing' },
+      { name: 'L. Ferguson', role: 'BWL', bat: 26, bowl: 90, type: 'fast', style: 'Express' },
+      { name: 'H. Brar', role: 'BWL', bat: 42, bowl: 84, type: 'spin-off', style: 'LA Spin' }
+    ]
+  }
+];
+
+export const TEAMS = [...INTERNATIONAL_TEAMS, ...IPL_TEAMS];
+
+export const STADIUMS = {
+  wankhede: {
+    id: 'wankhede',
+    name: 'Mumbai Marine Bowl',
+    city: 'Mumbai, IND',
+    boundaryR: 62,
+    grassA: '#1c6d31',
+    grassB: '#237e3a',
+    grassPattern: 'stripes',
+    pitchColorA: '#c6a471',
+    pitchColorB: '#d8bc8e',
+    bounceMod: 1.06,
+    spinMod: 1.02,
+    paceMod: 1.04,
+    roofColor: '#1e3a8a',
+    fasciaColor: '#facc15',
+    seatPalette: ['#1d4ed8', '#38bdf8', '#facc15', '#ffffff', '#f97316'],
+    tiers: 2,
+    style: 'coastal',
+    defaultLight: 'night'
+  },
+  ahmedabad: {
+    id: 'ahmedabad',
+    name: 'Narendra Mega Arena',
+    city: 'Ahmedabad, IND',
+    boundaryR: 68,
+    grassA: '#18612c',
+    grassB: '#1f7236',
+    grassPattern: 'radial',
+    pitchColorA: '#cfa972',
+    pitchColorB: '#e1c28f',
+    bounceMod: 1.02,
+    spinMod: 1.05,
+    paceMod: 1.0,
+    roofColor: '#0f172a',
+    fasciaColor: '#f97316',
+    seatPalette: ['#f97316', '#2563eb', '#facc15', '#e2e8f0'],
+    tiers: 3,
+    style: 'mega',
+    defaultLight: 'night'
+  },
+  mcg: {
+    id: 'mcg',
+    name: 'Melbourne Grand Oval',
+    city: 'Melbourne, AUS',
+    boundaryR: 72,
+    grassA: '#1d692f',
+    grassB: '#257c3a',
+    grassPattern: 'checker',
+    pitchColorA: '#c4a678',
+    pitchColorB: '#d5ba8f',
+    bounceMod: 1.15,
+    spinMod: 0.88,
+    paceMod: 1.12,
+    roofColor: '#1f2937',
+    fasciaColor: '#22c55e',
+    seatPalette: ['#15803d', '#eab308', '#334155', '#f8fafc'],
+    tiers: 3,
+    style: 'oval',
+    defaultLight: 'dusk'
+  },
+  lords: {
+    id: 'lords',
+    name: 'London Heritage Ground',
+    city: 'London, ENG',
+    boundaryR: 66,
+    grassA: '#206b34',
+    grassB: '#287a3d',
+    grassPattern: 'stripes',
+    pitchColorA: '#baa076',
+    pitchColorB: '#cdb68d',
+    bounceMod: 1.08,
+    spinMod: 0.9,
+    paceMod: 1.1,
+    roofColor: '#7f1d1d',
+    fasciaColor: '#f8fafc',
+    seatPalette: ['#1e3a8a', '#f8fafc', '#991b1b', '#eab308'],
+    tiers: 2,
+    style: 'pavilion',
+    defaultLight: 'day'
+  },
+  dubai: {
+    id: 'dubai',
+    name: 'Dubai Ring Arena',
+    city: 'Dubai, UAE',
+    boundaryR: 65,
+    grassA: '#1a6830',
+    grassB: '#227a39',
+    grassPattern: 'radial',
+    pitchColorA: '#cfa66c',
+    pitchColorB: '#dfc08b',
+    bounceMod: 0.98,
+    spinMod: 1.12,
+    paceMod: 0.96,
+    roofColor: '#111827',
+    fasciaColor: '#38bdf8',
+    seatPalette: ['#38bdf8', '#facc15', '#ef4444', '#f8fafc'],
+    tiers: 2,
+    style: 'ring',
+    defaultLight: 'night'
+  },
+  eden: {
+    id: 'eden',
+    name: 'Kolkata Eden Dome',
+    city: 'Kolkata, IND',
+    boundaryR: 66,
+    grassA: '#1b6b30',
+    grassB: '#227a39',
+    grassPattern: 'checker',
+    pitchColorA: '#c29f6d',
+    pitchColorB: '#d6b685',
+    bounceMod: 1.04,
+    spinMod: 1.08,
+    paceMod: 1.02,
+    roofColor: '#064e3b',
+    fasciaColor: '#a3e635',
+    seatPalette: ['#581c87', '#facc15', '#1d4ed8', '#22c55e', '#f8fafc'],
+    tiers: 2,
+    style: 'historic',
+    defaultLight: 'night'
+  }
+};
+
+export const TOURNAMENTS = {
+  ipl: {
+    id: 'ipl',
+    name: 'IPL T20 League',
+    badge: '🏆',
+    desc: '10 Franchise teams • League + Semis & Final',
+    defaultOvers: 20,
+    allowedOvers: [5, 10, 20],
+    pool: 'ipl',
+    ballColor: 'white',
+    whites: false,
+    stadiums: ['wankhede', 'ahmedabad', 'eden', 'dubai'],
+    teamsCount: 6
+  },
+  t20_wc: {
+    id: 't20_wc',
+    name: 'T20 World Cup',
+    badge: '🌍',
+    desc: 'International T20 Cup • Group + Knockouts',
+    defaultOvers: 20,
+    allowedOvers: [5, 10, 20],
+    pool: 'int',
+    ballColor: 'white',
+    whites: false,
+    stadiums: ['dubai', 'mcg', 'wankhede', 'ahmedabad'],
+    teamsCount: 8
+  },
+  odi_wc: {
+    id: 'odi_wc',
+    name: 'ODI World Cup',
+    badge: '🏅',
+    desc: '50-Over Glory • Classic International Cup',
+    defaultOvers: 50,
+    allowedOvers: [10, 20, 50],
+    pool: 'int',
+    ballColor: 'white',
+    whites: false,
+    stadiums: ['ahmedabad', 'mcg', 'lords', 'eden'],
+    teamsCount: 8
+  },
+  asia_cup: {
+    id: 'asia_cup',
+    name: 'Asia Cup',
+    badge: '🔥',
+    desc: 'IND, PAK, SL, BAN, AFG • Continental Clash',
+    defaultOvers: 20,
+    allowedOvers: [5, 10, 20, 50],
+    pool: 'asia',
+    ballColor: 'white',
+    whites: false,
+    stadiums: ['dubai', 'wankhede', 'eden'],
+    teamsCount: 5
+  },
+  champions_trophy: {
+    id: 'champions_trophy',
+    name: 'Champions Trophy',
+    badge: '👑',
+    desc: 'Top 8 ODI Elite • Knockout Showdown',
+    defaultOvers: 50,
+    allowedOvers: [10, 20, 50],
+    pool: 'int',
+    ballColor: 'white',
+    whites: false,
+    stadiums: ['lords', 'dubai', 'mcg'],
+    teamsCount: 6
+  },
+  test_series: {
+    id: 'test_series',
+    name: 'World Test Series',
+    badge: '🏏',
+    desc: 'Red Ball • Test Whites • 4-Innings Classic',
+    defaultOvers: 90,
+    allowedOvers: [20, 50, 90],
+    pool: 'int',
+    ballColor: 'red',
+    whites: true,
+    isTest: true,
+    stadiums: ['lords', 'mcg', 'wankhede', 'eden'],
+    teamsCount: 2
+  }
+};
 
 export const LIGHTING = {
   night: {
     label: 'Night Lights',
-    skyTop: '#060f24',
-    skyBottom: '#132a4f',
-    fog: '#0d203d',
+    skyTop: '#04091a',
+    skyBottom: '#102447',
+    fog: '#0c1f3a',
     ambient: 0.72,
-    sunColor: '#e8f1ff',
-    sunInt: 0.65,
-    floodColor: '#fff8e7',
-    floodInt: 1.55,
-    crowdBase: '#1b2d4c',
+    sunColor: '#e2edff',
+    sunInt: 0.55,
+    floodColor: '#fff6e0',
+    floodInt: 1.75,
+    crowdBase: '#182844',
     floodOn: true
   },
   dusk: {
     label: 'Golden Dusk',
     skyTop: '#1e1b4b',
-    skyBottom: '#f97316',
-    fog: '#5c3c58',
-    ambient: 0.78,
-    sunColor: '#ffb770',
-    sunInt: 1.45,
+    skyBottom: '#ea580c',
+    fog: '#623a52',
+    ambient: 0.80,
+    sunColor: '#ffaf66',
+    sunInt: 1.55,
     floodColor: '#ffe7b3',
-    floodInt: 0.85,
+    floodInt: 0.95,
     crowdBase: '#31233e',
     floodOn: true
   },
   day: {
     label: 'Sunny Day',
-    skyTop: '#2563eb',
+    skyTop: '#1d4ed8',
     skyBottom: '#bae6fd',
     fog: '#93c5fd',
-    ambient: 0.92,
-    sunColor: '#fffbeb',
-    sunInt: 1.85,
+    ambient: 0.95,
+    sunColor: '#fffdf2',
+    sunInt: 2.0,
     floodColor: '#ffffff',
     floodInt: 0.0,
     crowdBase: '#334155',
@@ -189,194 +583,112 @@ export const LIGHTING = {
   }
 };
 
-// Directions in degrees around batsman facing bowler (-Z).
-// 0 = straight back past bowler (toward -Z), +90 = Off side (+X for right-hander), -90 = Leg side (-X)
+export const DIFFICULTY_CFG = {
+  easy: { label: 'Easy', windowScale: 1.38, spreadX: 0.6, aiSkill: 0.52, bowlScatter: 0.35 },
+  club: { label: 'Club', windowScale: 1.15, spreadX: 0.48, aiSkill: 0.66, bowlScatter: 0.55 },
+  pro: { label: 'Pro', windowScale: 0.96, spreadX: 0.38, aiSkill: 0.80, bowlScatter: 0.78 },
+  legend: { label: 'Legend', windowScale: 0.78, spreadX: 0.25, aiSkill: 0.95, bowlScatter: 0.95 }
+};
+
 export const SHOT_DIRS = [
-  { id: 'straight', label: 'Straight', angle: 0, key: 'W' },
-  { id: 'cover', label: 'Cover', angle: 48, key: 'E' },
-  { id: 'point', label: 'Point', angle: 88, key: 'D' },
-  { id: 'thirdman', label: '3rd Man', angle: 132, key: 'C' },
-  { id: 'fineleg', label: 'Fine Leg', angle: -132, key: 'Z' },
-  { id: 'squareleg', label: 'Sq. Leg', angle: -88, key: 'A' },
-  { id: 'midwicket', label: 'Mid-Wkt', angle: -48, key: 'Q' },
-  { id: 'midon', label: 'Mid-On', angle: -16, key: '' }
+  { id: 'straight', label: 'Straight', angle: 0 },
+  { id: 'cover', label: 'Cover', angle: 46 },
+  { id: 'point', label: 'Point', angle: 88 },
+  { id: 'thirdman', label: '3rd Man', angle: 132 },
+  { id: 'fineleg', label: 'Fine Leg', angle: -132 },
+  { id: 'squareleg', label: 'Sq. Leg', angle: -88 },
+  { id: 'midwicket', label: 'Mid-Wkt', angle: -46 },
+  { id: 'midon', label: 'Mid-On', angle: -18 }
 ];
 
 export const SHOT_TYPES = {
-  defend: {
-    id: 'defend',
-    label: 'Defend',
-    power: 0.34,
-    elevMin: 2,
-    elevMax: 10,
-    windowMs: 260,
-    sweetMs: 110,
-    anim: 'defend',
-    risk: 0.05
-  },
-  ground: {
-    id: 'ground',
-    label: 'Drive',
-    power: 0.94,
-    elevMin: 4,
-    elevMax: 14,
-    windowMs: 210,
-    sweetMs: 82,
-    anim: 'drive',
-    risk: 0.14
-  },
-  loft: {
-    id: 'loft',
-    label: 'Loft',
-    power: 1.24,
-    elevMin: 28,
-    elevMax: 41,
-    windowMs: 175,
-    sweetMs: 68,
-    anim: 'loft',
-    risk: 0.32
-  },
-  special: {
-    id: 'special',
-    label: 'Power',
-    power: 1.34,
-    elevMin: 23,
-    elevMax: 37,
-    windowMs: 155,
-    sweetMs: 60,
-    anim: 'helicopter',
-    risk: 0.38
-  }
+  defend: { id: 'defend', label: 'Defend', power: 0.34, elevMin: 2, elevMax: 9, windowMs: 280, sweetMs: 120, anim: 'defend' },
+  ground: { id: 'ground', label: 'Drive', power: 0.96, elevMin: 3, elevMax: 13, windowMs: 225, sweetMs: 92, anim: 'drive' },
+  loft: { id: 'loft', label: 'Loft', power: 1.26, elevMin: 27, elevMax: 41, windowMs: 185, sweetMs: 74, anim: 'loft' },
+  special: { id: 'special', label: 'Power', power: 1.36, elevMin: 22, elevMax: 36, windowMs: 165, sweetMs: 66, anim: 'helicopter' }
 };
 
 export const DELIVERIES = {
   fast: [
-    { id: 'good', label: 'Fast Seam', speed: 142, swing: 0.0, spin: 0.0, bounce: 0.50, bounceZ: 4.8 },
-    { id: 'outswing', label: 'Out-Swing', speed: 138, swing: 1.75, spin: 0.35, bounce: 0.48, bounceZ: 6.4 },
-    { id: 'inswing', label: 'In-Swing', speed: 139, swing: -1.75, spin: -0.35, bounce: 0.48, bounceZ: 6.6 },
-    { id: 'yorker', label: 'Yorker', speed: 146, swing: -0.5, spin: 0.0, bounce: 0.28, bounceZ: 8.6 },
-    { id: 'bouncer', label: 'Bouncer', speed: 144, swing: 0.15, spin: 0.0, bounce: 0.68, bounceZ: 0.8 },
+    { id: 'good', label: 'Seam', speed: 142, swing: 0.0, spin: 0.0, bounce: 0.50, bounceZ: 4.8 },
+    { id: 'outswing', label: 'Out-Swing', speed: 139, swing: 1.85, spin: 0.35, bounce: 0.48, bounceZ: 6.4 },
+    { id: 'inswing', label: 'In-Swing', speed: 140, swing: -1.85, spin: -0.35, bounce: 0.48, bounceZ: 6.6 },
+    { id: 'yorker', label: 'Yorker', speed: 147, swing: -0.5, spin: 0.0, bounce: 0.27, bounceZ: 8.6 },
+    { id: 'bouncer', label: 'Bouncer', speed: 145, swing: 0.15, spin: 0.0, bounce: 0.69, bounceZ: 0.8 },
     { id: 'slower', label: 'Slower', speed: 112, swing: 0.35, spin: 0.45, bounce: 0.45, bounceZ: 5.5 }
   ],
   'spin-leg': [
-    { id: 'legbreak', label: 'Leg Break', speed: 88, swing: 0.2, spin: 2.9, bounce: 0.54, bounceZ: 5.8 },
-    { id: 'googly', label: 'Googly', speed: 90, swing: -0.2, spin: -2.7, bounce: 0.52, bounceZ: 6.0 },
-    { id: 'flight', label: 'Flighted', speed: 80, swing: 0.35, spin: 3.2, bounce: 0.58, bounceZ: 6.8 },
-    { id: 'flipper', label: 'Quicker', speed: 102, swing: 0.0, spin: 0.8, bounce: 0.40, bounceZ: 4.9 }
+    { id: 'legbreak', label: 'Leg Break', speed: 88, swing: 0.2, spin: 3.0, bounce: 0.54, bounceZ: 5.8 },
+    { id: 'googly', label: 'Googly', speed: 90, swing: -0.2, spin: -2.8, bounce: 0.52, bounceZ: 6.0 },
+    { id: 'flight', label: 'Flighted', speed: 80, swing: 0.35, spin: 3.3, bounce: 0.58, bounceZ: 6.8 },
+    { id: 'flipper', label: 'Flipper', speed: 102, swing: 0.0, spin: 0.8, bounce: 0.40, bounceZ: 4.9 }
   ],
   'spin-off': [
-    { id: 'offbreak', label: 'Off Break', speed: 87, swing: -0.2, spin: -2.7, bounce: 0.54, bounceZ: 5.8 },
-    { id: 'doosra', label: 'Arm Ball', speed: 97, swing: 0.45, spin: 0.4, bounce: 0.46, bounceZ: 5.6 },
+    { id: 'offbreak', label: 'Off Break', speed: 87, swing: -0.2, spin: -2.8, bounce: 0.54, bounceZ: 5.8 },
+    { id: 'doosra', label: 'Arm Ball', speed: 98, swing: 0.45, spin: 0.4, bounce: 0.46, bounceZ: 5.6 },
     { id: 'carrom', label: 'Top Spin', speed: 92, swing: 0.0, spin: 2.3, bounce: 0.58, bounceZ: 6.4 },
-    { id: 'dart', label: 'Dart', speed: 103, swing: -0.1, spin: -1.0, bounce: 0.40, bounceZ: 7.2 }
+    { id: 'dart', label: 'Dart', speed: 104, swing: -0.1, spin: -1.0, bounce: 0.40, bounceZ: 7.2 }
   ]
 };
 
-// 9 outfielders (excluding bowler and keeper). Origin = center of pitch.
-// Batsman is near z = -9.6 facing +Z? Let's keep coordinates crystal clear:
-// In scene.js:
-//   Striker stumps at z = +9.6 (striker stands at z = +8.8 facing -Z)
-//   Bowler stumps at z = -9.6 (bowler runs from -18 -> -9.2 bowling toward +Z)
-//   Off side for right-hander facing -Z is -X! Wait: let's check cross product!
-//   Right-hander faces -Z (toward bowler). Camera behind striker looks toward -Z.
-//   Screen LEFT is -X (Leg side for right-hander facing -Z!), Screen RIGHT is +X (Off side!).
-//   YES! Facing -Z: Right hand is +X (OFF SIDE), Left hand is -X (LEG SIDE).
-//   So positive angle = Off side (+X), negative angle = Leg side (-X), angle 0 = -Z (Straight).
 export const FIELD_PRESETS = {
+  powerplay: {
+    label: 'Powerplay',
+    positions: [[11, -24], [-11, -24], [23, 2], [24, -14], [4.5, 13.8], [-23, -11], [-23, 4], [-28, 38], [32, 36]]
+  },
   balanced: {
     label: 'Balanced',
-    positions: [
-      [12, -22],   // Mid-off
-      [-12, -22],  // Mid-on
-      [25, -1],    // Point
-      [21, 13],    // Slip/3rd man angle
-      [42, -32],   // Deep Cover
-      [-43, -34],  // Deep Mid-wicket
-      [-26, 2],    // Square Leg
-      [-32, 34],   // Fine Leg
-      [8, -50]     // Long-off
-    ]
+    positions: [[12, -22], [-12, -22], [25, -1], [21, 13], [42, -32], [-43, -34], [-26, 2], [-32, 34], [8, -50]]
   },
   attacking: {
     label: 'Attacking',
-    positions: [
-      [11, -18],   // Short mid-off
-      [-11, -18],  // Short mid-on
-      [19, 6],     // Gully/Point
-      [3.5, 13.5], // First Slip
-      [6.8, 12.2], // Second Slip
-      [22, -13],   // Cover
-      [-21, -8],   // Short Mid-wkt
-      [-22, 6],    // Square Leg
-      [-16, 22]    // Short Fine
-    ]
-  },
-  powerplay: {
-    label: 'Powerplay',
-    positions: [
-      [11, -24],
-      [-11, -24],
-      [23, 2],
-      [24, -14],
-      [4.5, 13.8],
-      [-23, -11],
-      [-23, 4],
-      [-28, 38],
-      [32, 36]
-    ]
+    positions: [[11, -18], [-11, -18], [19, 6], [3.5, 13.5], [6.8, 12.2], [22, -13], [-21, -8], [-22, 6], [-16, 22]]
   },
   death: {
-    label: 'Death Overs',
-    positions: [
-      [18, -52],   // Long-off
-      [-18, -52],  // Long-on
-      [48, -22],   // Deep Cover
-      [-48, -22],  // Deep Mid-wkt
-      [46, 18],    // Deep Point/Backward
-      [-45, 22],   // Deep Sq Leg
-      [22, 48],    // Deep 3rd Man
-      [-24, 48],   // Deep Fine Leg
-      [18, -20]    // Inner Cover
-    ]
+    label: 'Death',
+    positions: [[18, -52], [-18, -52], [48, -22], [-48, -22], [46, 18], [-45, 22], [22, 48], [-24, 48], [18, -20]]
   }
 };
 
+export const CAREER_TIERS = [
+  { id: 'domestic', label: 'Domestic Circuit', minXP: 0, overs: 10, rewardCoins: 200, stadium: 'eden' },
+  { id: 'ipl', label: 'IPL Franchise Pro', minXP: 180, overs: 20, rewardCoins: 450, stadium: 'wankhede' },
+  { id: 'asia', label: 'International Call-Up', minXP: 480, overs: 20, rewardCoins: 700, stadium: 'dubai' },
+  { id: 'worldcup', label: 'World Cup Contender', minXP: 900, overs: 50, rewardCoins: 1200, stadium: 'ahmedabad' },
+  { id: 'legend', label: 'Test Captain Legend', minXP: 1500, overs: 90, rewardCoins: 2000, stadium: 'lords' }
+];
+
 export const COMMENTARY = {
   six: [
-    'MASSIVE! That cleared the stadium roof for SIX!',
-    'Pure timing — launched straight into the crowd!',
-    'Out of the park! Maximum off the meat of the bat!',
-    'Helicopter vibes! What a glorious SIX!',
-    'Picked the length early and sent it sailing — 6!'
+    'MASSIVE! Launched deep into the top tier for SIX!',
+    'Pure sweet-spot timing — out of the stadium!',
+    'Picked up the length in a flash — huge MAXIMUM!',
+    'Standing tall and dispatched miles over long-on!'
   ],
   four: [
-    'CRACKING shot! Races past the rope for FOUR!',
-    'Right out of the middle! Four runs all the way!',
-    'Pierced the gap like a laser — boundary!',
-    'Sweetest cover drive you will see today — FOUR!',
-    'No chance for the fielder! Four more to the total!'
+    'CRACKING stroke! Races across the turf for FOUR!',
+    'Right off the middle — pierced the gap cleanly!',
+    'Textbook drive! Zero chance for the boundary rider.',
+    'Timed like butter — four more on the board!'
   ],
   wicket: [
-    'TIMBER!! Shattered the stumps into pieces!',
-    'GONE! What a massive breakthrough for the bowling side!',
-    'Straight into the safe hands — WICKET!',
-    'Cleaned him up! Unplayable delivery!',
-    'Big appeal... OUT! The crowd erupts!'
+    'TIMBER!! Cartwheeled the off stump out of the ground!',
+    'GONE! Straight into the safe pair of hands!',
+    'Big breakthrough! The stadium erupts!',
+    'Beaten for pace & movement — clean bowled!'
   ],
   dot: [
-    'Good tight line — no run taken.',
-    'Watchful defense straight back down the pitch.',
-    'Beats the bat! Sharp bowling there.',
-    'Solidly played, fielded quickly inside the circle.'
+    'Good tight channel — well left or defended.',
+    'Solid forward defense straight down the pitch.',
+    'Sharp seam movement! Beats the outside edge.',
+    'No run — disciplined fielding inside the circle.'
   ],
   run: [
-    'Quick single! Great running between the wickets.',
-    'Pushed into the gap and they hustle back for two!',
-    'Smart cricket — rotating the strike easily.',
-    'Driven deep, solid running from both batters.'
+    'Quick single! Sharp calling between the wickets.',
+    'Worked into the deep gap for a comfortable two!',
+    'Smart strike rotation keeps the scoreboard ticking.'
   ],
-  wide: ['Strayed down the leg side — WIDE ball!'],
-  noball: ['Overstepped the crease — NO BALL! Free hit feel!']
+  wide: ['Down the leg channel — umpire signals WIDE!']
 };
 
 export function pick(arr) {
