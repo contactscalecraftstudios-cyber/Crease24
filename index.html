@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1930" />
+  <title>Crease 24 — 3D Cricket</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Live Broadcast HUD -->
+  <div id="hud" class="hidden">
+    <div>
+      <div class="top-bar">
+        <div>
+          <div class="score-pill">
+            <div class="team-badge" id="hud-bat-badge">🇮🇳 IND</div>
+            <div class="score-main">
+              <span class="score-num" id="hud-score">0/0</span>
+              <span class="score-ov" id="hud-overs">0.0/2</span>
+            </div>
+            <div class="score-meta">
+              <div>CRR <strong id="hud-crr">0.00</strong></div>
+              <div id="hud-rrr-row" class="hidden">RRR <strong id="hud-rrr">0.00</strong></div>
+            </div>
+            <div class="over-strip" id="hud-over-pills"></div>
+          </div>
+          <div class="chase-pill hidden" id="hud-chase-pill"></div>
+          <div class="player-strip">
+            <div class="mini-stat" id="hud-striker">R. Sharma * <span>0 (0)</span></div>
+            <div class="mini-stat" id="hud-nonstriker">S. Gill <span>0 (0)</span></div>
+            <div class="mini-stat bwl" id="hud-bowler">J. Bumrah <span>0/0 (0.0)</span></div>
+          </div>
+        </div>
+
+        <div class="top-actions interactive">
+          <button class="icon-btn" id="btn-cam" title="Switch Camera">🎥 Cam</button>
+          <button class="icon-btn" id="btn-sound" title="Toggle Sound">🔊</button>
+          <button class="icon-btn" id="btn-pause" title="Pause">⏸</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="center-stage">
+      <div class="replay-indicator hidden" id="hud-replay-badge">● SLOW-MO 3D REPLAY</div>
+      <div class="timing-popup hidden" id="hud-timing-popup"></div>
+      <div class="event-banner hidden" id="hud-event-banner">
+        <div class="badge" id="hud-event-title">SIX!</div>
+        <div class="sub" id="hud-event-sub">94m MAXIMUM</div>
+        <button class="replay-chip interactive hidden" id="btn-replay">↺ Watch 3D Replay</button>
+      </div>
+    </div>
+
+    <div class="bottom-dock">
+      <div class="commentary-bar" id="hud-comm">Welcome to Crease 24!</div>
+
+      <!-- Batting Controls -->
+      <div class="controls-row interactive" id="ctrl-batting">
+        <div class="dir-panel">
+          <div class="panel-label">Shot Direction (WASD / Q E Z C)</div>
+          <div class="dir-grid" id="dir-grid"></div>
+        </div>
+
+        <div class="meter-box">
+          <div class="panel-label">Timing Meter — Hit in Green!</div>
+          <div class="meter-track">
+            <div class="meter-cursor" id="bat-meter-cursor" style="left:0%"></div>
+          </div>
+        </div>
+
+        <div class="shot-grid">
+          <button class="shot-btn shot-defend" data-shot="defend">Defend<small>[S]</small></button>
+          <button class="shot-btn shot-ground" data-shot="ground">Drive<small>[Space / G]</small></button>
+          <button class="shot-btn shot-loft" data-shot="loft">Loft 6<small>[Shift / L]</small></button>
+          <button class="shot-btn shot-special" data-shot="special">Power<small>[P]</small></button>
+        </div>
+      </div>
+
+      <!-- Bowling Controls -->
+      <div class="controls-row interactive hidden" id="ctrl-bowling">
+        <div class="bowl-left">
+          <div class="chip-row" id="delivery-chips"></div>
+          <div class="chip-row" id="field-chips"></div>
+          <div class="chip-row" id="bowler-chips"></div>
+        </div>
+
+        <div class="meter-box">
+          <div class="panel-label">Release Accuracy — Tap in Green!</div>
+          <div class="meter-track">
+            <div class="meter-cursor" id="bowl-meter-cursor" style="left:0%"></div>
+          </div>
+        </div>
+
+        <button class="bowl-btn" id="btn-bowl">BOWL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Menu Overlay -->
+  <div class="overlay" id="overlay-menu">
+    <div class="card">
+      <div class="brand-title">CREASE 24</div>
+      <div class="brand-sub">Real Cricket Control × Dream Cricket 3D Speed</div>
+
+      <div class="menu-grid">
+        <div>
+          <label class="field-label" for="sel-user">Your Team</label>
+          <select class="ui-select" id="sel-user"></select>
+        </div>
+        <div>
+          <label class="field-label" for="sel-opp">Opponent</label>
+          <select class="ui-select" id="sel-opp"></select>
+        </div>
+        <div>
+          <label class="field-label">Overs</label>
+          <div class="seg-row" id="seg-overs">
+            <button class="seg-btn active" data-overs="2">2 OV</button>
+            <button class="seg-btn" data-overs="3">3 OV</button>
+            <button class="seg-btn" data-overs="5">5 OV</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Difficulty</label>
+          <div class="seg-row" id="seg-diff">
+            <button class="seg-btn" data-diff="easy">Easy</button>
+            <button class="seg-btn active" data-diff="pro">Pro</button>
+            <button class="seg-btn" data-diff="legend">Legend</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Stadium Time</label>
+          <div class="seg-row" id="seg-light">
+            <button class="seg-btn active" data-light="night">Night</button>
+            <button class="seg-btn" data-light="dusk">Dusk</button>
+            <button class="seg-btn" data-light="day">Day</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Camera</label>
+          <div class="seg-row" id="seg-cam">
+            <button class="seg-btn active" data-cam="batsman">Batsman</button>
+            <button class="seg-btn" data-cam="pro">Pro</button>
+            <button class="seg-btn" data-cam="broadcast">TV</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="btn-play">Play Quick Match</button>
+      <div class="career-strip">
+        <div class="career-item"><b id="st-wins">0</b><span>Wins</span></div>
+        <div class="career-item"><b id="st-high">0</b><span>High Score</span></div>
+        <div class="career-item"><b id="st-six">0</b><span>Sixes</span></div>
+        <div class="career-item"><b id="st-four">0</b><span>Fours</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toss Overlay -->
+  <div class="overlay hidden" id="overlay-toss">
+    <div class="card" style="text-align:center">
+      <div class="brand-title" style="font-size:28px">MATCH TOSS</div>
+      <div class="brand-sub" id="toss-matchup">IND vs AUS</div>
+      <p id="toss-text" style="margin:10px 0 18px;font-weight:700;color:#e2e8f0">Call Heads or Tails!</p>
+      <div class="seg-row" id="toss-call-row">
+        <button class="primary-btn" id="btn-heads">Heads</button>
+        <button class="primary-btn" id="btn-tails" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#082f49">Tails</button>
+      </div>
+      <div class="seg-row hidden" id="toss-pick-row">
+        <button class="primary-btn" id="btn-choose-bat">Bat First</button>
+        <button class="primary-btn" id="btn-choose-bowl" style="background:linear-gradient(135deg,#facc15,#f97316);color:#1c1917">Bowl First</button>
+      </div>
+      <button class="primary-btn hidden" id="btn-toss-start">Start Match</button>
+      <button class="secondary-btn" id="btn-toss-back">Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- Innings Break / Match Result Overlay -->
+  <div class="overlay hidden" id="overlay-summary">
+    <div class="card">
+      <div class="brand-title" style="font-size:28px" id="sum-title">INNINGS BREAK</div>
+      <div class="brand-sub" id="sum-sub">TARGET: 25 RUNS</div>
+      <div id="sum-body"></div>
+      <button class="primary-btn" id="btn-sum-next">Start 2nd Innings</button>
+      <button class="secondary-btn" id="btn-sum-menu">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div class="overlay hidden" id="overlay-pause">
+    <div class="card" style="text-align:center;max-width:340px">
+      <div class="brand-title" style="font-size:26px">PAUSED</div>
+      <p style="font-size:12px;color:#94a3b8;margin:8px 0 14px">
+        Batting: WASD/QEZC aim • S Defend • Space/G Drive • L/Shift Loft • P Power<br/>
+        Bowling: Drag pitch marker • Arrows nudge • Space Bowl / Release
+      </p>
+      <button class="primary-btn" id="btn-resume">Resume</button>
+      <button class="secondary-btn" id="btn-pause-menu">Quit to Menu</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { TEAMS, SHOT_DIRS, FIELD_PRESETS } from './src/data.js';
+    import { CricketGame } from './src/game.js';
+
+    const $ = (id) => document.getElementById(id);
+
+    // Populate team dropdowns
+    TEAMS.forEach((t, i) => {
+      const o1 = document.createElement('option');
+      o1.value = i;
+      o1.textContent = `${t.flag} ${t.name}`;
+      $('sel-user').appendChild(o1);
+
+      const o2 = document.createElement('option');
+      o2.value = i;
+      o2.textContent = `${t.flag} ${t.name}`;
+      $('sel-opp').appendChild(o2);
+    });
+    $('sel-user').value = '0';
+    $('sel-opp').value = '1';
+
+    // Build 8-way direction wheel
+    const dirLayout = [
+      'midwicket', 'straight', 'cover',
+      'squareleg', null, 'point',
+      'fineleg', 'midon', 'thirdman'
+    ];
+    const dirGrid = $('dir-grid');
+    dirLayout.forEach((id) => {
+      if (!id) {
+        const c = document.createElement('div');
+        c.className = 'dir-center';
+        c.textContent = '🏏';
+        dirGrid.appendChild(c);
+        return;
+      }
+      const d = SHOT_DIRS.find((x) => x.id === id);
+      const b = document.createElement('button');
+      b.className = 'dir-btn';
+      b.dataset.dir = id;
+      b.textContent = d.label;
+      b.addEventListener('click', () => game.setShotDir(id));
+      dirGrid.appendChild(b);
+    });
+
+    let lastHudState = null;
+
+    function fmtOvers(balls) {
+      return `${Math.floor(balls / 6)}.${balls % 6}`;
+    }
+
+    function renderSummaryTable(inns) {
+      const bats = inns.batStats.slice(0, 6).map((b) =>
+        `<tr><td>${b.name}${b.out ? '' : '*'}</td><td><b>${b.r}</b></td><td>${b.b}</td><td>${b.f4}</td><td>${b.f6}</td></tr>`
+      ).join('');
+      return `
+        <div style="font-weight:900;font-size:14px;color:#a3e635;margin-top:8px">
+          ${inns.team.flag} ${inns.team.name} — ${inns.runs}/${inns.wickets} (${fmtOvers(inns.balls)} ov)
+        </div>
+        <table class="sum-table">
+          <thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr></thead>
+          <tbody>${bats}</tbody>
+        </table>
+      `;
+    }
+
+    const game = new CricketGame($('game-canvas'), (s) => {
+      lastHudState = s;
+
+      // Overlays visibility
+      $('overlay-menu').classList.toggle('hidden', s.phase !== 'menu');
+      $('overlay-toss').classList.toggle('hidden', s.phase !== 'toss');
+      $('overlay-summary').classList.toggle('hidden', s.phase !== 'innings_break' && s.phase !== 'result');
+      $('overlay-pause').classList.toggle('hidden', !s.paused);
+      $('hud').classList.toggle('hidden', s.phase === 'menu' || s.phase === 'toss');
+
+      // Menu career stats
+      $('st-wins').textContent = s.save.wins;
+      $('st-high').textContent = s.save.highScore;
+      $('st-six').textContent = s.save.sixes;
+      $('st-four').textContent = s.save.fours;
+
+      // Sync active lighting/camera buttons
+      document.querySelectorAll('#seg-light .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.light === s.config.lighting));
+      document.querySelectorAll('#seg-cam .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.cam === s.config.camera));
+      $('btn-sound').textContent = s.save.sound ? '🔊' : '🔇';
+
+      // Toss UI
+      if (s.phase === 'toss') {
+        const ut = TEAMS[s.config.userTeamIdx];
+        const ot = TEAMS[s.config.oppTeamIdx];
+        $('toss-matchup').textContent = `${ut.flag} ${ut.short} vs ${ot.short} ${ot.flag} • ${s.config.overs} OV`;
+        const tr = s.tossResult;
+        $('toss-call-row').classList.toggle('hidden', !!tr);
+        $('toss-pick-row').classList.toggle('hidden', !tr || !tr.won);
+        $('btn-toss-start').classList.toggle('hidden', !tr || tr.won);
+        $('toss-text').textContent = s.commentary;
+      }
+
+      // Summary / Break / Result
+      if (s.phase === 'innings_break') {
+        $('sum-title').textContent = 'INNINGS BREAK';
+        $('sum-sub').textContent = `TARGET: ${s.target} RUNS IN ${s.config.overs * 6} BALLS`;
+        $('sum-body').innerHTML = s.innsSummary.map(renderSummaryTable).join('');
+        $('btn-sum-next').textContent = 'Start 2nd Innings';
+      } else if (s.phase === 'result') {
+        $('sum-title').textContent = s.matchResult?.won ? 'VICTORY!' : 'MATCH OVER';
+        $('sum-sub').textContent = s.matchResult?.msg || '';
+        $('sum-body').innerHTML = s.innsSummary.map(renderSummaryTable).join('');
+        $('btn-sum-next').textContent = 'Play Rematch';
+      }
+
+      // Broadcast HUD
+      const badge = $('hud-bat-badge');
+      badge.textContent = `${s.batTeam.flag} ${s.batTeam.short}`;
+      badge.style.background = `linear-gradient(135deg, ${s.batTeam.jersey}, #0f172a)`;
+      $('hud-score').textContent = `${s.runs}/${s.wickets}`;
+      $('hud-overs').textContent = `${fmtOvers(s.balls)}/${s.config.overs}`;
+      $('hud-crr').textContent = s.rr;
+      $('hud-rrr-row').classList.toggle('hidden', !s.rrr);
+      if (s.rrr) $('hud-rrr').textContent = s.rrr;
+
+      const chase = $('hud-chase-pill');
+      chase.classList.toggle('hidden', !s.target);
+      if (s.target) chase.textContent = `Need ${s.need} runs from ${s.ballsLeft} balls`;
+
+      // Over pills
+      $('hud-over-pills').innerHTML = s.thisOver.map((p) => {
+        const cls = p === '4' ? 'b-4' : p === '6' ? 'b-6' : p === 'W' ? 'b-W' : (p === 'Wd' || p === 'Nb') ? 'b-Wd' : '';
+        return `<span class="ball-dot ${cls}">${p}</span>`;
+      }).join('');
+
+      $('hud-striker').innerHTML = `${s.striker.name} *<span>${s.striker.r} (${s.striker.b})</span>`;
+      $('hud-nonstriker').innerHTML = `${s.nonStriker.name}<span>${s.nonStriker.r} (${s.nonStriker.b})</span>`;
+      $('hud-bowler').innerHTML = `${s.bowler.name}<span>${s.bowler.w}/${s.bowler.r} (${fmtOvers(s.bowler.oBalls)})</span>`;
+
+      $('hud-comm').textContent = s.commentary;
+      $('hud-replay-badge').classList.toggle('hidden', s.phase !== 'replay');
+
+      // Timing popup
+      const tp = $('hud-timing-popup');
+      tp.classList.toggle('hidden', !s.timingGrade || s.phase === 'outcome' || s.phase === 'replay');
+      if (s.timingGrade) {
+        tp.textContent = s.timingGrade;
+        tp.style.color = s.timingGrade === 'PERFECT!' ? '#a3e635' : s.timingGrade === 'GOOD' ? '#facc15' : '#fb7185';
+      }
+
+      // Event Banner
+      const eb = $('hud-event-banner');
+      const showEvent = s.lastEvent && (s.phase === 'outcome');
+      eb.classList.toggle('hidden', !showEvent);
+      if (showEvent) {
+        eb.style.borderColor = s.lastEvent.color;
+        $('hud-event-title').textContent = s.lastEvent.badge;
+        $('hud-event-title').style.color = s.lastEvent.color;
+        $('hud-event-sub').textContent = s.lastEvent.sub || '';
+        $('btn-replay').classList.toggle('hidden', !s.canReplay);
+      }
+
+      // Toggle Batting / Bowling dock
+      $('ctrl-batting').classList.toggle('hidden', !s.userBatting);
+      $('ctrl-bowling').classList.toggle('hidden', s.userBatting);
+
+      // Update direction active button
+      document.querySelectorAll('.dir-btn').forEach((b) => b.classList.toggle('active', b.dataset.dir === s.shotDirId));
+      // Sweet spot (80%) aligns visually with exact arrivalMs (timingRatio = 1.0)
+      $('bat-meter-cursor').style.left = `${Math.min(100, Math.max(0, s.timingRatio * 80))}%`;
+
+      // Bowling chips & meter
+      if (!s.userBatting) {
+        $('bowl-meter-cursor').style.left = `${Math.min(100, Math.max(0, s.meterVal * 100))}%`;
+        const bBtn = $('btn-bowl');
+        bBtn.textContent = s.phase === 'meter' ? 'RELEASE!' : 'BOWL';
+        bBtn.classList.toggle('release', s.phase === 'meter');
+
+        const dc = $('delivery-chips');
+        dc.innerHTML = s.deliveries.map((d, i) =>
+          `<button class="chip-btn ${i === s.deliveryIdx ? 'active' : ''}" data-del="${i}">${d.label}</button>`
+        ).join('');
+        dc.querySelectorAll('[data-del]').forEach((el) => el.addEventListener('click', () => game.setDelivery(Number(el.dataset.del))));
+
+        const fc = $('field-chips');
+        fc.innerHTML = Object.entries(FIELD_PRESETS).map(([k, v]) =>
+          `<button class="chip-btn ${k === s.fieldPreset ? 'field-active' : ''}" data-fld="${k}">${v.label}</button>`
+        ).join('');
+        fc.querySelectorAll('[data-fld]').forEach((el) => el.addEventListener('click', () => game.setFieldPreset(el.dataset.fld)));
+
+        const bc = $('bowler-chips');
+        if (s.balls % 6 === 0 && s.phase === 'ready') {
+          bc.classList.remove('hidden');
+          bc.innerHTML = s.bowlersList.slice(0, 4).map((b) =>
+            `<button class="chip-btn ${b.idx === s.currentBowlerIdx ? 'active' : ''}" ${b.idx === s.lastBowlerIdx ? 'disabled style="opacity:0.4"' : ''} data-bwl="${b.idx}">${b.name}</button>`
+          ).join('');
+          bc.querySelectorAll('[data-bwl]').forEach((el) => el.addEventListener('click', () => game.selectBowler(Number(el.dataset.bwl))));
+        } else {
+          bc.classList.add('hidden');
+        }
+      }
+    });
+
+    // Menu listeners
+    $('sel-user').addEventListener('change', (e) => game.setConfig({ userTeamIdx: Number(e.target.value) }));
+    $('sel-opp').addEventListener('change', (e) => game.setConfig({ oppTeamIdx: Number(e.target.value) }));
+    document.querySelectorAll('#seg-overs .seg-btn').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#seg-overs .seg-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      game.setConfig({ overs: Number(b.dataset.overs) });
+    }));
+    document.querySelectorAll('#seg-diff .seg-btn').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#seg-diff .seg-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      game.setConfig({ difficulty: b.dataset.diff });
+    }));
+    document.querySelectorAll('#seg-light .seg-btn').forEach((b) => b.addEventListener('click', () => game.setConfig({ lighting: b.dataset.light })));
+    document.querySelectorAll('#seg-cam .seg-btn').forEach((b) => b.addEventListener('click', () => game.setConfig({ camera: b.dataset.cam })));
+
+    $('btn-play').addEventListener('click', () => game.openToss());
+    $('btn-heads').addEventListener('click', () => game.flipToss('heads'));
+    $('btn-tails').addEventListener('click', () => game.flipToss('tails'));
+    $('btn-choose-bat').addEventListener('click', () => game.startMatch(true));
+    $('btn-choose-bowl').addEventListener('click', () => game.startMatch(false));
+    $('btn-toss-start').addEventListener('click', () => game.startMatch(game.userBatting));
+    $('btn-toss-back').addEventListener('click', () => game.goMenu());
+
+    $('btn-sum-next').addEventListener('click', () => {
+      if (lastHudState?.phase === 'innings_break') game.startSecondInnings();
+      else game.openToss();
+    });
+    $('btn-sum-menu').addEventListener('click', () => game.goMenu());
+
+    $('btn-cam').addEventListener('click', () => game.cycleCamera());
+    $('btn-sound').addEventListener('click', () => game.toggleSound());
+    $('btn-pause').addEventListener('click', () => game.setPaused(true));
+    $('btn-resume').addEventListener('click', () => game.setPaused(false));
+    $('btn-pause-menu').addEventListener('click', () => game.goMenu());
+    $('btn-replay').addEventListener('click', () => game.playReplay());
+
+    document.querySelectorAll('[data-shot]').forEach((b) => {
+      b.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        game.triggerShot(b.dataset.shot);
+      });
+    });
+
+    $('btn-bowl').addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      game.triggerBowl();
+    });
+
+    // Keyboard controls (Windows Chrome)
+    window.addEventListener('keydown', (e) => {
+      if (!lastHudState || lastHudState.phase === 'menu' || lastHudState.phase === 'toss') return;
+      const k = e.key.toLowerCase();
+      if (k === 'escape') { game.setPaused(!lastHudState.paused); return; }
+      if (lastHudState.paused) return;
+
+      if (lastHudState.userBatting) {
+        if (k === 'w' || k === 'arrowup') game.setShotDir('straight');
+        else if (k === 'e') game.setShotDir('cover');
+        else if (k === 'd' || k === 'arrowright') game.setShotDir('point');
+        else if (k === 'c') game.setShotDir('thirdman');
+        else if (k === 'z') game.setShotDir('fineleg');
+        else if (k === 'a' || k === 'arrowleft') game.setShotDir('squareleg');
+        else if (k === 'q') game.setShotDir('midwicket');
+        else if (k === 'x') game.setShotDir('midon');
+        else if (k === 's') game.triggerShot('defend');
+        else if (k === ' ' || k === 'g') { e.preventDefault(); game.triggerShot('ground'); }
+        else if (k === 'l' || k === 'shift') game.triggerShot('loft');
+        else if (k === 'p') game.triggerShot('special');
+      } else {
+        if (k === 'arrowleft' || k === 'a') game.nudgeMarker(-0.14, 0);
+        else if (k === 'arrowright' || k === 'd') game.nudgeMarker(0.14, 0);
+        else if (k === 'arrowup' || k === 'w') game.nudgeMarker(0, -0.35);
+        else if (k === 'arrowdown' || k === 's') game.nudgeMarker(0, 0.35);
+        else if (k === ' ' || k === 'enter') { e.preventDefault(); game.triggerBowl(); }
+      }
+      if (k === 'r' && lastHudState.canReplay) game.playReplay();
+    });
+
+    // Register service worker for PWA install/offline support
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

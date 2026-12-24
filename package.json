@@ -1,0 +1,17 @@
+{
+  "name": "crease24",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Crease 24 — 3D Web Cricket Game & Android APK",
+  "scripts": {
+    "prepare-www": "node -e \"const fs=require('fs'),p=require('path'); fs.rmSync('www',{recursive:true,force:true}); fs.mkdirSync('www/vendor',{recursive:true}); ['index.html','style.css','sw.js','manifest.webmanifest','icon.svg'].forEach(f=>fs.copyFileSync(f,p.join('www',f))); fs.cpSync('src','www/src',{recursive:true}); fs.cpSync('node_modules/three/build','www/vendor',{recursive:true}); let h=fs.readFileSync('www/index.html','utf8'); h=h.replace('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js','./vendor/three.module.js'); fs.writeFileSync('www/index.html',h);\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

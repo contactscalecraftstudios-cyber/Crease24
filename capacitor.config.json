@@ -1,0 +1,12 @@
+{
+  "appId": "com.crease24.cricket",
+  "appName": "Crease 24",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#060f24"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
