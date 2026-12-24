@@ -1226,6 +1226,37 @@ export class CricketScene {
     }
   }
 
+  // Visually sprint BOTH striker & non-striker between creases (+8.8 <-> -8.8)!
+  updateRunners(runProgress, completedRuns, isSprinting, leftHanded = false) {
+    const startEnd = completedRuns % 2 === 0 ? STRIKER_STUMP_Z - 1.05 : BOWLER_STUMP_Z + 1.05;
+    const targetEnd = -startEnd;
+    const zS = THREE.MathUtils.lerp(startEnd, targetEnd, runProgress);
+    const zNS = THREE.MathUtils.lerp(targetEnd, startEnd, runProgress);
+
+    this.striker.root.position.set(leftHanded ? 0.92 : -0.92, 0, zS);
+    this.nonStriker.root.position.set(leftHanded ? -0.92 : 0.92, 0, zNS);
+    this.striker.root.rotation.y = targetEnd < startEnd ? Math.PI : 0;
+    this.nonStriker.root.rotation.y = targetEnd < startEnd ? 0 : Math.PI;
+
+    const animateRunner = (rig) => {
+      if (isSprinting) {
+        const s = Math.sin(this.time * 18);
+        rig.legL.rotation.set(s * 0.85, 0, 0);
+        rig.legR.rotation.set(-s * 0.85, 0, 0);
+        rig.armL.rotation.set(-s * 0.65, 0, 0.12);
+        rig.armR.rotation.set(s * 0.65, 0, -0.12);
+        rig.torso.rotation.set(0.34, 0, 0);
+        if (rig.batPivot) rig.batPivot.rotation.set(0.35, 0, 0);
+      } else {
+        rig.legL.rotation.set(0, 0, 0);
+        rig.legR.rotation.set(0, 0, 0);
+        rig.torso.rotation.set(0.14, 0, 0);
+      }
+    };
+    animateRunner(this.striker);
+    animateRunner(this.nonStriker);
+  }
+
   poseBowler(runPhase = 0, bowling = false) {
     const { legL, legR, armL, armR, torso } = this.bowler;
     if (!bowling) {

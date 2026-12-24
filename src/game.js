@@ -41,7 +41,7 @@ function loadSave() {
         wins: 0, matches: 0, sixes: 0, fours: 0, highScore: 0,
         camera: 'batsman', lighting: 'night', stadium: 'wankhede',
         batDiff: 'pro', bowlDiff: 'pro', sound: true,
-        voiceComm: true, runMode: 'auto', controlsMode: 'buttons'
+        voiceComm: false, runMode: 'manual', controlsMode: 'buttons'
       },
       JSON.parse(localStorage.getItem(STORE_KEY) || '{}')
     );
@@ -50,7 +50,7 @@ function loadSave() {
       wins: 0, matches: 0, sixes: 0, fours: 0, highScore: 0,
       camera: 'batsman', lighting: 'night', stadium: 'wankhede',
       batDiff: 'pro', bowlDiff: 'pro', sound: true,
-      voiceComm: true, runMode: 'auto', controlsMode: 'buttons'
+      voiceComm: false, runMode: 'manual', controlsMode: 'buttons'
     };
   }
 }
@@ -104,11 +104,15 @@ export class CricketGame {
     this.lastWicketInfo = null;
     this.lastTimingMs = null;
 
-    // Manual running state
+    // Manual Running Between Wickets (1 run per R press, live Safe/Tight/Danger!)
     this.manualRunActive = false;
-    this.manualRunsTaken = 0;
-    this.runRiskTimer = 0;
-    this.runSprintT = 0;
+    this.manualRunsTaken = 0; // completed runs
+    this.isRunningNow = false; // currently sprinting across pitch
+    this.runProgress = 0; // 0..1 across 22 yards
+    this.runCall = 'SAFE'; // 'SAFE' | 'TIGHT' | 'DANGER'
+    this.throwEta = 3.0; // seconds until ball reaches stumps
+    this.runBallDist = 0;
+    this.runThrowStarted = false;
     this.swipeStart = null;
 
     // Selections
@@ -481,28 +485,64 @@ export class CricketGame {
     this.emitHud();
   }
 
-  // Manual Running controls (when save.runMode === 'manual')
-  callExtraRun() {
-    if (!this.manualRunActive) return;
-    this.manualRunsTaken += 1;
-    this.runRiskTimer -= 0.45;
-    this.runSprintT = 1.0;
-    audio.dive();
-    if (this.runRiskTimer <= 0 && Math.random() < 0.42) {
-      this.manualRunActive = false;
-      this.scene3d.breakStumps(new THREE.Vector3(0, 1, 14), 'striker');
-      this.finishBall(this.manualRunsTaken - 1, 'W', 'RUN OUT!');
-      return;
-    }
-    this.commentary = `Pushing hard for run ${this.manualRunsTaken}!`;
-    this.emitHud();
+  // Compute live SAFE / TIGHT / DANGER call based on fielder distance & throw time!
+  _computeRunSafety() {
+    let minFielderDist = 99;
+    this.scene3d.fielders.forEach((f) => {
+      const d = Math.hypot(f.root.position.x - this.ballPos.x, f.root.position.z - this.ballPos.z);
+      if (d < minFielderDist) minFielderDist = d;
+    });
+    const ballToStumps = Math.hypot(this.ballPos.x, this.ballPos.z - STRIKER_STUMP_Z);
+    const estPickup = minFielderDist / 7.2;
+    const estThrow = ballToStumps / 24.0;
+    this.throwEta = Math.max(0.25, estPickup + estThrow + 0.35);
+    const runDuration = 1.45;
+    const margin = this.throwEta - runDuration;
+    if (margin >= 0.95) this.runCall = 'SAFE';
+    else if (margin >= 0.15) this.runCall = 'TIGHT';
+    else this.runCall = 'DANGER';
   }
 
-  stopAndDive() {
+  // Triggered by [R] key or RUN button — takes EXACTLY ONE RUN per press!
+  requestRun() {
+    if (!this.userBatting) return;
+    if (this.phase === 'hit' && this.hitBounced && !this.manualRunActive) {
+      // Allow pressing R immediately while ball rolls into outfield!
+      this.manualRunActive = true;
+      this.manualRunsTaken = 0;
+      this.isRunningNow = true;
+      this.runProgress = 0;
+      this.runThrowStarted = false;
+      this._computeRunSafety();
+      this.phase = 'running';
+      audio.dive();
+      this.commentary = 'Running hard for 1!';
+      this.emitHud();
+      return;
+    }
+    if (this.phase === 'running' && this.manualRunActive && !this.isRunningNow) {
+      // Already safe at crease after Run #N -> pressing R launches Run #(N+1)!
+      this.isRunningNow = true;
+      this.runProgress = 0;
+      audio.dive();
+      this.commentary = this.runCall === 'DANGER'
+        ? `RISKY! Pushing for run ${this.manualRunsTaken + 1} against the throw!`
+        : `Calling YES for run ${this.manualRunsTaken + 1}!`;
+      this.emitHud();
+    }
+  }
+
+  stopAndHoldCrease() {
     if (!this.manualRunActive) return;
+    if (this.isRunningNow && this.runProgress < 0.72) {
+      // Turn back / dive safely back to start crease
+      this.isRunningNow = false;
+      this.runProgress = 0;
+    }
     this.manualRunActive = false;
     audio.dive();
-    this.finishBall(this.manualRunsTaken, this.manualRunsTaken === 0 ? 'DOT' : String(this.manualRunsTaken), this.manualRunsTaken > 0 ? `SAFE DIVE • ${this.manualRunsTaken} RUN${this.manualRunsTaken > 1 ? 'S' : ''}` : 'NO RUN');
+    const r = this.manualRunsTaken;
+    this.finishBall(r, r === 0 ? 'DOT' : String(r), r > 0 ? `SAFE AT CREASE • ${r} RUN${r > 1 ? 'S' : ''}` : 'NO RUN');
   }
 
   cycleCamera() {
@@ -1044,7 +1084,7 @@ export class CricketGame {
       label = subText === 'BOWLED' ? 'BOWLED!' : subText === 'RUN OUT!' ? 'RUN OUT!' : 'WICKET!';
       color = '#ef4444'; pill = 'W';
       this.scene3d.setUmpireSignal('out', 2.4);
-      audio.stumps(); audio.crowdCheer(0.9); audio.stinger('wicket');
+      audio.stumps(); audio.crowdCheer(0.9); audio.stinger('wicket'); audio.playRealClip('wicket');
       this.commentary = pick(COMMENTARY.wicket);
       audio.speak(this.commentary, this.save.voiceComm);
     } else if (runs === 6) {
@@ -1053,7 +1093,7 @@ export class CricketGame {
       if (this.userBatting) { this.save.sixes += 1; this.userMatchStats.f6 += 1; }
       label = 'SIX!'; color = '#facc15';
       this.scene3d.setUmpireSignal('six', 2.4);
-      audio.crowdCheer(1.0); audio.stinger('six');
+      audio.crowdCheer(1.0); audio.stinger('six'); audio.playRealClip('six');
       this.scene3d.spawnFireworks(new THREE.Vector3(this.ballPos.x * 0.5, 16, this.ballPos.z * 0.5), 48);
       this.commentary = pick(COMMENTARY.six);
       audio.speak(this.commentary, this.save.voiceComm);
@@ -1063,7 +1103,7 @@ export class CricketGame {
       if (this.userBatting) { this.save.fours += 1; this.userMatchStats.f4 += 1; }
       label = 'FOUR!'; color = '#a3e635';
       this.scene3d.setUmpireSignal('four', 2.2);
-      audio.crowdCheer(0.75); audio.stinger('four');
+      audio.crowdCheer(0.75); audio.stinger('four'); audio.playRealClip('four');
       this.commentary = pick(COMMENTARY.four);
       audio.speak(this.commentary, this.save.voiceComm);
     } else if (outcomeType === 'WD') {
@@ -1219,7 +1259,7 @@ export class CricketGame {
     this.scene3d.render();
 
     this.hudTick += dt;
-    if (this.hudTick >= 0.05 && ['ball', 'meter', 'hit'].includes(this.phase)) {
+    if (this.hudTick >= 0.05 && ['ball', 'meter', 'hit', 'running'].includes(this.phase)) {
       this.hudTick = 0;
       this.emitHud();
     }
@@ -1334,12 +1374,19 @@ export class CricketGame {
         else this.finishBall(4, '4', `${Math.round(distFromOrigin)}m FOUR!`);
       } else if (stoppedByFielder || (this.hitBounced && Math.hypot(this.ballVel.x, this.ballVel.z) < 1.85)) {
         const estRuns = distFromOrigin > 44 ? 3 : distFromOrigin > 26 ? 2 : distFromOrigin > 9.5 ? 1 : 0;
-        if (this.userBatting && this.save.runMode === 'manual' && estRuns > 0 && !this.manualRunActive) {
+        if (this.userBatting && this.save.runMode === 'manual' && distFromOrigin > 7 && !this.manualRunActive) {
           this.manualRunActive = true;
-          this.manualRunsTaken = 1;
-          this.runRiskTimer = 1.6;
+          this.manualRunsTaken = 0;
+          this.isRunningNow = false;
+          this.runProgress = 0;
+          this.runThrowStarted = false;
+          this._computeRunSafety();
           this.phase = 'running';
-          this.commentary = 'Ball in outfield! Tap RUN for extra or STOP/DIVE!';
+          this.commentary = this.runCall === 'SAFE'
+            ? 'Gap found! Press [R] to take Run 1 — SAFE!'
+            : this.runCall === 'TIGHT'
+              ? 'Tight fielding! Press [R] for a quick single or STOP.'
+              : 'Ball right at fielder — DANGEROUS to run!';
           this.emitHud();
         } else {
           this.finishBall(estRuns, estRuns === 0 ? 'DOT' : String(estRuns), estRuns > 0 ? `FIELDED • ${estRuns} RUN${estRuns > 1 ? 'S' : ''}` : 'NO RUN');
@@ -1347,11 +1394,50 @@ export class CricketGame {
       }
     }
     if (this.phase === 'running' && this.manualRunActive) {
-      this.runRiskTimer -= dt;
-      this.scene3d.poseStriker('run', 0, isLH);
-      if (this.runRiskTimer <= 0) {
-        this.manualRunActive = false;
-        this.finishBall(this.manualRunsTaken, String(this.manualRunsTaken), `SAFE • ${this.manualRunsTaken} RUN${this.manualRunsTaken > 1 ? 'S' : ''}`);
+      // Fielder throw countdown runs live in background
+      this.throwEta = Math.max(0, this.throwEta - dt);
+      if (this.isRunningNow) {
+        // Sprint visibly across the 22-yard pitch!
+        this.runProgress += dt * 0.78;
+        this.scene3d.updateRunners(Math.min(1, this.runProgress), this.manualRunsTaken, true, isLH);
+
+        // Animate throw ball flying back to stumps when throwEta hits 0.55
+        if (this.throwEta <= 0.55 && this.runProgress < 0.96) {
+          const targetZ = this.manualRunsTaken % 2 === 0 ? BOWLER_STUMP_Z : STRIKER_STUMP_Z;
+          this.ballPos.lerp(new THREE.Vector3(0, 0.6, targetZ), Math.min(1, dt * 8.5));
+          this.scene3d.setBallPos(this.ballPos);
+          this.scene3d.pushTrail(this.ballPos, '#ef4444');
+        }
+
+        // Check RUN OUT if throw arrives before batter reaches crease!
+        if (this.throwEta <= 0.05 && this.runProgress < 0.92) {
+          this.manualRunActive = false;
+          this.isRunningNow = false;
+          this.scene3d.breakStumps(new THREE.Vector3(0, 1, 14), this.manualRunsTaken % 2 === 0 ? 'bowler' : 'striker');
+          this.finishBall(this.manualRunsTaken, 'W', 'RUN OUT!');
+          return;
+        }
+
+        // Completed EXACTLY 1 run! Pause at crease and show live SAFE / TIGHT / DANGER for next run!
+        if (this.runProgress >= 1.0) {
+          this.manualRunsTaken += 1;
+          this.isRunningNow = false;
+          this.runProgress = 0;
+          this.scene3d.updateRunners(0, this.manualRunsTaken, false, isLH);
+          // Re-evaluate live safety for the NEXT run (each run gets tighter!)
+          this.throwEta = Math.max(0.4, 2.2 - this.manualRunsTaken * 0.72 + Math.random() * 0.45);
+          this.runCall = this.throwEta >= 1.65 ? 'SAFE' : this.throwEta >= 0.95 ? 'TIGHT' : 'DANGER';
+          this.commentary = `Run ${this.manualRunsTaken} complete! ${this.runCall === 'SAFE' ? 'Press [R] for another!' : this.runCall === 'TIGHT' ? 'Tight for next — [R] or STOP!' : 'DANGEROUS — STOP to stay safe!'}`;
+          this.emitHud();
+        }
+      } else {
+        // Holding at crease; auto-finish once fielder collects/returns ball to keeper
+        this.scene3d.updateRunners(0, this.manualRunsTaken, false, isLH);
+        if (this.throwEta <= 0) {
+          const r = this.manualRunsTaken;
+          this.manualRunActive = false;
+          this.finishBall(r, r === 0 ? 'DOT' : String(r), r > 0 ? `${r} RUN${r > 1 ? 'S' : ''} TAKEN` : 'NO RUN');
+        }
       }
     }
     if (this.phase === 'outcome') {
@@ -1394,6 +1480,7 @@ export class CricketGame {
       drsModal: this.drsModal, drsReviews: { ...this.drsReviews },
       canDrs: this.phase === 'outcome' && !!this.lastWicketInfo && (this.userBatting ? this.drsReviews.bat > 0 : this.drsReviews.bowl > 0),
       manualRunActive: this.manualRunActive, manualRunsTaken: this.manualRunsTaken,
+      isRunningNow: this.isRunningNow, runProgress: this.runProgress, runCall: this.runCall, throwEta: this.throwEta,
       batTeam: bt, bowlTeam: bw, runs: this.runs, wickets: this.wickets, balls: this.balls,
       maxBalls, target: this.target, need: this.target ? Math.max(0, this.target - this.runs) : null,
       ballsLeft, rr, rrr, thisOver: [...this.thisOver],
