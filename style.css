@@ -560,9 +560,41 @@ select.ui-select, input.ui-input {
 }
 .manual-run-bar {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   margin-top: 8px;
+  background: var(--bg-glass-strong);
+  border: 2px solid var(--lime);
+  border-radius: 16px;
+  padding: 10px 16px;
+  backdrop-filter: blur(10px);
+  min-width: 260px;
 }
+.manual-run-bar.call-SAFE { border-color: #22c55e; }
+.manual-run-bar.call-TIGHT { border-color: #facc15; }
+.manual-run-bar.call-DANGER { border-color: #ef4444; }
+.run-call-badge {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.run-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 99px;
+  background: #1e293b;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.run-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #a3e635, #38bdf8);
+  transition: width 0.05s linear;
+}
+.run-btn-row { display: flex; gap: 8px; }
 .run-btn {
   padding: 12px 22px;
   border-radius: 999px;

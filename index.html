@@ -61,8 +61,12 @@
       <div class="replay-indicator hidden" id="hud-replay-badge">● SLOW-MO 3D REPLAY</div>
       <div class="timing-popup hidden" id="hud-timing-popup"></div>
       <div class="manual-run-bar interactive hidden" id="hud-run-bar">
-        <button class="run-btn" id="btn-run-extra">🏃 RUN! (+1)</button>
-        <button class="dive-btn" id="btn-run-stop">🤿 STOP / DIVE</button>
+        <div class="run-call-badge" id="run-call-badge">🟢 SAFE — TAKE RUN!</div>
+        <div class="run-track"><i id="run-progress-fill" style="width:0%"></i></div>
+        <div class="run-btn-row">
+          <button class="run-btn" id="btn-run-extra">🏃 RUN [R]</button>
+          <button class="dive-btn" id="btn-run-stop">STOP / HOLD [S]</button>
+        </div>
       </div>
       <div class="event-banner hidden" id="hud-event-banner">
         <div class="badge" id="hud-event-title">SIX!</div>
@@ -591,9 +595,29 @@
         uc.stroke();
       }
 
-      // Manual run bar
-      $('hud-run-bar').classList.toggle('hidden', !s.manualRunActive);
-      $('btn-run-extra').textContent = `🏃 RUN! (${s.manualRunsTaken})`;
+      // Manual run bar with live SAFE / TIGHT / DANGER call + 22-yard sprint bar
+      const rb = $('hud-run-bar');
+      rb.classList.toggle('hidden', !s.manualRunActive);
+      if (s.manualRunActive) {
+        rb.className = `manual-run-bar interactive call-${s.runCall}`;
+        const badge = $('run-call-badge');
+        if (s.isRunningNow) {
+          badge.textContent = `🏃 RUNNING FOR #${s.manualRunsTaken + 1}... (${Math.round(s.runProgress * 100)}%)`;
+          badge.style.color = '#38bdf8';
+        } else if (s.runCall === 'SAFE') {
+          badge.textContent = `🟢 SAFE — ${s.manualRunsTaken > 0 ? 'Take Run #' + (s.manualRunsTaken + 1) : 'Single Open'}! [R]`;
+          badge.style.color = '#22c55e';
+        } else if (s.runCall === 'TIGHT') {
+          badge.textContent = `🟡 TIGHT FIELDING — Risky! [R] or HOLD`;
+          badge.style.color = '#facc15';
+        } else {
+          badge.textContent = `🔴 DANGEROUS! Throw Coming — HOLD!`;
+          badge.style.color = '#ef4444';
+        }
+        $('run-progress-fill').style.width = `${Math.round(s.runProgress * 100)}%`;
+        $('btn-run-extra').disabled = s.isRunningNow;
+        $('btn-run-extra').textContent = s.isRunningNow ? 'SPRINTING...' : `🏃 RUN #${s.manualRunsTaken + 1} [R]`;
+      }
       $('btn-drs').classList.toggle('hidden', !s.canDrs);
 
       // Menu sync
@@ -761,8 +785,8 @@
     document.querySelectorAll('#pause-cam .seg-btn').forEach((b) => b.addEventListener('click', () => game.updateSetting({ camera: b.dataset.pcam })));
     $('btn-drs').addEventListener('click', () => game.requestDrs());
     $('btn-drs-close').addEventListener('click', () => game.closeDrs());
-    $('btn-run-extra').addEventListener('click', () => game.callExtraRun());
-    $('btn-run-stop').addEventListener('click', () => game.stopAndDive());
+    $('btn-run-extra').addEventListener('click', () => game.requestRun());
+    $('btn-run-stop').addEventListener('click', () => game.stopAndHoldCrease());
 
     $('btn-play').addEventListener('click', () => { game.setConfig({ mode: 'quick' }); game.openToss(); });
     $('btn-heads').addEventListener('click', () => game.flipToss('heads'));
@@ -804,6 +828,8 @@
       if (k === 'escape') { game.setPaused(!lastHud.paused); return; }
       if (lastHud.paused) return;
       if (lastHud.userBatting) {
+        if (k === 'r') { game.requestRun(); return; }
+        if (lastHud.manualRunActive && (k === 's' || k === ' ')) { e.preventDefault(); game.stopAndHoldCrease(); return; }
         if (k === 'w' || k === 'arrowup') game.setShotDir('straight');
         else if (k === 'e') game.setShotDir('cover');
         else if (k === 'd' || k === 'arrowright') game.setShotDir('point');
@@ -823,7 +849,7 @@
         else if (k === 'arrowdown' || k === 's') game.nudgeMarker(0, 0.35);
         else if (k === ' ' || k === 'enter') { e.preventDefault(); game.triggerBowl(); }
       }
-      if (k === 'r' && lastHud.canReplay) game.playReplay();
+      if (k === 'v' && lastHud.canReplay) game.playReplay();
     });
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
