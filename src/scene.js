@@ -546,6 +546,27 @@ export class CricketScene {
 
     this.raycaster = new THREE.Raycaster();
     this.pointer = new THREE.Vector2();
+    this.texLoader = new THREE.TextureLoader();
+    this.realTurfTex = null;
+    this.realCrowdTex = null;
+    this.texLoader.load('./assets/ui/turf_real.jpg', (t) => {
+      t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(4, 4); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      this.realTurfTex = t;
+      if (this.outfieldMat) { this.outfieldMat.map = t; this.outfieldMat.needsUpdate = true; }
+    });
+    this.texLoader.load('./assets/ui/crowd_real.jpg', (t) => {
+      t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
+      t.repeat.set(6, 1); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      this.realCrowdTex = t;
+      if (this.crowdMat) {
+        this.crowdMat.map = t;
+        this.crowdMat.emissive = new THREE.Color('#ffffff');
+        this.crowdMat.emissiveMap = t;
+        this.crowdMat.emissiveIntensity = 0.28;
+        this.crowdMat.needsUpdate = true;
+      }
+    });
     this.time = 0;
     this.trailPoints = [];
     this.particles = [];
@@ -624,10 +645,14 @@ export class CricketScene {
 
     const R = stad.boundaryR;
 
-    // Outfield
+    // Outfield (real photorealistic mowed grass texture!)
+    this.outfieldMat = new THREE.MeshStandardMaterial({
+      map: this.realTurfTex || makeGrassTexture(stad),
+      roughness: 0.86
+    });
     const outfield = new THREE.Mesh(
       new THREE.CircleGeometry(R + 12, 84),
-      new THREE.MeshStandardMaterial({ map: makeGrassTexture(stad), roughness: 0.9 })
+      this.outfieldMat
     );
     outfield.rotation.x = -Math.PI / 2;
     outfield.receiveShadow = true;
@@ -664,9 +689,16 @@ export class CricketScene {
     adWall.position.y = 0.78;
     this.stadiumGroup.add(adWall);
 
-    // Crowd tiers
-    const crowdTex = makeCrowdTexture(LIGHTING[this.currentLightKey]?.crowdBase || '#182844', stad.seatPalette);
-    this.crowdMat = new THREE.MeshStandardMaterial({ map: crowdTex, side: THREE.BackSide, roughness: 0.92 });
+    // Crowd tiers (real photorealistic 3-tier packed stadium bowl!)
+    const crowdTex = this.realCrowdTex || makeCrowdTexture(LIGHTING[this.currentLightKey]?.crowdBase || '#182844', stad.seatPalette);
+    this.crowdMat = new THREE.MeshStandardMaterial({
+      map: crowdTex,
+      emissive: this.realCrowdTex ? '#ffffff' : '#000000',
+      emissiveMap: this.realCrowdTex || null,
+      emissiveIntensity: this.realCrowdTex ? 0.28 : 0,
+      side: THREE.BackSide,
+      roughness: 0.88
+    });
     const tierHeight = stad.tiers === 3 ? 28 : 22;
     const bowl = new THREE.Mesh(
       new THREE.CylinderGeometry(R + 28, R + 6.5, tierHeight, 72, 1, true),
@@ -1067,8 +1099,11 @@ export class CricketScene {
     });
     this.floodBulbs.forEach((b) => b.color.set(p.floodOn ? '#fff8db' : '#94a3b8'));
     this.floodHalos.forEach((h) => { h.visible = p.floodOn; h.material.opacity = key === 'night' ? 0.72 : 0.36; });
-    if (this.crowdMat) {
+    if (this.crowdMat && !this.realCrowdTex) {
       this.crowdMat.map = makeCrowdTexture(p.crowdBase, this.currentStadium.seatPalette);
+      this.crowdMat.needsUpdate = true;
+    } else if (this.crowdMat && this.realCrowdTex) {
+      this.crowdMat.emissiveIntensity = key === 'night' ? 0.34 : key === 'dusk' ? 0.22 : 0.08;
       this.crowdMat.needsUpdate = true;
     }
   }

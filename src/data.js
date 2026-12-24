@@ -662,14 +662,14 @@ export const TOURNAMENTS = {
 export const LIGHTING = {
   night: {
     label: 'Night Lights',
-    skyTop: '#04091a',
-    skyBottom: '#102447',
-    fog: '#0c1f3a',
-    ambient: 0.72,
-    sunColor: '#e2edff',
-    sunInt: 0.55,
-    floodColor: '#fff6e0',
-    floodInt: 1.75,
+    skyTop: '#061129',
+    skyBottom: '#163366',
+    fog: '#10274d',
+    ambient: 0.96,
+    sunColor: '#f0f6ff',
+    sunInt: 0.92,
+    floodColor: '#fff9ea',
+    floodInt: 2.15,
     crowdBase: '#182844',
     floodOn: true
   },
