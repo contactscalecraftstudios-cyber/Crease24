@@ -702,10 +702,10 @@ export const LIGHTING = {
 };
 
 export const DIFFICULTY_CFG = {
-  easy: { label: 'Easy', windowScale: 1.38, spreadX: 0.6, aiSkill: 0.52, bowlScatter: 0.35 },
-  club: { label: 'Club', windowScale: 1.15, spreadX: 0.48, aiSkill: 0.66, bowlScatter: 0.55 },
-  pro: { label: 'Pro', windowScale: 0.96, spreadX: 0.38, aiSkill: 0.80, bowlScatter: 0.78 },
-  legend: { label: 'Legend', windowScale: 0.78, spreadX: 0.25, aiSkill: 0.95, bowlScatter: 0.95 }
+  easy: { label: 'Easy', windowScale: 1.42, spreadX: 0.62, aiSkill: 0.30, bowlScatter: 0.35, aiLoftChance: 0.04, aiMissBonus: 0.42 },
+  club: { label: 'Club', windowScale: 1.18, spreadX: 0.50, aiSkill: 0.44, bowlScatter: 0.52, aiLoftChance: 0.09, aiMissBonus: 0.28 },
+  pro: { label: 'Pro', windowScale: 0.98, spreadX: 0.38, aiSkill: 0.58, bowlScatter: 0.74, aiLoftChance: 0.14, aiMissBonus: 0.18 },
+  legend: { label: 'Legend', windowScale: 0.80, spreadX: 0.26, aiSkill: 0.76, bowlScatter: 0.92, aiLoftChance: 0.22, aiMissBonus: 0.08 }
 };
 
 export const SHOT_DIRS = [

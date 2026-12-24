@@ -124,6 +124,8 @@ export class CricketGame {
     this.pendingShotType = null;
     this.deliveryIdx = 0;
     this.fieldPreset = 'powerplay';
+    this.customFieldPositions = null; // User-dragged custom coordinates for all 9 fielders!
+    this.fieldEditorOpen = false;
     this.marker = { x: 0.12, z: 5.2 };
 
     // Live ball physics
@@ -329,6 +331,10 @@ export class CricketGame {
     }
   }
 
+  getActiveFieldPositions() {
+    return this.customFieldPositions || FIELD_PRESETS[this.fieldPreset].positions;
+  }
+
   applySceneTeams() {
     this.scene3d.applyTeamColors(this.batTeam, this.bowlTeam, this.config.whites);
     this.scene3d.applyPlayerVisuals(
@@ -337,7 +343,7 @@ export class CricketGame {
       this.bowlTeam.players[this.currentBowlerIdx]
     );
     this.scene3d.setBallColor(this.config.ballColor);
-    this.scene3d.setFieldPositions(FIELD_PRESETS[this.fieldPreset].positions);
+    this.scene3d.setFieldPositions(this.getActiveFieldPositions());
     this.scene3d.updateJumbotron(
       `${this.batTeam.short} VS ${this.bowlTeam.short}`,
       `${this.runs}/${this.wickets}`,
@@ -848,7 +854,7 @@ export class CricketGame {
     this.scene3d.striker.root.rotation.y = isLH ? -Math.PI * 0.62 : Math.PI * 0.62;
     this.scene3d.nonStriker.root.position.set(-0.98, 0, BOWLER_STUMP_Z + 1.0);
     this.scene3d.bowler.root.position.set(0.85, 0, BOWLER_STUMP_Z - 7.4);
-    this.scene3d.setFieldPositions(FIELD_PRESETS[this.fieldPreset].positions);
+    this.scene3d.setFieldPositions(this.getActiveFieldPositions());
     this.scene3d.poseStriker('idle', 0, isLH, stStyle);
     this.scene3d.poseBowler(0, false);
 
@@ -902,8 +908,21 @@ export class CricketGame {
   }
   setFieldPreset(key) {
     this.fieldPreset = key;
+    this.customFieldPositions = null;
     this.scene3d.setFieldPositions(FIELD_PRESETS[key].positions);
     audio.click();
+    this.emitHud();
+  }
+  setCustomFieldPositions(positions) {
+    this.customFieldPositions = positions.map(([x, z]) => [x, z]);
+    this.fieldPreset = 'custom';
+    this.scene3d.setFieldPositions(this.customFieldPositions);
+    audio.click();
+    this.emitHud();
+  }
+  toggleFieldEditor(open) {
+    this.fieldEditorOpen = open;
+    this.paused = open;
     this.emitHud();
   }
   nudgeMarker(dx, dz) {
@@ -1002,24 +1021,30 @@ export class CricketGame {
     this.scene3d.setBallPos(this.ballPos);
 
     if (!this.userBatting) {
+      // Fun, balanced AI batting! Good bowling accuracy & length actually beat the bat & take wickets!
       const bDiff = DIFFICULTY_CFG[this.config.bowlDiff] || DIFFICULTY_CFG.pro;
-      const skill = ((this.batTeam.players[this.strikerIdx]?.bat || 82) / 100) * bDiff.aiSkill;
+      const skill = ((this.batTeam.players[this.strikerIdx]?.bat || 75) / 100) * bDiff.aiSkill;
+      const goodBallBonus = (this.bowlAccuracy > 0.72 ? 120 : 0) + (this.activeDelivery?.id === 'yorker' ? 85 : 0);
+      const timingJitter = (1 - skill) * 390 + goodBallBonus;
+      const missRoll = Math.random() < (bDiff.aiMissBonus + (this.bowlAccuracy > 0.78 ? 0.14 : 0));
       this.aiSwingPlan = {
-        timeMs: this.arrivalMs + (Math.random() - 0.5) * (1 - skill) * 340,
-        shotKey: this.chooseAiShot(tz),
+        timeMs: this.arrivalMs + (missRoll ? 290 : (Math.random() - 0.5) * timingJitter),
+        shotKey: this.chooseAiShot(tz, bDiff),
         dirAngle: tx > 0.1 ? [25, 48, 82, 0][Math.floor(Math.random() * 4)] : [-25, -48, -82, 0][Math.floor(Math.random() * 4)]
       };
     }
     this.emitHud();
   }
 
-  chooseAiShot(tz) {
-    if (this.config.isTest) return Math.random() < 0.52 ? 'defend' : Math.random() < 0.85 ? 'ground' : 'loft';
-    const reqRR = this.target ? ((this.target - this.runs) / Math.max(1, this.config.overs * 6 - this.balls)) * 6 : 8.5;
+  chooseAiShot(tz, bDiff = DIFFICULTY_CFG.pro) {
+    if (this.config.isTest) return Math.random() < 0.62 ? 'defend' : Math.random() < 0.92 ? 'ground' : 'loft';
     const r = Math.random();
-    if (tz > 7.8 && this.bowlAccuracy > 0.85 && r < 0.36) return 'defend';
-    if (reqRR > 10.5 || r < 0.32) return 'loft';
-    if (r < 0.72) return 'ground';
+    const loftP = bDiff.aiLoftChance ?? 0.1;
+    // Good yorker / accurate full ball -> mostly defensive block or edge risk!
+    if (tz > 7.6 && this.bowlAccuracy > 0.72 && r < 0.55) return 'defend';
+    if (r < 0.36) return 'defend';
+    if (r < 0.36 + loftP) return 'loft';
+    if (r < 0.94) return 'ground';
     return 'special';
   }
 
@@ -1059,9 +1084,14 @@ export class CricketGame {
     if (grade === 'MISTIMED') deg += (Math.random() - 0.5) * 38;
     this.lastShotAngle = deg;
 
-    const powerScale = (0.76 + batRating * 0.32) * spec.power * (0.48 + quality * 0.62);
+    const powerScale = (0.76 + batRating * 0.32) * spec.power * (0.48 + quality * 0.62) * (this.userBatting ? 1.0 : 0.72);
     let speed = 34.5 * powerScale;
     let elevDeg = THREE.MathUtils.lerp(spec.elevMin, spec.elevMax, 0.35 + quality * 0.55);
+
+    // Extra realistic edge/mistimed skier chance for AI batter when user bowls well!
+    if (!this.userBatting && (spec.id === 'loft' || spec.id === 'special') && Math.random() < 0.52) {
+      speed *= 0.58; elevDeg = 46 + Math.random() * 14;
+    }
 
     if ((spec.id === 'loft' || spec.id === 'special') && quality < 0.6) {
       speed *= 0.62; elevDeg = 46 + Math.random() * 12;
@@ -1265,10 +1295,10 @@ export class CricketGame {
       const nextB = bowlers.find((b) => b.idx !== this.lastBowlerIdx) || bowlers[0];
       if (nextB) this.currentBowlerIdx = nextB.idx;
       this.thisOver = [];
-      if (!this.config.isTest && this.balls >= Math.floor(this.config.overs * 0.25) * 6 && this.fieldPreset === 'powerplay') {
+      if (!this.customFieldPositions && !this.config.isTest && this.balls >= Math.floor(this.config.overs * 0.25) * 6 && this.fieldPreset === 'powerplay') {
         this.fieldPreset = 'balanced';
       }
-      if (!this.config.isTest && this.balls >= Math.max(6, (this.config.overs - 2) * 6)) {
+      if (!this.customFieldPositions && !this.config.isTest && this.balls >= Math.max(6, (this.config.overs - 2) * 6)) {
         this.fieldPreset = 'death';
       }
       this.ensureStats();
@@ -1612,7 +1642,8 @@ export class CricketGame {
       striker, nonStriker, bowler: bowlerStat,
       bowlersList: this.getBowlerList(bw), currentBowlerIdx: this.currentBowlerIdx, lastBowlerIdx: this.lastBowlerIdx,
       deliveries: DELIVERIES[bowlerObj?.type || 'fast'] || DELIVERIES.fast, deliveryIdx: this.deliveryIdx,
-      fieldPreset: this.fieldPreset, fieldPositions: FIELD_PRESETS[this.fieldPreset].positions,
+      fieldPreset: this.fieldPreset, fieldPositions: this.getActiveFieldPositions(),
+      fieldEditorOpen: this.fieldEditorOpen,
       shotDirId: this.shotDirId, aimAngle: dirObj.angle,
       timingRatio: this.timingRatio, timingGrade: this.timingGrade, meterVal: this.meterVal,
       lastEvent: this.lastEvent, lastSpeedKmh: this.lastSpeedKmh, commentary: this.commentary,

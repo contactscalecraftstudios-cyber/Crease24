@@ -368,6 +368,15 @@ function createPlayerRig(opts = {}) {
   stripe.position.y = 0.08;
   torso.add(stripe);
 
+  // Team crest emblem on left chest + sporty belt band at waist
+  const crest = new THREE.Mesh(new THREE.CircleGeometry(0.042, 12), new THREE.MeshBasicMaterial({ color: '#facc15' }));
+  crest.position.set(0.11, 0.14, 0.168);
+  torso.add(crest);
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.182, 0.182, 0.04, 14), new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.5 }));
+  belt.scale.set(1.02, 1.0, 0.69);
+  belt.position.y = -0.26;
+  torso.add(belt);
+
   const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.105, 0.06, 12), accentMat);
   collar.position.y = 0.31;
   torso.add(collar);
@@ -391,6 +400,39 @@ function createPlayerRig(opts = {}) {
   skull.scale.set(0.92, 1.06, 0.98);
   skull.castShadow = true;
   head.add(skull);
+
+  // Stylized realistic human facial features (eyes, brows, nose, ears, hair & jawline beard tint)
+  const hairMat = new THREE.MeshStandardMaterial({ color: '#1c1917', roughness: 0.78 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: '#111827' });
+  [-0.052, 0.052].forEach((ex) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.017, 8, 8), eyeMat);
+    eye.position.set(ex, 0.018, 0.144);
+    head.add(eye);
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.012, 0.016), hairMat);
+    brow.position.set(ex, 0.045, 0.142);
+    head.add(brow);
+  });
+  const nose = new THREE.Mesh(new THREE.CapsuleGeometry(0.014, 0.028, 4, 6), skinMat);
+  nose.position.set(0, -0.015, 0.152);
+  head.add(nose);
+  [-0.144, 0.144].forEach((erx) => {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), skinMat);
+    ear.scale.set(0.45, 0.95, 0.7);
+    ear.position.set(erx, -0.005, 0.01);
+    head.add(ear);
+  });
+  // Athletic haircut peeking behind helmet/cap + subtle jawline stubble
+  const backHair = new THREE.Mesh(new THREE.SphereGeometry(0.152, 12, 10, 0, Math.PI * 2, Math.PI * 0.48, Math.PI * 0.3), hairMat);
+  backHair.position.set(0, -0.015, -0.02);
+  head.add(backHair);
+  if (!isUmpire) {
+    const beard = new THREE.Mesh(
+      new THREE.SphereGeometry(0.132, 12, 8, 0, Math.PI, Math.PI * 0.58, Math.PI * 0.25),
+      new THREE.MeshStandardMaterial({ color: '#292524', roughness: 0.9, transparent: true, opacity: 0.55 })
+    );
+    beard.position.set(0, -0.022, 0.032);
+    head.add(beard);
+  }
 
   if (isBatter) {
     const helm = new THREE.Mesh(
@@ -1408,8 +1450,9 @@ export class CricketScene {
     this.keeper.legL.rotation.x = -0.25;
     this.keeper.legR.rotation.x = -0.25;
 
-    // Animate diving fielders smoothly back upright
-    for (const f of this.fielders) {
+    // Animate diving fielders smoothly back upright + subtle ready crouch bounce!
+    for (let idx = 0; idx < this.fielders.length; idx++) {
+      const f = this.fielders[idx];
       if (f.diveTimer > 0) {
         f.diveTimer -= dt;
         const p = Math.max(0, f.diveTimer / 0.72);
@@ -1418,7 +1461,9 @@ export class CricketScene {
         f.armR.rotation.set(-1.5 * p, 0, -0.8 * p);
       } else {
         f.body.rotation.z = 0;
-        f.body.position.y = 0;
+        const bob = Math.sin(this.time * 3.1 + idx * 0.9) * 0.022;
+        f.body.position.y = bob;
+        f.torso.rotation.x = 0.14 + Math.abs(bob) * 1.2;
       }
     }
 
