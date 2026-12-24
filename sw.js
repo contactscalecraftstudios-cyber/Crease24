@@ -1,4 +1,4 @@
-const CACHE = 'crease24-v9';
+const CACHE = 'crease24-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,8 @@ const ASSETS = [
   './assets/ui/hero_day.jpg',
   './assets/ui/turf_real.jpg',
   './assets/ui/crowd_real.jpg',
+  './assets/models/player-high.glb',
+  './assets/models/player-match.glb',
   './src/data.js',
   './src/career.js',
   './src/audio.js',
