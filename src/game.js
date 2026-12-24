@@ -36,21 +36,24 @@ const STORE_KEY = 'crease24_save_v2';
 
 function loadSave() {
   try {
-    return Object.assign(
+    const d = Object.assign(
       {
         wins: 0, matches: 0, sixes: 0, fours: 0, highScore: 0,
         camera: 'batsman', lighting: 'night', stadium: 'wankhede',
         batDiff: 'pro', bowlDiff: 'pro', sound: true,
-        voiceComm: false, runMode: 'manual', controlsMode: 'buttons'
+        voiceComm: false, runMode: 'manual', controlsMode: 'buttons', ttsV4Off: false
       },
       JSON.parse(localStorage.getItem(STORE_KEY) || '{}')
     );
+    // One-time reset so browsers upgrading from v3.0 don't keep robotic TTS enabled
+    if (!d.ttsV4Off) { d.voiceComm = false; d.ttsV4Off = true; }
+    return d;
   } catch {
     return {
       wins: 0, matches: 0, sixes: 0, fours: 0, highScore: 0,
       camera: 'batsman', lighting: 'night', stadium: 'wankhede',
       batDiff: 'pro', bowlDiff: 'pro', sound: true,
-      voiceComm: false, runMode: 'manual', controlsMode: 'buttons'
+      voiceComm: false, runMode: 'manual', controlsMode: 'buttons', ttsV4Off: true
     };
   }
 }
@@ -416,9 +419,12 @@ export class CricketGame {
   }
   toggleVoice() {
     this.save.voiceComm = !this.save.voiceComm;
+    this.save.ttsV4Off = true;
     saveData(this.save);
+    if (!this.save.voiceComm && typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
     audio.click();
-    if (this.save.voiceComm) audio.speak('Live commentary enabled.', true);
     this.emitHud();
   }
 
