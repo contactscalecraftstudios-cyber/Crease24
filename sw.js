@@ -1,4 +1,4 @@
-const CACHE = 'crease24-v1';
+const CACHE = 'crease24-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './manifest.webmanifest',
   './icon.svg',
   './src/data.js',
+  './src/career.js',
   './src/audio.js',
   './src/scene.js',
   './src/game.js'
