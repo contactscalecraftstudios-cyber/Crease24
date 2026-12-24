@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#050b18" />
-  <title>Crease 24 — Realistic 3D Cricket</title>
+  <meta name="theme-color" content="#040913" />
+  <title>Crease 24 — 3D Cricket</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./style.css" />
@@ -26,7 +26,7 @@
       <div class="top-bar">
         <div>
           <div class="score-pill">
-            <div class="team-badge" id="hud-bat-badge">🇮🇳 IND</div>
+            <div class="team-badge" id="hud-bat-badge">IND</div>
             <div class="score-main">
               <span class="score-num" id="hud-score">0/0</span>
               <span class="score-ov" id="hud-overs">0.0/10</span>
@@ -49,9 +49,9 @@
 
         <div class="top-actions interactive">
           <button class="icon-btn accent hidden" id="btn-declare">Declare</button>
-          <button class="icon-btn" id="btn-sim-over" title="Simulate 1 Over">⏭ Sim Ov</button>
+          <button class="icon-btn" id="btn-sim-over" title="Simulate 1 Over">Sim Ov</button>
           <button class="icon-btn" id="btn-voice" title="Voice Commentary">🎙</button>
-          <button class="icon-btn" id="btn-cam">🎥 Cam</button>
+          <button class="icon-btn" id="btn-cam">Cam</button>
           <button class="icon-btn" id="btn-sound">🔊</button>
           <button class="icon-btn" id="btn-pause">⚙</button>
         </div>
@@ -62,19 +62,19 @@
       <div class="replay-indicator hidden" id="hud-replay-badge">● SLOW-MO 3D REPLAY</div>
       <div class="timing-popup hidden" id="hud-timing-popup"></div>
       <div class="manual-run-bar interactive hidden" id="hud-run-bar">
-        <div class="run-call-badge" id="run-call-badge">🟢 SAFE — TAKE RUN!</div>
+        <div class="run-call-badge" id="run-call-badge">SAFE — TAKE RUN!</div>
         <div class="run-track"><i id="run-progress-fill" style="width:0%"></i></div>
         <div class="run-btn-row">
-          <button class="run-btn" id="btn-run-extra">🏃 RUN [R]</button>
-          <button class="dive-btn" id="btn-run-stop">STOP / HOLD [S]</button>
+          <button class="run-btn" id="btn-run-extra">RUN [R]</button>
+          <button class="dive-btn" id="btn-run-stop">HOLD [S]</button>
         </div>
       </div>
       <div class="event-banner hidden" id="hud-event-banner">
         <div class="badge" id="hud-event-title">SIX!</div>
         <div class="sub" id="hud-event-sub">94m MAXIMUM</div>
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-          <button class="replay-chip interactive hidden" id="btn-replay">↺ Watch 3D Replay</button>
-          <button class="replay-chip drs interactive hidden" id="btn-drs">⚖️ DRS Review</button>
+          <button class="replay-chip interactive hidden" id="btn-replay">↺ 3D Replay [V]</button>
+          <button class="replay-chip drs interactive hidden" id="btn-drs">DRS Review</button>
         </div>
       </div>
     </div>
@@ -86,23 +86,23 @@
       <div class="controls-row interactive" id="ctrl-batting">
         <div class="left-cluster">
           <div class="radar-wrap">
-            <canvas id="radar-canvas" width="92" height="92"></canvas>
-            <span>FIELD RADAR</span>
+            <canvas id="radar-canvas" width="88" height="88"></canvas>
+            <span>RADAR</span>
           </div>
           <div class="dir-panel">
-            <div class="panel-label">Aim Shot (WASD / QEZC)</div>
+            <div class="panel-label">Aim (WASD / QEZC)</div>
             <div class="dir-grid" id="dir-grid"></div>
           </div>
         </div>
 
         <div class="meter-box">
-          <div class="panel-label">Timing Meter — Hit in Green!</div>
+          <div class="panel-label">Timing — Hit in Green</div>
           <div class="meter-track"><div class="meter-cursor" id="bat-meter-cursor" style="left:0%"></div></div>
         </div>
 
         <div class="shot-grid">
           <button class="shot-btn shot-defend" data-shot="defend">Defend<small>[S]</small></button>
-          <button class="shot-btn shot-ground" data-shot="ground">Drive<small>[Space / G]</small></button>
+          <button class="shot-btn shot-ground" data-shot="ground">Drive<small>[Space]</small></button>
           <button class="shot-btn shot-loft" data-shot="loft">Loft 6<small>[Shift / L]</small></button>
           <button class="shot-btn shot-special" data-shot="special">Power<small>[P]</small></button>
         </div>
@@ -117,168 +117,225 @@
         </div>
 
         <div class="meter-box">
-          <div class="panel-label">Accuracy — Tap in Green!</div>
+          <div class="panel-label">Release Accuracy</div>
           <div class="meter-track"><div class="meter-cursor" id="bowl-meter-cursor" style="left:0%"></div></div>
         </div>
 
         <div class="bowl-right">
           <button class="bowl-btn" id="btn-bowl">BOWL</button>
           <div class="ad-skip-row">
-            <button class="ad-skip-btn" id="btn-skip-over-ad">🎬 Skip Ov (Ad)</button>
-            <button class="ad-skip-btn" id="btn-skip-inns-ad">🎬 Skip Inn (Ad)</button>
+            <button class="ad-skip-btn" id="btn-skip-over-ad">Skip Ov (Ad)</button>
+            <button class="ad-skip-btn" id="btn-skip-inns-ad">Skip Inn (Ad)</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Main Hub Overlay -->
-  <div class="overlay" id="overlay-menu">
-    <div class="card">
-      <div class="brand-title">CREASE 24</div>
-      <div class="brand-sub">Realistic 3D Cricket • Career • IPL • Cups • Test</div>
+  <!-- =====================================================================
+       FULL-SCREEN AAA TITLE HUB (Zero Scroll! Photorealistic Stadium Hero!)
+       ===================================================================== -->
+  <div id="overlay-menu">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-scrim"></div>
 
-      <div class="hub-tabs">
-        <button class="hub-tab active" data-tab="quick">🏏 Quick Match</button>
-        <button class="hub-tab" data-tab="career">⭐ Career Mode</button>
-        <button class="hub-tab" data-tab="tour">🏆 Cups & IPL</button>
-      </div>
-
-      <!-- TAB 1: Quick Match -->
-      <div id="tab-quick">
-        <div class="menu-grid">
-          <div>
-            <label class="field-label" for="sel-user">Your Team (INT + IPL)</label>
-            <select class="ui-select" id="sel-user"></select>
-          </div>
-          <div>
-            <label class="field-label" for="sel-opp">Opponent</label>
-            <select class="ui-select" id="sel-opp"></select>
-          </div>
-          <div style="grid-column: 1 / -1">
-            <label class="field-label">Format & Overs</label>
-            <div class="seg-row" id="seg-overs">
-              <button class="seg-btn" data-overs="2">2 OV</button>
-              <button class="seg-btn" data-overs="5">5 OV</button>
-              <button class="seg-btn active" data-overs="10">10 OV</button>
-              <button class="seg-btn" data-overs="20">20 OV</button>
-              <button class="seg-btn" data-overs="50">50 OV</button>
-              <button class="seg-btn" id="btn-test-mode">TEST</button>
-            </div>
-          </div>
-          <div>
-            <label class="field-label" for="sel-stadium">Stadium (6 Venues)</label>
-            <select class="ui-select" id="sel-stadium"></select>
-          </div>
-          <div>
-            <label class="field-label">Lighting</label>
-            <div class="seg-row" id="seg-light">
-              <button class="seg-btn active" data-light="night">Night</button>
-              <button class="seg-btn" data-light="dusk">Dusk</button>
-              <button class="seg-btn" data-light="day">Day</button>
-            </div>
-          </div>
-          <div>
-            <label class="field-label">Batting Difficulty</label>
-            <div class="seg-row" id="seg-bat-diff">
-              <button class="seg-btn" data-bdiff="easy">Easy</button>
-              <button class="seg-btn" data-bdiff="club">Club</button>
-              <button class="seg-btn active" data-bdiff="pro">Pro</button>
-              <button class="seg-btn" data-bdiff="legend">Legend</button>
-            </div>
-          </div>
-          <div>
-            <label class="field-label">Bowling Difficulty</label>
-            <div class="seg-row" id="seg-bowl-diff">
-              <button class="seg-btn" data-wdiff="easy">Easy</button>
-              <button class="seg-btn" data-wdiff="club">Club</button>
-              <button class="seg-btn active" data-wdiff="pro">Pro</button>
-              <button class="seg-btn" data-wdiff="legend">Legend</button>
-            </div>
-          </div>
-        </div>
-        <button class="primary-btn" id="btn-play">Play Quick Match</button>
-      </div>
-
-      <!-- TAB 2: WCC3-style Career Mode -->
-      <div id="tab-career" class="hidden">
-        <div id="career-create">
-          <div class="menu-grid">
-            <div>
-              <label class="field-label" for="car-name">Player Name</label>
-              <input class="ui-input" id="car-name" placeholder="e.g. Aryan Sharma" maxlength="18" />
-            </div>
-            <div>
-              <label class="field-label" for="car-team">Starting Team</label>
-              <select class="ui-select" id="car-team"></select>
-            </div>
-            <div>
-              <label class="field-label" for="car-role">Player Role</label>
-              <select class="ui-select" id="car-role">
-                <option value="BAT">Specialist Batter</option>
-                <option value="AR" selected>All-Rounder (Bat + Bowl)</option>
-                <option value="BWL">Strike Bowler</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="car-hand">Batting Style</label>
-              <select class="ui-select" id="car-hand">
-                <option value="RHB">Right-Handed (RHB)</option>
-                <option value="LHB">Left-Handed (LHB)</option>
-              </select>
-            </div>
-            <div style="grid-column: 1 / -1">
-              <label class="field-label" for="car-stance">Real Batting Stance</label>
-              <select class="ui-select" id="car-stance">
-                <option value="orthodox">Orthodox Classic (Kohli / Tendulkar)</option>
-                <option value="aggressive">Aggressive Trigger (Sehwag / Head)</option>
-                <option value="power">Power High-Backlift (Dhoni / Russell)</option>
-                <option value="tall">Tall Upright (Pietersen / Hayden)</option>
-              </select>
-            </div>
-          </div>
-          <button class="primary-btn" id="btn-create-career">Start My Career</button>
-        </div>
-
-        <div id="career-profile" class="hidden"></div>
-      </div>
-
-      <!-- TAB 3: Tournaments & Leagues -->
-      <div id="tab-tour" class="hidden">
-        <div id="tour-active" class="hidden"></div>
-        <div id="tour-picker">
-          <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
-            <div style="flex:1">
-              <label class="field-label" for="tour-team">Select Team</label>
-              <select class="ui-select" id="tour-team"></select>
-            </div>
-            <div style="width:110px">
-              <label class="field-label" for="tour-overs">Match Overs</label>
-              <select class="ui-select" id="tour-overs">
-                <option value="5">5 OV</option>
-                <option value="10" selected>10 OV</option>
-                <option value="20">20 OV</option>
-                <option value="50">50 OV</option>
-              </select>
-            </div>
-          </div>
-          <div class="tour-grid" id="tour-cards"></div>
+    <!-- Top Brand & Career Stats Strip -->
+    <div class="hub-topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark">C24</div>
+        <div>
+          <div class="brand-name">CREASE <span>24</span></div>
+          <div class="brand-tag">Pro 3D Cricket Championship</div>
         </div>
       </div>
 
-      <div class="career-strip">
-        <div class="career-item"><b id="st-wins">0</b><span>Wins</span></div>
-        <div class="career-item"><b id="st-high">0</b><span>High Score</span></div>
-        <div class="career-item"><b id="st-six">0</b><span>Sixes</span></div>
-        <div class="career-item"><b id="st-four">0</b><span>Fours</span></div>
+      <div class="top-stats">
+        <div class="tstat"><b id="st-wins">0</b><span>Wins</span></div>
+        <div class="tstat"><b id="st-high">0</b><span>High</span></div>
+        <div class="tstat"><b id="st-six">0</b><span>Sixes</span></div>
+        <div class="tstat"><b id="st-four">0</b><span>Fours</span></div>
+      </div>
+    </div>
+
+    <!-- Bottom Mode Dock (Leaves center stadium photograph completely visible!) -->
+    <div class="hub-landing-bottom">
+      <div class="hub-hero-cta">
+        <div class="hero-headline">Step Under the <em>Lights.</em></div>
+        <div class="hero-sub">Quick Matches • IPL • World Cups • Classic Legends • Red-Ball Test • Career</div>
+      </div>
+
+      <div class="mode-dock">
+        <button class="mode-tile primary" data-open-sheet="quick">
+          <div class="m-kicker">Play Now</div>
+          <div class="m-title">QUICK MATCH</div>
+          <div class="m-sub">2 / 5 / 10 / 20 / 50 OV • INT, IPL & Legends</div>
+        </button>
+        <button class="mode-tile" data-open-sheet="career">
+          <div class="m-kicker">My Player</div>
+          <div class="m-title">CAREER MODE</div>
+          <div class="m-sub">Play Only My Balls • Upgrades & Tiers</div>
+        </button>
+        <button class="mode-tile" data-open-sheet="tour">
+          <div class="m-kicker">Trophies</div>
+          <div class="m-title">CUPS & IPL</div>
+          <div class="m-sub">IPL, T20 WC, ODI WC, Asia Cup, Legends</div>
+        </button>
+        <button class="mode-tile test-tile" id="btn-tile-test">
+          <div class="m-kicker">Red Ball</div>
+          <div class="m-title">TEST MATCH</div>
+          <div class="m-sub">Whites • 4 Innings • DRS • Declare</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Frosted Sheet Panel (Opened by clicking a mode card — NO ugly scrollbar!) -->
+    <div class="sheet-backdrop hidden" id="hub-sheet">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <div class="sheet-title" id="sheet-title">QUICK MATCH</div>
+          <button class="back-btn" id="btn-sheet-close">← Back</button>
+        </div>
+
+        <!-- QUICK MATCH SHEET -->
+        <div id="tab-quick">
+          <div class="vs-row">
+            <div class="team-picker-box">
+              <div class="crest-badge" id="crest-user">IND</div>
+              <div style="flex:1">
+                <label class="field-label" for="sel-user">Your Team</label>
+                <select class="ui-select" id="sel-user"></select>
+              </div>
+            </div>
+            <div class="vs-pill">VS</div>
+            <div class="team-picker-box">
+              <div class="crest-badge" id="crest-opp">AUS</div>
+              <div style="flex:1">
+                <label class="field-label" for="sel-opp">Opponent</label>
+                <select class="ui-select" id="sel-opp"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-cols">
+            <div>
+              <label class="field-label">Format & Overs</label>
+              <div class="seg-row" id="seg-overs">
+                <button class="seg-btn" data-overs="2">2</button>
+                <button class="seg-btn" data-overs="5">5</button>
+                <button class="seg-btn active" data-overs="10">10</button>
+                <button class="seg-btn" data-overs="20">20</button>
+                <button class="seg-btn" data-overs="50">50</button>
+                <button class="seg-btn" id="btn-test-mode">TEST</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Stadium Time</label>
+              <div class="seg-row" id="seg-light">
+                <button class="seg-btn active" data-light="night">Night</button>
+                <button class="seg-btn" data-light="dusk">Dusk</button>
+                <button class="seg-btn" data-light="day">Day</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="sel-stadium">Venue</label>
+              <select class="ui-select" id="sel-stadium"></select>
+            </div>
+            <div>
+              <label class="field-label">Batting Difficulty</label>
+              <div class="seg-row" id="seg-bat-diff">
+                <button class="seg-btn" data-bdiff="easy">Easy</button>
+                <button class="seg-btn" data-bdiff="club">Club</button>
+                <button class="seg-btn active" data-bdiff="pro">Pro</button>
+                <button class="seg-btn" data-bdiff="legend">Legend</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Bowling Difficulty</label>
+              <div class="seg-row" id="seg-bowl-diff">
+                <button class="seg-btn" data-wdiff="easy">Easy</button>
+                <button class="seg-btn" data-wdiff="club">Club</button>
+                <button class="seg-btn active" data-wdiff="pro">Pro</button>
+                <button class="seg-btn" data-wdiff="legend">Legend</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <button class="primary-btn" id="btn-play" style="margin-top:0">TOSS &amp; PLAY</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CAREER SHEET -->
+        <div id="tab-career" class="hidden">
+          <div id="career-create">
+            <div class="setup-cols">
+              <div>
+                <label class="field-label" for="car-name">Player Name</label>
+                <input class="ui-input" id="car-name" placeholder="e.g. Aryan Sharma" maxlength="18" />
+              </div>
+              <div>
+                <label class="field-label" for="car-team">Starting Team</label>
+                <select class="ui-select" id="car-team"></select>
+              </div>
+              <div>
+                <label class="field-label" for="car-role">Player Role</label>
+                <select class="ui-select" id="car-role">
+                  <option value="BAT">Specialist Batter</option>
+                  <option value="AR" selected>All-Rounder (Bat + Bowl)</option>
+                  <option value="BWL">Strike Bowler</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="car-hand">Batting Hand</label>
+                <select class="ui-select" id="car-hand">
+                  <option value="RHB">Right-Handed (RHB)</option>
+                  <option value="LHB">Left-Handed (LHB)</option>
+                </select>
+              </div>
+              <div style="grid-column: 1 / -1">
+                <label class="field-label" for="car-stance">Real Batting Stance</label>
+                <select class="ui-select" id="car-stance">
+                  <option value="orthodox">Orthodox Classic</option>
+                  <option value="aggressive">Aggressive Trigger</option>
+                  <option value="power">Power High-Backlift</option>
+                  <option value="tall">Tall Upright</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-btn" id="btn-create-career">Start My Career</button>
+          </div>
+          <div id="career-profile" class="hidden"></div>
+        </div>
+
+        <!-- CUPS & IPL SHEET -->
+        <div id="tab-tour" class="hidden">
+          <div id="tour-active" class="hidden"></div>
+          <div id="tour-picker">
+            <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
+              <div style="flex:1">
+                <label class="field-label" for="tour-team">Select Team</label>
+                <select class="ui-select" id="tour-team"></select>
+              </div>
+              <div style="width:110px">
+                <label class="field-label" for="tour-overs">Match Overs</label>
+                <select class="ui-select" id="tour-overs">
+                  <option value="5">5 OV</option>
+                  <option value="10" selected>10 OV</option>
+                  <option value="20">20 OV</option>
+                  <option value="50">50 OV</option>
+                </select>
+              </div>
+            </div>
+            <div class="tour-grid" id="tour-cards"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Toss Overlay -->
   <div class="overlay hidden" id="overlay-toss">
-    <div class="card" style="text-align:center;max-width:460px">
-      <div class="brand-title" style="font-size:26px">MATCH TOSS</div>
+    <div class="card" style="text-align:center;max-width:440px">
+      <div class="brand-title">MATCH TOSS</div>
       <div class="brand-sub" id="toss-matchup">IND vs AUS</div>
       <p id="toss-text" style="margin:10px 0 16px;font-weight:700;color:#e2e8f0">Call Heads or Tails!</p>
       <div class="seg-row" id="toss-call-row">
@@ -290,14 +347,14 @@
         <button class="primary-btn" id="btn-choose-bowl" style="background:linear-gradient(135deg,#facc15,#f97316);color:#1c1917">Bowl First</button>
       </div>
       <button class="primary-btn hidden" id="btn-toss-start">Start Match</button>
-      <button class="secondary-btn" id="btn-toss-back">Back to Menu</button>
+      <button class="secondary-btn" id="btn-toss-back">Back to Hub</button>
     </div>
   </div>
 
   <!-- Innings Break / Result Overlay -->
   <div class="overlay hidden" id="overlay-summary">
     <div class="card">
-      <div class="brand-title" style="font-size:26px" id="sum-title">INNINGS BREAK</div>
+      <div class="brand-title" id="sum-title">INNINGS BREAK</div>
       <div class="brand-sub" id="sum-sub">TARGET</div>
       <div id="sum-reward" style="text-align:center;color:#facc15;font-weight:900;font-size:13px;margin-bottom:8px" class="hidden"></div>
       <div class="summary-flex">
@@ -312,40 +369,38 @@
     </div>
   </div>
 
-  <!-- Rewarded Ad Overlay (Skip Bowling) -->
+  <!-- Rewarded Ad Overlay -->
   <div class="overlay hidden" id="overlay-ad">
-    <div class="card" style="text-align:center;max-width:420px;border-color:#c084fc">
+    <div class="card" style="text-align:center;max-width:400px;border-color:#c084fc">
       <div class="brand-sub" style="color:#d8b4fe;margin-bottom:4px">REWARDED SPONSOR AD (DEMO)</div>
-      <div style="font-size:22px;font-weight:900;margin:10px 0">Skip Bowling Instantly!</div>
-      <p style="font-size:12px;color:#94a3b8;margin-bottom:14px">
-        Connect <b>Google AdMob</b> via <code>window.Crease24Ads.showRewarded</code> inside the Android APK to show live ads.
-      </p>
-      <div id="ad-countdown" style="font-size:40px;font-weight:900;color:#a3e635;margin:10px 0">5</div>
+      <div style="font-size:20px;font-weight:900;margin:8px 0">Skip Bowling Instantly!</div>
+      <p style="font-size:11.5px;color:#94a3b8;margin-bottom:12px">Connect <b>AdMob</b> via <code>window.Crease24Ads.showRewarded</code> inside Android APK for live ads.</p>
+      <div id="ad-countdown" style="font-size:38px;font-weight:900;color:#a3e635;margin:8px 0">5</div>
       <button class="primary-btn hidden" id="btn-ad-claim">Claim Reward &amp; Skip Bowling</button>
       <button class="secondary-btn" id="btn-ad-cancel">Cancel</button>
     </div>
   </div>
 
-  <!-- DRS Hawk-Eye / UltraEdge Overlay -->
+  <!-- DRS Hawk-Eye Overlay -->
   <div class="overlay hidden" id="overlay-drs">
-    <div class="card" style="text-align:center;max-width:460px;border-color:#facc15">
-      <div class="brand-sub" style="color:#facc15;margin-bottom:4px">THIRD UMPIRE • DRS BALL TRACKING</div>
-      <div style="font-size:20px;font-weight:900;margin-bottom:8px" id="drs-status">Tracking Trajectory...</div>
+    <div class="card" style="text-align:center;max-width:440px;border-color:#facc15">
+      <div class="brand-sub" style="color:#facc15;margin-bottom:4px">THIRD UMPIRE • DRS TRACKING</div>
+      <div style="font-size:19px;font-weight:900;margin-bottom:8px" id="drs-status">Tracking Trajectory...</div>
       <canvas id="ultraedge-canvas" width="380" height="58" style="width:100%;background:#061124;border:1px solid rgba(56,189,248,0.4);border-radius:8px"></canvas>
       <div class="drs-grid">
         <div class="drs-box" id="drs-pitch"><small>PITCHING</small><b>-</b></div>
         <div class="drs-box" id="drs-impact"><small>IMPACT</small><b>-</b></div>
         <div class="drs-box" id="drs-wickets"><small>WICKETS</small><b>-</b></div>
       </div>
-      <div id="drs-verdict" style="font-size:22px;font-weight:900;margin:8px 0">ANALYSING...</div>
+      <div id="drs-verdict" style="font-size:20px;font-weight:900;margin:8px 0">ANALYSING...</div>
       <button class="primary-btn hidden" id="btn-drs-close">Continue Match</button>
     </div>
   </div>
 
-  <!-- Pause & Live In-Match Settings Overlay -->
+  <!-- In-Match Settings Overlay -->
   <div class="overlay hidden" id="overlay-pause">
     <div class="card" style="text-align:center;max-width:410px">
-      <div class="brand-title" style="font-size:24px">MATCH SETTINGS</div>
+      <div class="brand-title" style="font-size:22px">MATCH SETTINGS</div>
       <div style="text-align:left;margin:10px 0">
         <label class="field-label">Batting Difficulty</label>
         <div class="seg-row" id="pause-bdiff">
@@ -369,25 +424,25 @@
         <label class="field-label" style="margin-top:8px">Running Between Wickets</label>
         <div class="seg-row" id="pause-run">
           <button class="seg-btn" data-prun="auto">Auto Run</button>
-          <button class="seg-btn" data-prun="manual">Manual / Dive</button>
+          <button class="seg-btn" data-prun="manual">Manual [R]</button>
         </div>
         <label class="field-label" style="margin-top:8px">Camera Angle</label>
         <div class="seg-row" id="pause-cam">
-          <button class="seg-btn" data-pcam="batsman">Batsman</button>
+          <button class="seg-btn" data-pcam="batsman">Bat</button>
           <button class="seg-btn" data-pcam="pro">Pro</button>
           <button class="seg-btn" data-pcam="broadcast">TV</button>
           <button class="seg-btn" data-pcam="stump">Stump</button>
           <button class="seg-btn" data-pcam="birdseye">Sky</button>
         </div>
-        <label class="toggle-row" style="margin-top:8px"><span>🎙 Spoken Voice Commentary (TTS)</span><input type="checkbox" id="chk-voice" /></label>
-        <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(15,28,54,0.85);border:1px dashed rgba(56,189,248,0.45);text-align:left">
-          <div class="field-label" style="margin-bottom:5px;color:#38bdf8">Load Real 3D Model (.GLB / Mixamo)</div>
+        <label class="toggle-row" style="margin-top:8px"><span>Voice Commentary (TTS)</span><input type="checkbox" id="chk-voice" /></label>
+        <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px dashed rgba(56,189,248,0.45)">
+          <div class="field-label" style="margin-bottom:4px;color:#38bdf8">Load Real 3D Model (.GLB / Mixamo)</div>
           <div class="seg-row">
             <label class="seg-btn" style="text-align:center;cursor:pointer">Batter .glb<input type="file" id="glb-batter" accept=".glb,.gltf" style="display:none" /></label>
             <label class="seg-btn" style="text-align:center;cursor:pointer">Bowler .glb<input type="file" id="glb-bowler" accept=".glb,.gltf" style="display:none" /></label>
             <label class="seg-btn" style="text-align:center;cursor:pointer">Stadium .glb<input type="file" id="glb-stadium" accept=".glb,.gltf" style="display:none" /></label>
           </div>
-          <div id="glb-status" style="font-size:10px;color:#94a3b8;margin-top:4px">Or commit files to assets/models/ for permanent APK packing.</div>
+          <div id="glb-status" style="font-size:10px;color:#94a3b8;margin-top:4px">Or place files in assets/models/ for APK packing.</div>
         </div>
       </div>
       <button class="primary-btn" id="btn-resume">Resume Match</button>
@@ -405,16 +460,22 @@
     const radarCtx = $('radar-canvas').getContext('2d');
     const wagonCtx = $('wagon-canvas').getContext('2d');
 
-    // Fill team dropdowns (INT + IPL + Classic Legends!)
+    function updateCrest(el, teamId) {
+      const t = TEAMS.find((x) => x.id === teamId) || TEAMS[0];
+      el.textContent = t.short;
+      el.style.background = `linear-gradient(135deg, ${t.jersey}, ${t.helmet})`;
+      el.style.borderColor = t.accent;
+    }
+
     function fillTeamSelect(sel, defaultId) {
       sel.innerHTML = '';
       const gInt = document.createElement('optgroup'); gInt.label = 'International';
       const gIpl = document.createElement('optgroup'); gIpl.label = 'IPL Franchises';
-      const gLeg = document.createElement('optgroup'); gLeg.label = 'Classic Legends (Old Teams)';
+      const gLeg = document.createElement('optgroup'); gLeg.label = 'Classic Legends';
       TEAMS.forEach((t) => {
         const o = document.createElement('option');
         o.value = t.id;
-        o.textContent = `${t.flag} ${t.name}`;
+        o.textContent = `${t.short} — ${t.name}`;
         (t.group === 'ipl' ? gIpl : t.group === 'legends' ? gLeg : gInt).appendChild(o);
       });
       sel.appendChild(gInt); sel.appendChild(gIpl); sel.appendChild(gLeg);
@@ -425,11 +486,9 @@
     fillTeamSelect($('tour-team'), 'IND');
     INTERNATIONAL_TEAMS.forEach((t) => {
       const o = document.createElement('option');
-      o.value = t.id; o.textContent = `${t.flag} ${t.name}`;
+      o.value = t.id; o.textContent = `${t.short} — ${t.name}`;
       $('car-team').appendChild(o);
     });
-
-    // Stadium dropdown
     Object.values(STADIUMS).forEach((st) => {
       const o = document.createElement('option');
       o.value = st.id;
@@ -437,10 +496,25 @@
       $('sel-stadium').appendChild(o);
     });
 
+    // Sheet open/close logic
+    function openSheet(tabName) {
+      $('hub-sheet').classList.remove('hidden');
+      $('tab-quick').classList.toggle('hidden', tabName !== 'quick');
+      $('tab-career').classList.toggle('hidden', tabName !== 'career');
+      $('tab-tour').classList.toggle('hidden', tabName !== 'tour');
+      $('sheet-title').textContent = tabName === 'quick' ? 'QUICK MATCH SETUP' : tabName === 'career' ? 'CAREER MODE' : 'CUPS & IPL LEAGUES';
+    }
+    document.querySelectorAll('[data-open-sheet]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.openSheet)));
+    $('btn-sheet-close').addEventListener('click', () => $('hub-sheet').classList.add('hidden'));
+    $('btn-tile-test').addEventListener('click', () => {
+      game.setConfig({ isTest: true, stadium: 'lords', lighting: 'day' });
+      openSheet('quick');
+    });
+
     // Build 8-way direction wheel
     const dirLayout = ['midwicket', 'straight', 'cover', 'squareleg', null, 'point', 'fineleg', 'midon', 'thirdman'];
     dirLayout.forEach((id) => {
-      if (!id) { const c = document.createElement('div'); c.className = 'dir-center'; c.textContent = '🏏'; $('dir-grid').appendChild(c); return; }
+      if (!id) { const c = document.createElement('div'); c.className = 'dir-center'; c.textContent = '•'; $('dir-grid').appendChild(c); return; }
       const d = SHOT_DIRS.find((x) => x.id === id);
       const b = document.createElement('button');
       b.className = 'dir-btn'; b.dataset.dir = id; b.textContent = d.label;
@@ -448,7 +522,6 @@
       $('dir-grid').appendChild(b);
     });
 
-    // Tournament picker cards
     Object.values(TOURNAMENTS).forEach((tr) => {
       const div = document.createElement('button');
       div.className = 'tour-card';
@@ -458,17 +531,6 @@
         game.startNewTournament(tr.id, $('tour-team').value, overs);
       });
       $('tour-cards').appendChild(div);
-    });
-
-    // Hub tabs switching
-    document.querySelectorAll('.hub-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.hub-tab').forEach((t) => t.classList.remove('active'));
-        tab.classList.add('active');
-        $('tab-quick').classList.toggle('hidden', tab.dataset.tab !== 'quick');
-        $('tab-career').classList.toggle('hidden', tab.dataset.tab !== 'career');
-        $('tab-tour').classList.toggle('hidden', tab.dataset.tab !== 'tour');
-      });
     });
 
     const fmtOvers = (b) => `${Math.floor(b / 6)}.${b % 6}`;
@@ -484,50 +546,41 @@
         const cost = getUpgradeCost(val);
         return `
           <div class="skill-row">
-            <strong style="width:74px;text-transform:capitalize">${k}</strong>
+            <strong style="width:72px;text-transform:capitalize">${k}</strong>
             <div class="skill-bar"><i style="width:${val}%"></i></div>
-            <b style="width:26px">${val}</b>
-            <button class="upg-btn" data-upg="${k}" ${!cost || c.coins < cost ? 'disabled' : ''}>${cost ? cost + '🪙' : 'MAX'}</button>
-          </div>
-        `;
+            <b style="width:24px">${val}</b>
+            <button class="upg-btn" data-upg="${k}" ${!cost || c.coins < cost ? 'disabled' : ''}>${cost ? cost + 'c' : 'MAX'}</button>
+          </div>`;
       }).join('');
       $('career-profile').innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;background:rgba(163,230,53,0.12);padding:10px 12px;border-radius:12px;border:1px solid rgba(163,230,53,0.35)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;background:rgba(163,230,53,0.10);padding:9px 12px;border-radius:12px;border:1px solid rgba(163,230,53,0.35)">
           <div style="display:flex;align-items:center;gap:10px">
             ${c.photoDataUrl ? `<img class="career-avatar" src="${c.photoDataUrl}" alt="Player" />` : `<div class="career-avatar" style="display:flex;align-items:center;justify-content:center;font-weight:900;color:#a3e635">#${c.jerseyNum}</div>`}
             <div>
               <div style="font-weight:900;font-size:15px">${c.name} (${c.batHand} • ${c.stance || 'orthodox'})</div>
-              <div style="font-size:11px;color:#38bdf8;font-weight:800">${tier.label} • ${c.xp} XP</div>
+              <div style="font-size:10.5px;color:#38bdf8;font-weight:800">${tier.label} • ${c.xp} XP</div>
               <label style="font-size:10px;color:#facc15;cursor:pointer;text-decoration:underline">Upload Real Photo<input type="file" id="car-photo-input" accept="image/*" style="display:none" /></label>
             </div>
           </div>
           <div style="text-align:right">
-            <div style="font-weight:900;color:#facc15;font-size:15px">${c.coins} 🪙</div>
-            <div style="font-size:10px;color:#94a3b8">${c.runs} Runs • ${c.wickets} Wkts • HS ${c.hs}</div>
+            <div style="font-weight:900;color:#facc15;font-size:15px">${c.coins} coins</div>
+            <div style="font-size:10px;color:#94a3b8">${c.runs} R • ${c.wickets} W • HS ${c.hs}</div>
           </div>
         </div>
         <label class="toggle-row"><span>Play ONLY My Player's Balls</span><input type="checkbox" id="chk-only-my" ${c.myPlayerOnly ? 'checked' : ''} /></label>
-        <label class="toggle-row"><span>Allow Me to Bowl Anytime (even as Batter/WK)</span><input type="checkbox" id="chk-allow-bowl" ${c.allowBowlOverride ? 'checked' : ''} /></label>
+        <label class="toggle-row"><span>Allow Me to Bowl Anytime (even Batter/WK)</span><input type="checkbox" id="chk-allow-bowl" ${c.allowBowlOverride ? 'checked' : ''} /></label>
         ${skillsHtml}
         <button class="primary-btn" id="btn-career-play">Play ${tier.label} Match (${tier.overs} OV)</button>
-        <button class="secondary-btn" id="btn-career-reset">Reset Career</button>
-      `;
+        <button class="secondary-btn" id="btn-career-reset">Reset Career</button>`;
       $('chk-only-my').addEventListener('change', (e) => game.updateCareerSetting({ myPlayerOnly: e.target.checked }));
       $('chk-allow-bowl').addEventListener('change', (e) => game.updateCareerSetting({ allowBowlOverride: e.target.checked }));
       $('car-photo-input').addEventListener('change', (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = () => game.updateCareerSetting({ photoDataUrl: r.result });
-        r.readAsDataURL(f);
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => game.updateCareerSetting({ photoDataUrl: r.result }); r.readAsDataURL(f);
       });
       $('career-profile').querySelectorAll('[data-upg]').forEach((b) => b.addEventListener('click', () => game.upgradeSkill(b.dataset.upg)));
       $('btn-career-play').addEventListener('click', () => game.playCareerMatch());
-      $('btn-career-reset').addEventListener('click', () => {
-        localStorage.removeItem('crease24_career_v2');
-        game.career = null;
-        game.emitHud();
-      });
+      $('btn-career-reset').addEventListener('click', () => { localStorage.removeItem('crease24_career_v2'); game.career = null; game.emitHud(); });
     }
 
     function renderTournamentUI(s) {
@@ -536,27 +589,17 @@
       $('tour-picker').classList.toggle('hidden', !!t);
       if (!t) return;
       const fix = t.fixtures[t.currentIdx];
-      const rows = t.standings.map((st, i) =>
-        `<tr><td>${i + 1}</td><td>${st.flag} ${st.short}</td><td>${st.p}</td><td>${st.w}</td><td>${st.l}</td><td><b>${st.pts}</b></td></tr>`
-      ).join('');
+      const rows = t.standings.map((st, i) => `<tr><td>${i + 1}</td><td>${st.short}</td><td>${st.p}</td><td>${st.w}</td><td>${st.l}</td><td><b>${st.pts}</b></td></tr>`).join('');
       const champTeam = t.champion ? TEAMS.find((x) => x.id === t.champion) : null;
       $('tour-active').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-          <strong style="font-size:15px;color:#facc15">${t.badge} ${t.name} (${t.isTest ? 'TEST' : t.overs + ' OV'})</strong>
+          <strong style="font-size:14px;color:#facc15">${t.badge} ${t.name} (${t.isTest ? 'TEST' : t.overs + ' OV'})</strong>
           <button class="icon-btn" id="btn-tour-leave">Change Cup</button>
         </div>
-        ${champTeam ? `<div style="padding:10px;border-radius:10px;background:rgba(250,204,21,0.18);border:1px solid #facc15;text-align:center;font-weight:900;margin-bottom:8px">🏆 CHAMPION: ${champTeam.flag} ${champTeam.name}!</div>` : ''}
-        <table class="sum-table">
-          <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>PTS</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-        ${fix ? `<button class="primary-btn" id="btn-tour-next">Play ${fix.round}: ${fix.teamA} vs ${fix.teamB}</button>` : ''}
-      `;
-      $('btn-tour-leave').addEventListener('click', () => {
-        localStorage.removeItem('crease24_tour_v2');
-        game.tournament = null;
-        game.emitHud();
-      });
+        ${champTeam ? `<div style="padding:9px;border-radius:10px;background:rgba(250,204,21,0.18);border:1px solid #facc15;text-align:center;font-weight:900;margin-bottom:8px">CHAMPION: ${champTeam.name}!</div>` : ''}
+        <table class="sum-table"><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>PTS</th></tr></thead><tbody>${rows}</tbody></table>
+        ${fix ? `<button class="primary-btn" id="btn-tour-next">Play ${fix.round}: ${fix.teamA} vs ${fix.teamB}</button>` : ''}`;
+      $('btn-tour-leave').addEventListener('click', () => { localStorage.removeItem('crease24_tour_v2'); game.tournament = null; game.emitHud(); });
       if ($('btn-tour-next')) $('btn-tour-next').addEventListener('click', () => game.playNextTournamentMatch());
     }
 
@@ -569,13 +612,40 @@
       $('overlay-ad').classList.toggle('hidden', !s.adModal);
       $('overlay-drs').classList.toggle('hidden', !s.drsModal);
       $('hud').classList.toggle('hidden', s.phase === 'menu' || s.phase === 'toss');
-      $('btn-voice').textContent = s.save.voiceComm ? '🎙' : '🔇';
-      $('chk-voice').checked = !!s.save.voiceComm;
+
+      // Swap hero backdrop live for Day/Test vs Night!
+      $('hero-bg').classList.toggle('day', s.config.lighting === 'day' || s.config.isTest);
+
+      $('st-wins').textContent = s.save.wins;
+      $('st-high').textContent = s.save.highScore;
+      $('st-six').textContent = s.save.sixes;
+      $('st-four').textContent = s.save.fours;
+      updateCrest($('crest-user'), s.config.userTeamId);
+      updateCrest($('crest-opp'), s.config.oppTeamId);
+      $('sel-user').value = s.config.userTeamId;
+      $('sel-opp').value = s.config.oppTeamId;
+      $('sel-stadium').value = s.config.stadium;
+      $('btn-test-mode').classList.toggle('test-active', !!s.config.isTest);
+      document.querySelectorAll('#seg-overs .seg-btn[data-overs]').forEach((b) => b.classList.toggle('active', !s.config.isTest && Number(b.dataset.overs) === s.config.overs));
+      document.querySelectorAll('#seg-light .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.light === s.config.lighting));
+      document.querySelectorAll('#seg-bat-diff .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.bdiff === s.config.batDiff));
+      document.querySelectorAll('#seg-bowl-diff .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.wdiff === s.config.bowlDiff));
+      document.querySelectorAll('#pause-bdiff .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.pb === s.config.batDiff));
+      document.querySelectorAll('#pause-wdiff .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.pw === s.config.bowlDiff));
       document.querySelectorAll('#pause-ctrl .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.pctrl === s.save.controlsMode));
       document.querySelectorAll('#pause-run .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.prun === s.save.runMode));
       document.querySelectorAll('#pause-cam .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.pcam === s.config.camera));
+      $('btn-sound').textContent = s.save.sound ? '🔊' : '🔇';
+      $('btn-voice').textContent = s.save.voiceComm ? '🎙' : '🔇';
+      $('chk-voice').checked = !!s.save.voiceComm;
 
-      // DRS Overlay rendering
+      if (s.phase === 'menu') { renderCareerUI(s); renderTournamentUI(s); }
+
+      if (s.adModal) {
+        $('ad-countdown').textContent = s.adModal.done ? '✓' : s.adModal.secondsLeft;
+        $('btn-ad-claim').classList.toggle('hidden', !s.adModal.done);
+      }
+
       if (s.drsModal) {
         const d = s.drsModal;
         $('drs-status').textContent = d.pending ? 'Checking UltraEdge & Ball Tracking...' : 'DECISION READY';
@@ -590,73 +660,31 @@
         $('drs-verdict').textContent = d.pending ? 'TRACKING...' : d.verdict;
         $('drs-verdict').style.color = d.pending ? '#facc15' : d.overturned ? '#22c55e' : '#ef4444';
         $('btn-drs-close').classList.toggle('hidden', d.pending);
-
-        // Draw UltraEdge waveform
         const uc = $('ultraedge-canvas').getContext('2d');
         uc.clearRect(0, 0, 380, 58);
-        uc.strokeStyle = d.ultraEdge ? '#facc15' : '#38bdf8';
-        uc.lineWidth = 2;
-        uc.beginPath();
+        uc.strokeStyle = d.ultraEdge ? '#facc15' : '#38bdf8'; uc.lineWidth = 2; uc.beginPath();
         for (let x = 0; x < 380; x += 3) {
-          const spike = d.ultraEdge && x > 175 && x < 208 ? (Math.random() * 44 - 22) : (Math.random() * 6 - 3);
-          const y = 29 + spike;
+          const y = 29 + (d.ultraEdge && x > 175 && x < 208 ? (Math.random() * 44 - 22) : (Math.random() * 6 - 3));
           if (x === 0) uc.moveTo(x, y); else uc.lineTo(x, y);
         }
         uc.stroke();
       }
 
-      // Manual run bar with live SAFE / TIGHT / DANGER call + 22-yard sprint bar
       const rb = $('hud-run-bar');
       rb.classList.toggle('hidden', !s.manualRunActive);
       if (s.manualRunActive) {
         rb.className = `manual-run-bar interactive call-${s.runCall}`;
-        const badge = $('run-call-badge');
-        if (s.isRunningNow) {
-          badge.textContent = `🏃 RUNNING FOR #${s.manualRunsTaken + 1}... (${Math.round(s.runProgress * 100)}%)`;
-          badge.style.color = '#38bdf8';
-        } else if (s.runCall === 'SAFE') {
-          badge.textContent = `🟢 SAFE — ${s.manualRunsTaken > 0 ? 'Take Run #' + (s.manualRunsTaken + 1) : 'Single Open'}! [R]`;
-          badge.style.color = '#22c55e';
-        } else if (s.runCall === 'TIGHT') {
-          badge.textContent = `🟡 TIGHT FIELDING — Risky! [R] or HOLD`;
-          badge.style.color = '#facc15';
-        } else {
-          badge.textContent = `🔴 DANGEROUS! Throw Coming — HOLD!`;
-          badge.style.color = '#ef4444';
-        }
+        const b = $('run-call-badge');
+        if (s.isRunningNow) { b.textContent = `RUNNING FOR #${s.manualRunsTaken + 1}... (${Math.round(s.runProgress * 100)}%)`; b.style.color = '#38bdf8'; }
+        else if (s.runCall === 'SAFE') { b.textContent = `SAFE — ${s.manualRunsTaken > 0 ? 'Take Run #' + (s.manualRunsTaken + 1) : 'Single Open'}! [R]`; b.style.color = '#22c55e'; }
+        else if (s.runCall === 'TIGHT') { b.textContent = `TIGHT FIELDING — Risky! [R] or HOLD`; b.style.color = '#facc15'; }
+        else { b.textContent = `DANGEROUS! Throw Coming — HOLD!`; b.style.color = '#ef4444'; }
         $('run-progress-fill').style.width = `${Math.round(s.runProgress * 100)}%`;
         $('btn-run-extra').disabled = s.isRunningNow;
-        $('btn-run-extra').textContent = s.isRunningNow ? 'SPRINTING...' : `🏃 RUN #${s.manualRunsTaken + 1} [R]`;
+        $('btn-run-extra').textContent = s.isRunningNow ? 'SPRINTING...' : `RUN #${s.manualRunsTaken + 1} [R]`;
       }
       $('btn-drs').classList.toggle('hidden', !s.canDrs);
 
-      // Menu sync
-      $('st-wins').textContent = s.save.wins;
-      $('st-high').textContent = s.save.highScore;
-      $('st-six').textContent = s.save.sixes;
-      $('st-four').textContent = s.save.fours;
-      $('sel-stadium').value = s.config.stadium;
-      $('btn-test-mode').classList.toggle('test-active', !!s.config.isTest);
-      document.querySelectorAll('#seg-overs .seg-btn[data-overs]').forEach((b) => b.classList.toggle('active', !s.config.isTest && Number(b.dataset.overs) === s.config.overs));
-      document.querySelectorAll('#seg-light .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.light === s.config.lighting));
-      document.querySelectorAll('#seg-bat-diff .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.bdiff === s.config.batDiff));
-      document.querySelectorAll('#seg-bowl-diff .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.wdiff === s.config.bowlDiff));
-      document.querySelectorAll('#pause-bdiff .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.pb === s.config.batDiff));
-      document.querySelectorAll('#pause-wdiff .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.pw === s.config.bowlDiff));
-      $('btn-sound').textContent = s.save.sound ? '🔊' : '🔇';
-
-      if (s.phase === 'menu') {
-        renderCareerUI(s);
-        renderTournamentUI(s);
-      }
-
-      // Ad modal
-      if (s.adModal) {
-        $('ad-countdown').textContent = s.adModal.done ? '✓' : s.adModal.secondsLeft;
-        $('btn-ad-claim').classList.toggle('hidden', !s.adModal.done);
-      }
-
-      // Toss
       if (s.phase === 'toss') {
         $('toss-matchup').textContent = `${s.config.userTeamId} vs ${s.config.oppTeamId} • ${s.stadium.name}`;
         const tr = s.tossResult;
@@ -666,30 +694,24 @@
         $('toss-text').textContent = s.commentary;
       }
 
-      // Summary + Wagon Wheel
       if (s.phase === 'innings_break' || s.phase === 'result') {
         const isRes = s.phase === 'result';
         $('sum-title').textContent = isRes ? (s.matchResult?.won ? 'VICTORY!' : 'MATCH OVER') : 'INNINGS BREAK';
         $('sum-sub').textContent = isRes ? (s.matchResult?.msg || '') : (s.target ? `TARGET: ${s.target} RUNS` : `INNINGS ${s.innings} OF ${s.maxInnings}`);
         const rew = $('sum-reward');
         rew.classList.toggle('hidden', !s.careerReward);
-        if (s.careerReward) rew.textContent = `Career Reward: +${s.careerReward.xpGain} XP • +${s.careerReward.coinGain} 🪙 (${s.careerReward.newTier.label})`;
-
+        if (s.careerReward) rew.textContent = `Career Reward: +${s.careerReward.xpGain} XP • +${s.careerReward.coinGain} coins (${s.careerReward.newTier.label})`;
         $('sum-body').innerHTML = s.innsSummary.map((inn, idx) => {
-          const bats = inn.batStats.slice(0, 6).map((b) =>
-            `<tr><td>${b.name}${b.out ? '' : '*'}</td><td><b>${b.r}</b></td><td>${b.b}</td><td>${b.f4}</td><td>${b.f6}</td></tr>`
-          ).join('');
-          return `<div style="font-weight:900;font-size:13px;color:#a3e635;margin-top:6px">Inn ${idx + 1}: ${inn.team.flag} ${inn.team.short} ${inn.runs}/${inn.wickets} (${fmtOvers(inn.balls)} ov)</div>
+          const bats = inn.batStats.slice(0, 6).map((b) => `<tr><td>${b.name}${b.out ? '' : '*'}</td><td><b>${b.r}</b></td><td>${b.b}</td><td>${b.f4}</td><td>${b.f6}</td></tr>`).join('');
+          return `<div style="font-weight:900;font-size:12.5px;color:#a3e635;margin-top:6px">Inn ${idx + 1}: ${inn.team.short} ${inn.runs}/${inn.wickets} (${fmtOvers(inn.balls)} ov)</div>
           <table class="sum-table"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th></tr></thead><tbody>${bats}</tbody></table>`;
         }).join('');
-        const lastInn = s.innsSummary[s.innsSummary.length - 1];
-        drawWagonWheel(wagonCtx, 150, lastInn?.wagonShots || []);
+        drawWagonWheel(wagonCtx, 150, s.innsSummary[s.innsSummary.length - 1]?.wagonShots || []);
         $('btn-sum-next').textContent = isRes ? (s.config.mode === 'tournament' ? 'Back to Cup Table' : 'Play Rematch') : `Start Innings ${s.innings + 1}`;
       }
 
-      // Broadcast HUD
       const badge = $('hud-bat-badge');
-      badge.textContent = `${s.batTeam.flag} ${s.batTeam.short}`;
+      badge.textContent = s.batTeam.short;
       badge.style.background = s.config.whites ? 'linear-gradient(135deg,#f8fafc,#cbd5e1)' : `linear-gradient(135deg, ${s.batTeam.jersey}, #0f172a)`;
       badge.style.color = s.config.whites ? '#0f172a' : '#fff';
       $('hud-score').textContent = `${s.runs}/${s.wickets}`;
@@ -712,7 +734,6 @@
         const cls = p === '4' ? 'b-4' : p === '6' ? 'b-6' : p === 'W' ? 'b-W' : (p === 'Wd' || p === 'Nb') ? 'b-Wd' : '';
         return `<span class="ball-dot ${cls}">${p}</span>`;
       }).join('');
-
       $('hud-striker').innerHTML = `${s.striker.name} *<span>${s.striker.r} (${s.striker.b})</span>`;
       $('hud-nonstriker').innerHTML = `${s.nonStriker.name}<span>${s.nonStriker.r} (${s.nonStriker.b})</span>`;
       $('hud-bowler').innerHTML = `${s.bowler.name}<span>${s.bowler.w}/${s.bowler.r} (${fmtOvers(s.bowler.oBalls)})</span>`;
@@ -723,7 +744,7 @@
       tp.classList.toggle('hidden', !s.timingGrade || s.phase === 'outcome' || s.phase === 'replay');
       if (s.timingGrade) {
         tp.textContent = s.timingGrade;
-        tp.style.color = s.timingGrade === 'PERFECT!' ? '#a3e635' : s.timingGrade === 'GOOD' ? '#facc15' : '#fb7185';
+        tp.style.color = s.timingGrade.startsWith('PERFECT') ? '#a3e635' : s.timingGrade.startsWith('GOOD') ? '#facc15' : '#fb7185';
       }
 
       const eb = $('hud-event-banner');
@@ -741,7 +762,7 @@
       $('ctrl-bowling').classList.toggle('hidden', s.userBatting);
       document.querySelectorAll('.dir-btn').forEach((b) => b.classList.toggle('active', b.dataset.dir === s.shotDirId));
       $('bat-meter-cursor').style.left = `${Math.min(100, Math.max(0, s.timingRatio * 80))}%`;
-      drawFieldRadar(radarCtx, 92, s.fieldPositions, s.stadium.boundaryR, s.aimAngle);
+      drawFieldRadar(radarCtx, 88, s.fieldPositions, s.stadium.boundaryR, s.aimAngle);
 
       if (!s.userBatting) {
         $('bowl-meter-cursor').style.left = `${Math.min(100, Math.max(0, s.meterVal * 100))}%`;
@@ -777,72 +798,55 @@
     document.querySelectorAll('#seg-bowl-diff .seg-btn').forEach((b) => b.addEventListener('click', () => game.setConfig({ bowlDiff: b.dataset.wdiff })));
     document.querySelectorAll('#pause-bdiff .seg-btn').forEach((b) => b.addEventListener('click', () => game.setConfig({ batDiff: b.dataset.pb })));
     document.querySelectorAll('#pause-wdiff .seg-btn').forEach((b) => b.addEventListener('click', () => game.setConfig({ bowlDiff: b.dataset.pw })));
-
-    $('btn-create-career').addEventListener('click', () => {
-      game.setupCareer({
-        name: $('car-name').value || 'Rising Star',
-        teamId: $('car-team').value,
-        role: $('car-role').value,
-        batHand: $('car-hand').value,
-        stance: $('car-stance').value
-      });
-    });
-
-    $('btn-voice').addEventListener('click', () => game.toggleVoice());
-    $('chk-voice').addEventListener('change', (e) => game.updateSetting({ voiceComm: e.target.checked }));
     document.querySelectorAll('#pause-ctrl .seg-btn').forEach((b) => b.addEventListener('click', () => game.updateSetting({ controlsMode: b.dataset.pctrl })));
     document.querySelectorAll('#pause-run .seg-btn').forEach((b) => b.addEventListener('click', () => game.updateSetting({ runMode: b.dataset.prun })));
     document.querySelectorAll('#pause-cam .seg-btn').forEach((b) => b.addEventListener('click', () => game.updateSetting({ camera: b.dataset.pcam })));
-    $('btn-drs').addEventListener('click', () => game.requestDrs());
-    $('btn-drs-close').addEventListener('click', () => game.closeDrs());
-    $('btn-run-extra').addEventListener('click', () => game.requestRun());
-    $('btn-run-stop').addEventListener('click', () => game.stopAndHoldCrease());
-    [['glb-batter', 'batter'], ['glb-bowler', 'bowler'], ['glb-stadium', 'stadium']].forEach(([id, slot]) => {
-      $(id).addEventListener('change', async (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        $('glb-status').textContent = `Loading ${f.name}...`;
-        const res = await game.importLocalGlb(f, slot);
-        $('glb-status').textContent = res.ok ? `Loaded ${f.name} (${res.clips} anims)!` : `Failed to load ${f.name}.`;
-      });
-    });
 
-    $('btn-play').addEventListener('click', () => { game.setConfig({ mode: 'quick' }); game.openToss(); });
+    $('btn-create-career').addEventListener('click', () => game.setupCareer({ name: $('car-name').value || 'Rising Star', teamId: $('car-team').value, role: $('car-role').value, batHand: $('car-hand').value, stance: $('car-stance').value }));
+    $('btn-play').addEventListener('click', () => { game.setConfig({ mode: 'quick' }); $('hub-sheet').classList.add('hidden'); game.openToss(); });
     $('btn-heads').addEventListener('click', () => game.flipToss('heads'));
     $('btn-tails').addEventListener('click', () => game.flipToss('tails'));
     $('btn-choose-bat').addEventListener('click', () => game.startMatch(true));
     $('btn-choose-bowl').addEventListener('click', () => game.startMatch(false));
     $('btn-toss-start').addEventListener('click', () => game.startMatch(game.userBatting));
     $('btn-toss-back').addEventListener('click', () => game.goMenu());
-
     $('btn-sum-next').addEventListener('click', () => {
       if (lastHud?.phase === 'innings_break') game.startSecondInnings();
-      else if (lastHud?.config.mode === 'tournament') {
-        game.goMenu();
-        document.querySelector('[data-tab="tour"]').click();
-      } else game.openToss();
+      else if (lastHud?.config.mode === 'tournament') { game.goMenu(); openSheet('tour'); }
+      else game.openToss();
     });
     $('btn-sum-menu').addEventListener('click', () => game.goMenu());
-
     $('btn-declare').addEventListener('click', () => game.declareInnings());
     $('btn-sim-over').addEventListener('click', () => game.simOneOver());
+    $('btn-voice').addEventListener('click', () => game.toggleVoice());
+    $('chk-voice').addEventListener('change', (e) => game.updateSetting({ voiceComm: e.target.checked }));
     $('btn-cam').addEventListener('click', () => game.cycleCamera());
     $('btn-sound').addEventListener('click', () => game.toggleSound());
     $('btn-pause').addEventListener('click', () => game.setPaused(true));
     $('btn-resume').addEventListener('click', () => game.setPaused(false));
     $('btn-pause-menu').addEventListener('click', () => game.goMenu());
     $('btn-replay').addEventListener('click', () => game.playReplay());
-
+    $('btn-drs').addEventListener('click', () => game.requestDrs());
+    $('btn-drs-close').addEventListener('click', () => game.closeDrs());
+    $('btn-run-extra').addEventListener('click', () => game.requestRun());
+    $('btn-run-stop').addEventListener('click', () => game.stopAndHoldCrease());
     $('btn-skip-over-ad').addEventListener('click', () => game.requestSkipBowlingAd('over'));
     $('btn-skip-inns-ad').addEventListener('click', () => game.requestSkipBowlingAd('innings'));
     $('btn-ad-claim').addEventListener('click', () => game.claimSkipAdReward());
     $('btn-ad-cancel').addEventListener('click', () => game.cancelSkipAd());
-
+    [['glb-batter', 'batter'], ['glb-bowler', 'bowler'], ['glb-stadium', 'stadium']].forEach(([id, slot]) => {
+      $(id).addEventListener('change', async (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        $('glb-status').textContent = `Loading ${f.name}...`;
+        const res = await game.importLocalGlb(f, slot);
+        $('glb-status').textContent = res.ok ? `Loaded ${f.name} (${res.clips} anims)!` : `Failed to load ${f.name}.`;
+      });
+    });
     document.querySelectorAll('[data-shot]').forEach((b) => b.addEventListener('pointerdown', (e) => { e.preventDefault(); game.triggerShot(b.dataset.shot); }));
     $('btn-bowl').addEventListener('pointerdown', (e) => { e.preventDefault(); game.triggerBowl(); });
 
     window.addEventListener('keydown', (e) => {
-      if (!lastHud || lastHud.phase === 'menu' || lastHud.phase === 'toss' || lastHud.adModal) return;
+      if (!lastHud || lastHud.phase === 'menu' || lastHud.phase === 'toss' || lastHud.adModal || lastHud.drsModal) return;
       const k = e.key.toLowerCase();
       if (k === 'escape') { game.setPaused(!lastHud.paused); return; }
       if (lastHud.paused) return;
