@@ -24,6 +24,7 @@ import {
   simulateRemainingInnings
 } from './career.js';
 import { audio } from './audio.js';
+import { tryLoadBundledRealModels, loadLocalGlbFile } from './model_loader.js';
 import { CricketScene, STRIKER_STUMP_Z, BOWLER_STUMP_Z } from './scene.js';
 
 const GRAVITY = 14.5;
@@ -176,7 +177,27 @@ export class CricketGame {
     this.lastFrame = performance.now();
     this.hudTick = 0;
     this.emitHud();
+    // Auto-load any optional real .glb models placed in ./assets/models/
+    tryLoadBundledRealModels(this.scene3d).then((loaded) => {
+      if (loaded.length) {
+        this.commentary = `Loaded real 3D model(s): ${loaded.join(', ')}`;
+        this.emitHud();
+      }
+    }).catch(() => {});
     requestAnimationFrame((t) => this.loop(t));
+  }
+
+  async importLocalGlb(file, slot) {
+    try {
+      const clips = await loadLocalGlbFile(file, slot, this.scene3d);
+      this.commentary = `Loaded ${file.name} (${slot}) • ${clips} animation clip(s)`;
+      this.emitHud();
+      return { ok: true, clips };
+    } catch (e) {
+      this.commentary = `Failed to load ${file.name}: invalid .glb/.gltf`;
+      this.emitHud();
+      return { ok: false };
+    }
   }
 
   _bindCanvas(canvas) {

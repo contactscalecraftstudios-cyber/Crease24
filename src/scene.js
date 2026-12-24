@@ -1326,6 +1326,11 @@ export class CricketScene {
     this.time += dt;
     if (this.bannerTex) this.bannerTex.offset.x += dt * 0.036;
 
+    // Step AnimationMixer for any loaded real .glb human models!
+    if (this.striker.mixer) this.striker.mixer.update(dt);
+    if (this.nonStriker.mixer) this.nonStriker.mixer.update(dt);
+    if (this.bowler.mixer) this.bowler.mixer.update(dt);
+
     // Gentle keeper crouch bob & non-striker backing up idle
     this.keeper.torso.rotation.x = 0.34 + Math.sin(this.time * 4) * 0.03;
     this.keeper.legL.rotation.x = -0.25;
