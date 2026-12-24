@@ -1209,7 +1209,8 @@ export class CricketScene {
 
   poseStriker(animType = 'idle', p = 0, leftHanded = false, stance = 'orthodox') {
     this.striker.root.scale.x = leftHanded ? -1 : 1;
-    const { torso, armL, armR, batPivot, legL, legR } = this.striker;
+    const { torso, armL, armR, batPivot, legL, legR, body } = this.striker;
+    body.position.z = 0;
     if (animType === 'idle') {
       const breathe = Math.sin(this.time * 2.4) * 0.025;
       const tap = Math.sin(this.time * 4.8) * 0.05;
@@ -1238,26 +1239,34 @@ export class CricketScene {
       return;
     }
     const e = Math.sin(Math.min(p, 1) * Math.PI * 0.9);
+    // Athletic front-foot stride into the ball!
+    body.position.z = -e * (animType === 'defend' ? 0.22 : animType === 'drive' ? 0.34 : 0.2);
     if (animType === 'defend') {
-      torso.rotation.set(0.32, -0.12 * e, 0);
+      torso.rotation.set(0.34, -0.12 * e, 0);
       armR.rotation.set(-0.9 - e * 0.4, 0.1, -0.1);
       armL.rotation.set(-0.85 - e * 0.3, 0.2, 0.12);
       batPivot.rotation.set(0.25 - e * 0.45, 0, 0);
+      legL.rotation.set(-0.34 * e, 0, -0.08);
+      legR.rotation.set(0.24 * e, 0, 0.08);
     } else if (animType === 'drive') {
-      torso.rotation.set(0.25 - e * 0.1, -0.46 * e, 0);
-      armR.rotation.set(-1.55 * e - 0.35, -0.2, -0.2);
-      armL.rotation.set(-1.35 * e - 0.3, 0.22, 0.2);
-      batPivot.rotation.set(0.8 - e * 1.4, 0, 0);
+      torso.rotation.set(0.25 - e * 0.1, -0.5 * e, 0);
+      armR.rotation.set(-1.62 * e - 0.35, -0.22, -0.2);
+      armL.rotation.set(-1.4 * e - 0.3, 0.24, 0.2);
+      batPivot.rotation.set(0.82 - e * 1.48, 0, 0);
+      legL.rotation.set(-0.46 * e, 0, -0.08);
+      legR.rotation.set(0.32 * e, 0, 0.08);
     } else if (animType === 'loft') {
-      torso.rotation.set(-0.18 * e + 0.18, -0.78 * e, 0);
-      armR.rotation.set(-2.35 * e - 0.2, -0.25, -0.3);
-      armL.rotation.set(-2.15 * e - 0.2, 0.3, 0.2);
-      batPivot.rotation.set(0.9 - e * 1.6, 0.25, 0);
+      torso.rotation.set(-0.22 * e + 0.18, -0.85 * e, 0);
+      armR.rotation.set(-2.45 * e - 0.2, -0.28, -0.3);
+      armL.rotation.set(-2.22 * e - 0.2, 0.32, 0.2);
+      batPivot.rotation.set(0.95 - e * 1.65, 0.25, 0);
+      legL.rotation.set(-0.3 * e, 0, -0.12);
+      legR.rotation.set(0.26 * e, 0, 0.12);
     } else if (animType === 'helicopter') {
-      torso.rotation.set(0.08, -1.25 * e, 0.1 * e);
-      armR.rotation.set(-1.85 * e - 0.4, -0.55 * e, -0.45);
-      armL.rotation.set(-1.65 * e - 0.4, 0.35, 0.25);
-      batPivot.rotation.set(0.7, 0.65 * e, -1.1 * e);
+      torso.rotation.set(0.08, -1.3 * e, 0.12 * e);
+      armR.rotation.set(-1.9 * e - 0.4, -0.58 * e, -0.45);
+      armL.rotation.set(-1.7 * e - 0.4, 0.38, 0.25);
+      batPivot.rotation.set(0.7, 0.7 * e, -1.18 * e);
     }
   }
 
@@ -1293,8 +1302,9 @@ export class CricketScene {
   }
 
   poseBowler(runPhase = 0, bowling = false) {
-    const { legL, legR, armL, armR, torso } = this.bowler;
+    const { legL, legR, armL, armR, torso, body } = this.bowler;
     if (!bowling) {
+      body.position.y = 0;
       legL.rotation.set(0, 0, 0); legR.rotation.set(0, 0, 0);
       armL.rotation.set(0.15, 0, 0.15); armR.rotation.set(0.15, 0, -0.15);
       torso.rotation.set(0.05, 0, 0);
@@ -1304,13 +1314,31 @@ export class CricketScene {
     legL.rotation.set(s * 0.72, 0, 0);
     legR.rotation.set(-s * 0.72, 0, 0);
     torso.rotation.set(0.24, 0, 0);
-    if (runPhase > 0.75) {
-      const ap = (runPhase - 0.75) / 0.25;
-      armR.rotation.set(-ap * Math.PI * 1.85, 0, -0.12);
-      armL.rotation.set(-0.9 + ap * 0.7, 0, 0.28);
+    if (runPhase > 0.72) {
+      // Athletic gather leap + windmill release!
+      const ap = (runPhase - 0.72) / 0.28;
+      body.position.y = Math.sin(ap * Math.PI) * 0.42;
+      armR.rotation.set(-ap * Math.PI * 1.9, 0, -0.12);
+      armL.rotation.set(-0.9 + ap * 0.72, 0, 0.28);
     } else {
+      body.position.y = 0;
       armL.rotation.set(-s * 0.55, 0, 0.15);
       armR.rotation.set(s * 0.55, 0, -0.15);
+    }
+  }
+
+  // Sparkling crowd camera flashes along the 3-tier stands on 4s / 6s / Wickets!
+  spawnCrowdFlashes(count = 28) {
+    const R = this.boundaryR + 10;
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const m = new THREE.Mesh(
+        new THREE.SphereGeometry(0.45, 5, 5),
+        new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? '#facc15' : '#ffffff', transparent: true, opacity: 1 })
+      );
+      m.position.set(Math.cos(ang) * R, 4 + Math.random() * 18, Math.sin(ang) * R);
+      this.scene.add(m);
+      this.particles.push({ mesh: m, vel: new THREE.Vector3(0, 0.8, 0), life: 0.4 + Math.random() * 0.85 });
     }
   }
 
@@ -1328,6 +1356,15 @@ export class CricketScene {
       const a = this.time * 0.14;
       this.camPosGoal.set(Math.sin(a) * 44, 14.5, Math.cos(a) * 44);
       this.camTarget.set(0, 2.2, 0);
+    } else if (mode === 'crowd') {
+      // Dynamic broadcast crowd celebration pan across packed 3-tier stands!
+      const a = Math.sin(this.time * 0.55) * 0.75;
+      this.camPosGoal.set(Math.sin(a) * 18, 9.5, 20);
+      this.camTarget.set(Math.sin(a) * 42, 11.5, -(this.boundaryR + 8));
+    } else if (mode === 'commbox') {
+      // Elevated Commentary / Press Box panoramic stadium establishing shot!
+      this.camPosGoal.set(-28, 22, this.boundaryR - 2);
+      this.camTarget.set(0, 2.5, -6);
     } else if (mode === 'stump') {
       this.camPosGoal.set(0.05, 0.78, STRIKER_STUMP_Z + 1.45);
       this.camTarget.set(0, 0.9, -2.5);
@@ -1529,4 +1566,67 @@ export function drawWagonWheel(ctx, size, shots) {
     ctx.lineWidth = s.runs >= 4 ? 2.4 : 1.4;
     ctx.stroke();
   });
+}
+
+// Broadcast Hawk-Eye Pitch Map (where balls bounced!)
+export function drawHawkEyePitch(ctx, w, h, balls) {
+  ctx.clearRect(0, 0, w, h);
+  // Clay pitch background
+  ctx.fillStyle = '#c8a672';
+  ctx.fillRect(0, 0, w, h);
+  // Zone bands (Yorker / Full / Good / Short)
+  ctx.fillStyle = 'rgba(34,197,94,0.22)'; ctx.fillRect(0, h * 0.72, w, h * 0.28);
+  ctx.fillStyle = 'rgba(250,204,21,0.18)'; ctx.fillRect(0, h * 0.40, w, h * 0.32);
+  ctx.fillStyle = 'rgba(239,68,68,0.18)'; ctx.fillRect(0, 0, w, h * 0.40);
+  // Crease lines
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, h * 0.88); ctx.lineTo(w, h * 0.88); ctx.stroke();
+  // Stumps
+  ctx.fillStyle = '#f8fafc';
+  [-12, 0, 12].forEach((ox) => ctx.fillRect(w / 2 + ox - 2, h * 0.91, 4, h * 0.08));
+
+  balls.forEach((b) => {
+    const px = w / 2 + (b.bx / 1.4) * (w * 0.42);
+    const py = Math.max(8, Math.min(h - 10, ((b.bz + 1.5) / 11.2) * h));
+    ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+    ctx.fillStyle = b.out === 'W' ? '#ef4444' : b.runs >= 4 ? '#facc15' : b.runs > 0 ? '#38bdf8' : '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+}
+
+// Broadcast Beehive (crossing height & line at stumps!)
+export function drawHawkEyeBeehive(ctx, w, h, balls) {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#081426'; ctx.fillRect(0, 0, w, h);
+  // Stumps frame
+  ctx.strokeStyle = 'rgba(250,204,21,0.75)'; ctx.lineWidth = 3;
+  [-18, 0, 18].forEach((ox) => {
+    ctx.beginPath(); ctx.moveTo(w / 2 + ox, h - 10); ctx.lineTo(w / 2 + ox, h * 0.42); ctx.stroke();
+  });
+  ctx.beginPath(); ctx.moveTo(w / 2 - 20, h * 0.42); ctx.lineTo(w / 2 + 20, h * 0.42); ctx.stroke();
+
+  balls.forEach((b) => {
+    const px = w / 2 + (b.bx / 1.2) * (w * 0.44);
+    const py = h - 10 - Math.min(1.4, b.hy || 0.55) * (h * 0.65);
+    ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = b.out === 'W' ? '#ef4444' : b.runs >= 4 ? '#a3e635' : '#38bdf8';
+    ctx.fill();
+    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.2; ctx.stroke();
+  });
+}
+
+// Partnership dual-contribution circle ring!
+export function drawPartnershipRing(ctx, size, p1Runs, p2Runs) {
+  const cx = size / 2, cy = size / 2, r = size * 0.39;
+  const total = Math.max(1, p1Runs + p2Runs);
+  const frac1 = p1Runs / total;
+  ctx.clearRect(0, 0, size, size);
+  ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + frac1 * Math.PI * 2);
+  ctx.strokeStyle = '#a3e635'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2 + frac1 * Math.PI * 2, Math.PI * 1.5);
+  ctx.strokeStyle = '#38bdf8'; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.font = '900 13px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(String(p1Runs + p2Runs), cx, cy);
 }

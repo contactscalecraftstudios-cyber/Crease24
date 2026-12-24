@@ -154,10 +154,16 @@ export class CricketGame {
     this.meterRunning = false;
     this.bowlAccuracy = 0.85;
 
-    // Replay
+    // Replay & Broadcast Archives
     this.replayFrames = [];
+    this.overReplays = []; // Last 6 balls full 3D slow-mo replays!
+    this.hawkBalls = []; // Hawk-Eye Pitch Map & Beehive data
     this.replayIdx = 0;
     this.phaseBeforeReplay = 'ready';
+    this.cutscene = null; // 'crowd' | 'commbox' | null
+    this.cutsceneTimer = 0;
+    this.hawkModalOpen = false;
+    this.partnership = { runs: 0, balls: 0, p1Name: '-', p1Runs: 0, p2Name: '-', p2Runs: 0 };
 
     // Wagon wheel & summaries
     this.wagonShots = [];
@@ -298,9 +304,16 @@ export class CricketGame {
     this.batStats = {};
     this.bowlStats = {};
     this.wagonShots = [];
+    this.hawkBalls = [];
+    this.overReplays = [];
     const bowlers = this.getBowlerList(this.bowlTeam);
     this.currentBowlerIdx = bowlers.length ? bowlers[0].idx : 8;
     this.ensureStats();
+    this.partnership = {
+      runs: 0, balls: 0,
+      p1Name: this.batTeam.players[this.strikerIdx]?.name || '-', p1Runs: 0,
+      p2Name: this.batTeam.players[this.nonStrikerIdx]?.name || '-', p2Runs: 0
+    };
   }
 
   ensureStats() {
@@ -531,10 +544,10 @@ export class CricketGame {
   }
 
   // Triggered by [R] key or RUN button — takes EXACTLY ONE RUN per press!
+  // Now works INSTANTLY right as the bat touches the ball (even on DEFEND)!
   requestRun() {
     if (!this.userBatting) return;
-    if (this.phase === 'hit' && this.hitBounced && !this.manualRunActive) {
-      // Allow pressing R immediately while ball rolls into outfield!
+    if (this.phase === 'hit' && !this.manualRunActive) {
       this.manualRunActive = true;
       this.manualRunsTaken = 0;
       this.isRunningNow = true;
@@ -543,12 +556,11 @@ export class CricketGame {
       this._computeRunSafety();
       this.phase = 'running';
       audio.dive();
-      this.commentary = 'Running hard for 1!';
+      this.commentary = 'YES! Calling quick single immediately!';
       this.emitHud();
       return;
     }
     if (this.phase === 'running' && this.manualRunActive && !this.isRunningNow) {
-      // Already safe at crease after Run #N -> pressing R launches Run #(N+1)!
       this.isRunningNow = true;
       this.runProgress = 0;
       audio.dive();
@@ -557,6 +569,32 @@ export class CricketGame {
         : `Calling YES for run ${this.manualRunsTaken + 1}!`;
       this.emitHud();
     }
+  }
+
+  playOverReplay(idx) {
+    const item = this.overReplays[idx];
+    if (!item || !item.frames?.length) return;
+    this.paused = false;
+    this.replayFrames = item.frames;
+    this.phaseBeforeReplay = this.phase === 'replay' ? 'ready' : this.phase;
+    this.phase = 'replay';
+    this.replayIdx = 0;
+    this.cutscene = null;
+    this.scene3d.resetStumps();
+    this.scene3d.clearTrail();
+    audio.click();
+    this.emitHud();
+  }
+
+  toggleHawkModal(open) {
+    this.hawkModalOpen = open;
+    this.emitHud();
+  }
+
+  skipCutscene() {
+    this.cutscene = null;
+    this.cutsceneTimer = 0;
+    this.emitHud();
   }
 
   stopAndHoldCrease() {
@@ -1046,6 +1084,12 @@ export class CricketGame {
     audio.batHit(quality);
     if (quality >= 0.8 && (spec.id === 'loft' || spec.id === 'special')) this.scene3d.camShake = 0.24;
     this.scene3d.setPitchMarker(0, 0, false);
+
+    // IMMEDIATELY enable instant running control (even on DEFEND!) while ball is moving!
+    if (this.userBatting && this.save.runMode === 'manual') {
+      this._computeRunSafety();
+      this.manualRunHint = true;
+    }
     this.emitHud();
   }
 
@@ -1094,8 +1138,27 @@ export class CricketGame {
     if (this.userBatting && outcomeType !== 'WD') this.userMatchStats.runs += runs;
 
     const hitDist = this.hitActive ? Math.round(Math.hypot(this.ballPos.x, this.ballPos.z - STRIKE_Z)) : 0;
+    this.manualRunHint = false;
     if (this.hitActive && legal) {
       this.wagonShots.push({ angle: this.lastShotAngle, dist: Math.max(8, hitDist), runs });
+    }
+    // Track Hawk-Eye Pitch Map & Beehive data for every delivery!
+    this.hawkBalls.push({
+      bx: this.marker.x, bz: this.marker.z,
+      hy: Math.max(0.25, Math.min(1.3, this.ballPos.y || 0.55)),
+      runs, out: outcomeType, speed: this.lastSpeedKmh || '-'
+    });
+    if (this.hawkBalls.length > 30) this.hawkBalls.shift();
+
+    // Update Partnership counter!
+    if (legal) {
+      this.partnership.balls += 1;
+      if (outcomeType !== 'W') {
+        this.partnership.runs += runs;
+        const curName = this.batTeam.players[this.strikerIdx]?.name || '-';
+        if (curName === this.partnership.p1Name) this.partnership.p1Runs += runs;
+        else this.partnership.p2Runs += runs;
+      }
     }
 
     let label = runs === 0 ? 'DOT' : `${runs} RUN${runs > 1 ? 'S' : ''}`;
@@ -1111,6 +1174,8 @@ export class CricketGame {
       label = subText === 'BOWLED' ? 'BOWLED!' : subText === 'RUN OUT!' ? 'RUN OUT!' : 'WICKET!';
       color = '#ef4444'; pill = 'W';
       this.scene3d.setUmpireSignal('out', 2.4);
+      this.scene3d.spawnCrowdFlashes(32);
+      this.cutscene = 'crowd'; this.cutsceneTimer = 1.65;
       audio.stumps(); audio.crowdCheer(0.9); audio.stinger('wicket'); audio.playRealClip('wicket');
       this.commentary = pick(COMMENTARY.wicket);
       audio.speak(this.commentary, this.save.voiceComm);
@@ -1120,6 +1185,8 @@ export class CricketGame {
       if (this.userBatting) { this.save.sixes += 1; this.userMatchStats.f6 += 1; }
       label = 'SIX!'; color = '#facc15';
       this.scene3d.setUmpireSignal('six', 2.4);
+      this.scene3d.spawnCrowdFlashes(42);
+      this.cutscene = 'crowd'; this.cutsceneTimer = 1.75;
       audio.crowdCheer(1.0); audio.stinger('six'); audio.playRealClip('six');
       this.scene3d.spawnFireworks(new THREE.Vector3(this.ballPos.x * 0.5, 16, this.ballPos.z * 0.5), 48);
       this.commentary = pick(COMMENTARY.six);
@@ -1130,6 +1197,8 @@ export class CricketGame {
       if (this.userBatting) { this.save.fours += 1; this.userMatchStats.f4 += 1; }
       label = 'FOUR!'; color = '#a3e635';
       this.scene3d.setUmpireSignal('four', 2.2);
+      this.scene3d.spawnCrowdFlashes(24);
+      this.cutscene = 'crowd'; this.cutsceneTimer = 1.4;
       audio.crowdCheer(0.75); audio.stinger('four'); audio.playRealClip('four');
       this.commentary = pick(COMMENTARY.four);
       audio.speak(this.commentary, this.save.voiceComm);
@@ -1156,6 +1225,19 @@ export class CricketGame {
     };
 
     this.thisOver.push(pill);
+
+    // Archive this delivery into Last Over 3D Slow-Mo Replays!
+    if (this.replayFrames.length > 12) {
+      this.overReplays.unshift({
+        ballNum: `${Math.floor(Math.max(0, this.balls - (legal ? 1 : 0)) / 6)}.${(Math.max(0, this.balls - (legal ? 1 : 0)) % 6) + 1}`,
+        label,
+        speed: this.lastSpeedKmh || '-',
+        color,
+        frames: [...this.replayFrames]
+      });
+      if (this.overReplays.length > 6) this.overReplays.pop();
+    }
+
     this.scene3d.updateJumbotron(
       `${this.batTeam.short} ${this.runs}/${this.wickets}`,
       label,
@@ -1168,8 +1250,15 @@ export class CricketGame {
     if (outcomeType === 'W' && this.wickets < 10) {
       this.strikerIdx = this.nextBatIdx; this.nextBatIdx += 1;
       this.ensureStats();
+      this.partnership = {
+        runs: 0, balls: 0,
+        p1Name: this.batTeam.players[this.strikerIdx]?.name || '-', p1Runs: 0,
+        p2Name: this.batTeam.players[this.nonStrikerIdx]?.name || '-', p2Runs: 0
+      };
     }
     if (legal && this.balls % 6 === 0) {
+      // Brief Commentary Box panoramic broadcast shot between overs!
+      this.cutscene = 'commbox'; this.cutsceneTimer = 1.85;
       const tmp = this.strikerIdx; this.strikerIdx = this.nonStrikerIdx; this.nonStrikerIdx = tmp;
       this.lastBowlerIdx = this.currentBowlerIdx;
       const bowlers = this.getBowlerList(this.bowlTeam);
@@ -1275,13 +1364,19 @@ export class CricketGame {
     this.lastFrame = now;
     if (!this.paused) this.update(dt, now);
 
+    if (this.cutscene && this.cutsceneTimer > 0) {
+      this.cutsceneTimer -= dt;
+      if (this.cutsceneTimer <= 0) this.cutscene = null;
+    }
     const isHitCam = this.phase === 'hit' || (this.phase === 'outcome' && this.hitActive);
     const camMode = (this.phase === 'menu' || this.phase === 'toss')
       ? 'orbit'
-      : !this.userBatting && ['ready', 'meter', 'runup'].includes(this.phase)
-        ? 'bowling'
-        : this.config.camera;
-    this.scene3d.updateCamera(dt, camMode, isHitCam || this.phase === 'replay' ? this.ballPos : null, this.phase === 'ball' || this.phase === 'hit', isHitCam, this.phase === 'replay');
+      : this.cutscene
+        ? this.cutscene
+        : !this.userBatting && ['ready', 'meter', 'runup'].includes(this.phase)
+          ? 'bowling'
+          : this.config.camera;
+    this.scene3d.updateCamera(dt, camMode, (isHitCam && !this.cutscene) || this.phase === 'replay' ? this.ballPos : null, this.phase === 'ball' || this.phase === 'hit', isHitCam && !this.cutscene, this.phase === 'replay');
     this.scene3d.stepEffects(dt);
     this.scene3d.render();
 
@@ -1506,8 +1601,11 @@ export class CricketGame {
       tournament: this.tournament, stadium: this.stadiumObj, adModal: this.adModal,
       drsModal: this.drsModal, drsReviews: { ...this.drsReviews },
       canDrs: this.phase === 'outcome' && !!this.lastWicketInfo && (this.userBatting ? this.drsReviews.bat > 0 : this.drsReviews.bowl > 0),
-      manualRunActive: this.manualRunActive, manualRunsTaken: this.manualRunsTaken,
+      manualRunActive: this.manualRunActive, manualRunHint: !!this.manualRunHint && this.phase === 'hit', manualRunsTaken: this.manualRunsTaken,
       isRunningNow: this.isRunningNow, runProgress: this.runProgress, runCall: this.runCall, throwEta: this.throwEta,
+      overReplays: this.overReplays.map((r, i) => ({ idx: i, ballNum: r.ballNum, label: r.label, speed: r.speed, color: r.color })),
+      hawkBalls: this.hawkBalls, hawkModalOpen: this.hawkModalOpen,
+      partnership: { ...this.partnership }, cutscene: this.cutscene,
       batTeam: bt, bowlTeam: bw, runs: this.runs, wickets: this.wickets, balls: this.balls,
       maxBalls, target: this.target, need: this.target ? Math.max(0, this.target - this.runs) : null,
       ballsLeft, rr, rrr, thisOver: [...this.thisOver],
