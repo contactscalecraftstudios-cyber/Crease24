@@ -365,11 +365,12 @@ select.ui-select, input.ui-input {
 #hud {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   z-index: 10;
 }
 
@@ -485,8 +486,59 @@ select.ui-select, input.ui-input {
 .dive-btn { padding: 10px 18px; border-radius: 999px; border: 2px solid #fde68a; background: linear-gradient(135deg, #f59e0b, #dc2626); color: #fff; font-size: 13px; font-weight: 900; cursor: pointer; }
 
 /* Bottom controls dock */
-.bottom-dock { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-.controls-row { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+/* Safe padding so bowling chips & release bar NEVER clip off left/bottom screen edges! */
+.bottom-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0 6px 4px;
+}
+.controls-row {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.bowl-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: min(360px, 44vw);
+  min-width: 0;
+}
+.bowl-right {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 100%;
+  background: rgba(5,10,22,0.82);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 10px;
+  padding: 5px;
+  backdrop-filter: blur(8px);
+}
+.meter-box {
+  background: rgba(5,10,22,0.88);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px;
+  padding: 7px 12px;
+  min-width: 150px;
+  max-width: 240px;
+  flex: 1 1 160px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 2px;
+}
 .left-cluster { display: flex; align-items: flex-end; gap: 7px; }
 .radar-wrap { background: rgba(5,10,22,0.72); border: 1px solid rgba(255,255,255,0.14); border-radius: 13px; padding: 4px; backdrop-filter: blur(8px); display: flex; flex-direction: column; align-items: center; }
 .radar-wrap span { font-size: 8.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.6px; }
@@ -497,7 +549,6 @@ select.ui-select, input.ui-input {
 .dir-btn.active { background: var(--lime); color: #052e16; border-color: #d9f99d; }
 .dir-center { display: flex; align-items: center; justify-content: center; font-size: 11px; }
 
-.meter-box { background: rgba(5,10,22,0.84); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 6px 11px; min-width: 170px; max-width: 260px; flex: 1; backdrop-filter: blur(10px); }
 .meter-track { position: relative; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #ef4444 0%, #facc15 36%, #22c55e 68%, #a3e635 80%, #facc15 90%, #ef4444 100%); overflow: hidden; }
 .meter-cursor { position: absolute; top: -2px; bottom: -2px; width: 6px; background: #fff; box-shadow: 0 0 10px #fff; transform: translateX(-50%); }
 
@@ -509,9 +560,6 @@ select.ui-select, input.ui-input {
 .shot-loft { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; }
 .shot-special { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
 
-.bowl-left { display: flex; flex-direction: column; gap: 4px; max-width: 330px; }
-.bowl-right { display: flex; flex-direction: column; gap: 4px; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 4px; background: rgba(5,10,22,0.72); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 4px; backdrop-filter: blur(8px); }
 .chip-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; border-radius: 6px; padding: 5px 8px; font-size: 10px; font-weight: 800; cursor: pointer; }
 .chip-btn.active { background: var(--cyan); color: #082f49; }
 .chip-btn.field-active { background: var(--gold); color: #0f172a; }
