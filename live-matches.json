@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:02:35.830Z",
+  "updatedAt": "2026-12-25T19:13:58.178Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -31,6 +31,28 @@
       "teamAName": "Perth Scorchers",
       "teamBName": "Melbourne Stars",
       "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Ahmedabad Lions v Falcon Risers Hyderabad",
+      "desc": "Ahmedabad Lions v Falcon Risers Hyderabad",
+      "link": "http://www.cricinfo.com/ci/engine/match/1564802.html?CMP=OTC-RSS",
+      "teamAName": "Ahmedabad Lions",
+      "teamBName": "Falcon Risers Hyderabad",
+      "teamAId": null,
+      "teamBId": "HYD",
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Bengaluru Strikers v Srinagar Ke Veer",
+      "desc": "Bengaluru Strikers v Srinagar Ke Veer",
+      "link": "http://www.cricinfo.com/ci/engine/match/1564803.html?CMP=OTC-RSS",
+      "teamAName": "Bengaluru Strikers",
+      "teamBName": "Srinagar Ke Veer",
+      "teamAId": "BLR",
       "teamBId": null,
       "isTest": false,
       "isLive": false
