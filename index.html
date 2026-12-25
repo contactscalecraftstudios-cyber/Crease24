@@ -69,15 +69,15 @@
         <div class="run-call-badge" id="run-call-badge">SAFE — TAKE RUN!</div>
         <div class="run-track"><i id="run-progress-fill" style="width:0%"></i></div>
         <div class="run-btn-row">
-          <button class="run-btn" id="btn-run-extra">RUN [R]</button>
-          <button class="dive-btn" id="btn-run-stop">HOLD [S]</button>
+          <button class="run-btn" id="btn-run-extra">RUN<span class="kbd-only"> [R]</span></button>
+          <button class="dive-btn" id="btn-run-stop">HOLD<span class="kbd-only"> [S]</span></button>
         </div>
       </div>
       <div class="event-banner hidden" id="hud-event-banner">
         <div class="badge" id="hud-event-title">SIX!</div>
         <div class="sub" id="hud-event-sub">94m MAXIMUM</div>
         <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-          <button class="replay-chip interactive hidden" id="btn-replay">↺ 3D Replay [V]</button>
+          <button class="replay-chip interactive hidden" id="btn-replay">↺ 3D Replay<span class="kbd-only"> [V]</span></button>
           <button class="replay-chip drs interactive hidden" id="btn-drs">DRS Review</button>
         </div>
       </div>
@@ -94,7 +94,7 @@
             <span>RADAR</span>
           </div>
           <div class="dir-panel">
-            <div class="panel-label">Aim (WASD / QEZC)</div>
+            <div class="panel-label">Aim<span class="kbd-only"> (WASD / QEZC)</span><span class="touch-only"> • Tap Zone</span></div>
             <div class="dir-grid" id="dir-grid"></div>
           </div>
         </div>
@@ -105,10 +105,10 @@
         </div>
 
         <div class="shot-grid">
-          <button class="shot-btn shot-defend" data-shot="defend">Defend<small>[S]</small></button>
-          <button class="shot-btn shot-ground" data-shot="ground">Drive<small>[Space]</small></button>
-          <button class="shot-btn shot-loft" data-shot="loft">Loft 6<small>[Shift / L]</small></button>
-          <button class="shot-btn shot-special" data-shot="special">Power<small>[P]</small></button>
+          <button class="shot-btn shot-defend" data-shot="defend">Defend<small><span class="kbd-only">[S]</span><span class="touch-only">Safe Block</span></small></button>
+          <button class="shot-btn shot-ground" data-shot="ground">Drive<small><span class="kbd-only">[Space]</span><span class="touch-only">Ground</span></small></button>
+          <button class="shot-btn shot-loft" data-shot="loft">Loft 6<small><span class="kbd-only">[Shift / L]</span><span class="touch-only">Big Hit</span></small></button>
+          <button class="shot-btn shot-special" data-shot="special">Power<small><span class="kbd-only">[P]</span><span class="touch-only">Special</span></small></button>
         </div>
       </div>
 
@@ -312,11 +312,14 @@
 
         <!-- CUPS & IPL SHEET -->
         <div id="tab-tour" class="hidden">
-          <div class="field-label" style="color:#f87171">LIVE FEATURED TOURNAMENTS</div>
-          <div class="live-events-strip">
-            <button class="live-event-chip" id="live-evt-bg"><small>● LIVE TEST</small><b>IND vs AUS Border-Gavaskar</b></button>
-            <button class="live-event-chip" id="live-evt-t20"><small>● LIVE T20</small><b>Mega T20 Super League</b></button>
-            <button class="live-event-chip" id="live-evt-leg"><small>● LIVE CLASSIC</small><b>IND '11 vs AUS '03 Final</b></button>
+          <div class="live-feed-box">
+            <div class="live-feed-head">
+              <div class="field-label" style="color:#f87171;margin:0">● REAL LIVE MATCHES (ESPNcricinfo RSS)</div>
+              <button class="chip-btn" id="btn-refresh-live">↻ Refresh Live</button>
+            </div>
+            <div class="live-events-strip" id="live-matches-list" style="margin-bottom:0">
+              <span style="font-size:11px;color:#94a3b8">Loading real live cricket matches...</span>
+            </div>
           </div>
           <div id="tour-active" class="hidden"></div>
           <div id="tour-picker">
@@ -472,10 +475,16 @@
           <button class="seg-btn" data-pctrl="buttons">Buttons</button>
           <button class="seg-btn" data-pctrl="swipe">Swipe + Tap</button>
         </div>
+        <label class="field-label" style="margin-top:8px">UI Layout</label>
+        <div class="seg-row" id="pause-ui">
+          <button class="seg-btn" data-pui="auto">Auto</button>
+          <button class="seg-btn" data-pui="mobile">Touch (APK)</button>
+          <button class="seg-btn" data-pui="desktop">Keyboard (PC)</button>
+        </div>
         <label class="field-label" style="margin-top:8px">Running Between Wickets</label>
         <div class="seg-row" id="pause-run">
           <button class="seg-btn" data-prun="auto">Auto Run</button>
-          <button class="seg-btn" data-prun="manual">Manual [R]</button>
+          <button class="seg-btn" data-prun="manual">Manual</button>
         </div>
         <label class="field-label" style="margin-top:8px">Camera Angle</label>
         <div class="seg-row" id="pause-cam">
@@ -509,9 +518,56 @@
     import { TEAMS, INTERNATIONAL_TEAMS, STADIUMS, TOURNAMENTS, SHOT_DIRS, FIELD_PRESETS } from './src/data.js';
     import { getUpgradeCost } from './src/career.js';
     import { drawFieldRadar, drawWagonWheel, drawHawkEyePitch, drawHawkEyeBeehive, drawPartnershipRing } from './src/scene.js';
+    import { fetchLiveMatches } from './src/live_feed.js';
     import { CricketGame } from './src/game.js';
 
     const $ = (id) => document.getElementById(id);
+
+    // Native Android APK / Touch Phone UI auto-detection!
+    const detectMobile = () => !!(
+      (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)
+    );
+    let uiPref = localStorage.getItem('crease24_ui_pref') || 'auto';
+    function applyUiMode() {
+      const mobile = uiPref === 'mobile' || (uiPref === 'auto' && detectMobile());
+      document.body.classList.toggle('mobile-ui', mobile);
+      document.querySelectorAll('#pause-ui .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.pui === uiPref));
+    }
+    applyUiMode();
+
+    // Load REAL live cricket matches (zero hardcoded fakes!)
+    async function loadRealLiveFeed(forceRemote = false) {
+      const el = $('live-matches-list');
+      el.innerHTML = '<span style="font-size:11px;color:#94a3b8">Fetching real live matches...</span>';
+      const res = await fetchLiveMatches(forceRemote);
+      if (!res.matches.length) {
+        el.innerHTML = `<span style="font-size:11px;color:#cbd5e1">${res.source === 'offline' ? 'Could not reach live feed right now — tap Refresh Live when online.' : 'No real international match live right now (auto-checks ESPNcricinfo every 30 min).'}</span>`;
+        return;
+      }
+      el.innerHTML = res.matches.slice(0, 8).map((m, i) => `
+        <button class="live-event-chip real" data-live-idx="${i}">
+          <small>${m.isLive ? '● LIVE' : 'RECENT'} ${m.isTest ? '• TEST' : ''}</small>
+          <b>${m.title}</b>
+          ${m.teamAId && m.teamBId ? `<span class="play-tag">PLAY ${m.teamAId} vs ${m.teamBId}</span>` : ''}
+        </button>`).join('');
+      el.querySelectorAll('[data-live-idx]').forEach((b) => {
+        const m = res.matches[Number(b.dataset.liveIdx)];
+        b.addEventListener('click', () => {
+          if (m.teamAId && m.teamBId) {
+            game.setConfig({
+              mode: 'quick', userTeamId: m.teamAId, oppTeamId: m.teamBId,
+              isTest: !!m.isTest, overs: m.isTest ? 90 : 20, lighting: m.isTest ? 'day' : 'night'
+            });
+            $('hub-sheet').classList.add('hidden');
+            game.openToss();
+          } else if (m.link) {
+            window.open(m.link, '_blank', 'noopener');
+          }
+        });
+      });
+    }
     const radarCtx = $('radar-canvas').getContext('2d');
     const wagonCtx = $('wagon-canvas').getContext('2d');
 
@@ -558,6 +614,7 @@
       $('tab-career').classList.toggle('hidden', tabName !== 'career');
       $('tab-tour').classList.toggle('hidden', tabName !== 'tour');
       $('sheet-title').textContent = tabName === 'quick' ? 'QUICK MATCH SETUP' : tabName === 'career' ? 'CAREER MODE' : 'CUPS & IPL LEAGUES';
+      if (tabName === 'tour') loadRealLiveFeed(false);
     }
     document.querySelectorAll('[data-open-sheet]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.openSheet)));
     $('btn-sheet-close').addEventListener('click', () => $('hub-sheet').classList.add('hidden'));
@@ -758,13 +815,14 @@
       if (showRun) {
         rb.className = `manual-run-bar interactive call-${s.runCall}`;
         const b = $('run-call-badge');
+        const isMob = document.body.classList.contains('mobile-ui');
         if (s.isRunningNow) { b.textContent = `RUNNING FOR #${s.manualRunsTaken + 1}... (${Math.round(s.runProgress * 100)}%)`; b.style.color = '#38bdf8'; }
-        else if (s.runCall === 'SAFE') { b.textContent = `SAFE — ${s.manualRunsTaken > 0 ? 'Take Run #' + (s.manualRunsTaken + 1) : 'Single Open'}! [R]`; b.style.color = '#22c55e'; }
-        else if (s.runCall === 'TIGHT') { b.textContent = `TIGHT FIELDING — Risky! [R] or HOLD`; b.style.color = '#facc15'; }
+        else if (s.runCall === 'SAFE') { b.textContent = `SAFE — ${s.manualRunsTaken > 0 ? 'Take Run #' + (s.manualRunsTaken + 1) : 'Single Open'}!${isMob ? '' : ' [R]'}`; b.style.color = '#22c55e'; }
+        else if (s.runCall === 'TIGHT') { b.textContent = `TIGHT FIELDING — Risky!${isMob ? '' : ' [R] or HOLD'}`; b.style.color = '#facc15'; }
         else { b.textContent = `DANGEROUS! Throw Coming — HOLD!`; b.style.color = '#ef4444'; }
         $('run-progress-fill').style.width = `${Math.round(s.runProgress * 100)}%`;
         $('btn-run-extra').disabled = s.isRunningNow;
-        $('btn-run-extra').textContent = s.isRunningNow ? 'SPRINTING...' : `RUN #${s.manualRunsTaken + 1} [R]`;
+        $('btn-run-extra').textContent = s.isRunningNow ? 'SPRINTING...' : `RUN #${s.manualRunsTaken + 1}${isMob ? '' : ' [R]'}`;
       }
       $('btn-drs').classList.toggle('hidden', !s.canDrs);
 
@@ -992,9 +1050,12 @@
     $('btn-hawk').addEventListener('click', () => game.toggleHawkModal(true));
     $('btn-hawk-close').addEventListener('click', () => game.toggleHawkModal(false));
     $('hud-cutscene-badge').addEventListener('click', () => game.skipCutscene());
-    $('live-evt-bg').addEventListener('click', () => { game.setConfig({ mode: 'quick', userTeamId: 'IND', oppTeamId: 'AUS', isTest: true, stadium: 'mcg', lighting: 'day' }); $('hub-sheet').classList.add('hidden'); game.openToss(); });
-    $('live-evt-t20').addEventListener('click', () => { game.startNewTournament('t20_wc', 'IND', 10); });
-    $('live-evt-leg').addEventListener('click', () => { game.setConfig({ mode: 'quick', userTeamId: 'IND11', oppTeamId: 'AUS03', isTest: false, overs: 10, stadium: 'wankhede', lighting: 'night' }); $('hub-sheet').classList.add('hidden'); game.openToss(); });
+    $('btn-refresh-live').addEventListener('click', () => loadRealLiveFeed(true));
+    document.querySelectorAll('#pause-ui .seg-btn').forEach((b) => b.addEventListener('click', () => {
+      uiPref = b.dataset.pui;
+      localStorage.setItem('crease24_ui_pref', uiPref);
+      applyUiMode();
+    }));
     $('btn-declare').addEventListener('click', () => game.declareInnings());
     $('btn-sim-over').addEventListener('click', () => game.simOneOver());
     $('btn-voice').addEventListener('click', () => game.toggleVoice());
