@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { LIGHTING, STADIUMS } from './data.js';
-import { applyRealTeamPalette, playRealAnim } from './model_loader.js';
+import { applyRealTeamPalette, applyRealSkinTone, playRealAnim } from './model_loader.js';
 
 export const PITCH_HALF_LEN = 10.06;
 export const STRIKER_STUMP_Z = PITCH_HALF_LEN;
@@ -544,6 +544,7 @@ function applyPlayerProfile(rig, player) {
   const h = player.h || 1.0;
   if (rig.realModel) {
     rig.realModel.scale.setScalar(h * 1.0);
+    if (player.skin) applyRealSkinTone(rig, player.skin);
   }
   rig.body.scale.set(0.96 + (h - 1) * 0.35, h, 0.96 + (h - 1) * 0.35);
   if (player.skin) rig.mats.skinMat.color.set(player.skin);
@@ -1364,6 +1365,31 @@ export class CricketScene {
       armR.rotation.set(-1.9 * e - 0.4, -0.58 * e, -0.45);
       armL.rotation.set(-1.7 * e - 0.4, 0.38, 0.25);
       batPivot.rotation.set(0.7, 0.7 * e, -1.18 * e);
+    }
+  }
+
+  // Explicitly reset non-striker to calm upright standing backing-up stance (never frozen mid-sprint!)
+  resetNonStrikerIdle() {
+    this.nonStriker.root.position.set(-1.15, 0, BOWLER_STUMP_Z + 1.0);
+    this.nonStriker.root.rotation.y = 0;
+    if (this.nonStriker.realModel) {
+      playRealAnim(this.nonStriker, 'idle', true, 1.0);
+      if (this.nonStriker.realBat) {
+        this.nonStriker.realBat.position.set(0.0, -0.03, 0.02);
+        this.nonStriker.realBat.rotation.set(0.12, 0, -0.08);
+      }
+      const b = this.nonStriker.realBones;
+      if (b) {
+        if (b.upperR) b.upperR.rotation.set(0.08, 0, -0.08);
+        if (b.upperL) b.upperL.rotation.set(0.08, 0, 0.08);
+        if (b.spine) b.spine.rotation.set(0.06, 0, 0);
+      }
+    } else {
+      const { legL, legR, armL, armR, torso, batPivot } = this.nonStriker;
+      legL.rotation.set(0, 0, 0); legR.rotation.set(0, 0, 0);
+      armL.rotation.set(0.08, 0, 0.12); armR.rotation.set(0.08, 0, -0.12);
+      torso.rotation.set(0.08, 0, 0);
+      if (batPivot) batPivot.rotation.set(0.15, 0, 0);
     }
   }
 

@@ -853,7 +853,7 @@ export class CricketGame {
     const stStyle = curStriker?.stance || 'orthodox';
     this.scene3d.striker.root.position.set(isLH ? 0.62 : -0.62, 0, STRIKER_STUMP_Z - 0.85);
     this.scene3d.striker.root.rotation.y = isLH ? -Math.PI * 0.62 : Math.PI * 0.62;
-    this.scene3d.nonStriker.root.position.set(-0.98, 0, BOWLER_STUMP_Z + 1.0);
+    this.scene3d.resetNonStrikerIdle();
     this.scene3d.bowler.root.position.set(0.85, 0, BOWLER_STUMP_Z - 7.4);
     this.scene3d.setFieldPositions(this.getActiveFieldPositions());
     this.scene3d.poseStriker('idle', 0, isLH, stStyle);
@@ -1022,30 +1022,35 @@ export class CricketGame {
     this.scene3d.setBallPos(this.ballPos);
 
     if (!this.userBatting) {
-      // Fun, balanced AI batting! Good bowling accuracy & length actually beat the bat & take wickets!
+      // Realistic India vs Zimbabwe cricket balance!
+      // Good line/length/yorkers win dots & wickets; loose balls get punished for real 4s & 6s!
       const bDiff = DIFFICULTY_CFG[this.config.bowlDiff] || DIFFICULTY_CFG.pro;
-      const skill = ((this.batTeam.players[this.strikerIdx]?.bat || 75) / 100) * bDiff.aiSkill;
-      const goodBallBonus = (this.bowlAccuracy > 0.72 ? 120 : 0) + (this.activeDelivery?.id === 'yorker' ? 85 : 0);
-      const timingJitter = (1 - skill) * 390 + goodBallBonus;
-      const missRoll = Math.random() < (bDiff.aiMissBonus + (this.bowlAccuracy > 0.78 ? 0.14 : 0));
+      const skill = ((this.batTeam.players[this.strikerIdx]?.bat || 78) / 100) * bDiff.aiSkill;
+      const isBadBall = Math.abs(tx) > 0.65 || tz < 2.6 || this.bowlAccuracy < 0.55;
+      const goodBallBonus = (!isBadBall && this.bowlAccuracy > 0.78 ? 85 : 0) + (this.activeDelivery?.id === 'yorker' && this.bowlAccuracy > 0.72 ? 60 : 0);
+      const timingJitter = isBadBall ? 130 : (1 - skill) * 260 + goodBallBonus;
+      const missRoll = !isBadBall && Math.random() < (bDiff.aiMissBonus + (this.bowlAccuracy > 0.84 ? 0.08 : 0));
       this.aiSwingPlan = {
-        timeMs: this.arrivalMs + (missRoll ? 290 : (Math.random() - 0.5) * timingJitter),
-        shotKey: this.chooseAiShot(tz, bDiff),
+        timeMs: this.arrivalMs + (missRoll ? 265 : (Math.random() - 0.5) * timingJitter),
+        shotKey: this.chooseAiShot(tz, tx, bDiff, isBadBall),
         dirAngle: tx > 0.1 ? [25, 48, 82, 0][Math.floor(Math.random() * 4)] : [-25, -48, -82, 0][Math.floor(Math.random() * 4)]
       };
     }
     this.emitHud();
   }
 
-  chooseAiShot(tz, bDiff = DIFFICULTY_CFG.pro) {
-    if (this.config.isTest) return Math.random() < 0.62 ? 'defend' : Math.random() < 0.92 ? 'ground' : 'loft';
+  chooseAiShot(tz, tx = 0, bDiff = DIFFICULTY_CFG.pro, isBadBall = false) {
+    if (this.config.isTest) return Math.random() < 0.52 ? 'defend' : Math.random() < 0.86 ? 'ground' : 'loft';
     const r = Math.random();
-    const loftP = bDiff.aiLoftChance ?? 0.1;
-    // Good yorker / accurate full ball -> mostly defensive block or edge risk!
-    if (tz > 7.6 && this.bowlAccuracy > 0.72 && r < 0.55) return 'defend';
-    if (r < 0.36) return 'defend';
-    if (r < 0.36 + loftP) return 'loft';
-    if (r < 0.94) return 'ground';
+    const loftP = (bDiff.aiLoftChance ?? 0.16) + (isBadBall ? 0.24 : 0);
+    // Punish loose/short/wide deliveries with crisp drives & lofts!
+    if (isBadBall && r < loftP) return 'loft';
+    if (isBadBall && r < 0.92) return 'ground';
+    // Good accurate yorker -> mostly defended
+    if (tz > 7.8 && this.bowlAccuracy > 0.75 && r < 0.42) return 'defend';
+    if (r < 0.20) return 'defend';
+    if (r < 0.20 + loftP) return 'loft';
+    if (r < 0.92) return 'ground';
     return 'special';
   }
 
@@ -1085,13 +1090,14 @@ export class CricketGame {
     if (grade === 'MISTIMED') deg += (Math.random() - 0.5) * 38;
     this.lastShotAngle = deg;
 
-    const powerScale = (0.76 + batRating * 0.32) * spec.power * (0.48 + quality * 0.62) * (this.userBatting ? 1.0 : 0.72);
+    const aiPow = (DIFFICULTY_CFG[this.config.bowlDiff] || DIFFICULTY_CFG.pro).aiPower || 0.92;
+    const powerScale = (0.76 + batRating * 0.32) * spec.power * (0.48 + quality * 0.62) * (this.userBatting ? 1.0 : aiPow);
     let speed = 34.5 * powerScale;
     let elevDeg = THREE.MathUtils.lerp(spec.elevMin, spec.elevMax, 0.35 + quality * 0.55);
 
-    // Extra realistic edge/mistimed skier chance for AI batter when user bowls well!
-    if (!this.userBatting && (spec.id === 'loft' || spec.id === 'special') && Math.random() < 0.52) {
-      speed *= 0.58; elevDeg = 46 + Math.random() * 14;
+    // Balanced edge/skier chance for AI lofted shots when mistimed
+    if (!this.userBatting && (spec.id === 'loft' || spec.id === 'special') && quality < 0.68 && Math.random() < 0.45) {
+      speed *= 0.62; elevDeg = 46 + Math.random() * 14;
     }
 
     if ((spec.id === 'loft' || spec.id === 'special') && quality < 0.6) {

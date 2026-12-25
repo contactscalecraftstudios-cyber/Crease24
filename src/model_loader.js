@@ -35,7 +35,8 @@ function findBone(root, name) {
 }
 
 // Sculpted English willow bat mounted cleanly into batter's right hand bone
-function createBoneBat() {
+// isNonStriker: hangs naturally vertically down toward the pitch instead of sticking out sideways!
+function createBoneBat(isNonStriker = false) {
   const bat = new THREE.Group();
   const grip = new THREE.Mesh(
     new THREE.CylinderGeometry(0.018, 0.019, 0.28, 10),
@@ -61,8 +62,13 @@ function createBoneBat() {
   sticker.position.y = -0.49;
   bat.add(sticker);
 
-  bat.position.set(0.02, 0.01, 0.04);
-  bat.rotation.set(Math.PI * 0.42, 0.1, -0.12);
+  if (isNonStriker) {
+    bat.position.set(0.0, -0.03, 0.02);
+    bat.rotation.set(0.12, 0, -0.08); // Rests straight down beside thigh/boot
+  } else {
+    bat.position.set(0.02, 0.01, 0.04);
+    bat.rotation.set(Math.PI * 0.42, 0.1, -0.12);
+  }
   return bat;
 }
 
@@ -187,7 +193,7 @@ export function playRealAnim(rig, clipName, loop = true, speed = 1.0) {
   rig.curAction = next;
 }
 
-function attachHumanToRig(rig, baseGltf, { height = 1.82, isBatter = false, isKeeper = false, team = null, whites = false } = {}) {
+function attachHumanToRig(rig, baseGltf, { height = 1.82, isBatter = false, isNonStriker = false, isKeeper = false, team = null, whites = false, skinHex = null } = {}) {
   const model = cloneSkinned(baseGltf.scene);
   fitToHeight(model, height);
   const realKit = cloneMaterials(model);
@@ -209,7 +215,7 @@ function attachHumanToRig(rig, baseGltf, { height = 1.82, isBatter = false, isKe
   const realPads = [];
 
   if (isBatter && bones.handR) {
-    realBat = createBoneBat();
+    realBat = createBoneBat(isNonStriker);
     bones.handR.add(realBat);
   }
   if (isBatter && bones.head) {
@@ -229,7 +235,12 @@ function attachHumanToRig(rig, baseGltf, { height = 1.82, isBatter = false, isKe
   rig.realBat = realBat;
   rig.realHelmet = realHelmet;
   rig.realPads = realPads;
+  rig.isNonStriker = isNonStriker;
   rig.root.add(model);
+
+  if (skinHex && realKit.skin) {
+    realKit.skin.forEach((m) => { m.color.set(skinHex); m.needsUpdate = true; });
+  }
 
   if (baseGltf.animations?.length) {
     const mixer = new THREE.AnimationMixer(model);
@@ -243,6 +254,11 @@ function attachHumanToRig(rig, baseGltf, { height = 1.82, isBatter = false, isKe
   if (team) applyRealTeamPalette(rig, team, whites);
 }
 
+export function applyRealSkinTone(rig, skinHex) {
+  if (!rig?.realKit?.skin || !skinHex) return;
+  rig.realKit.skin.forEach((m) => { m.color.set(skinHex); m.needsUpdate = true; });
+}
+
 export async function tryLoadBundledRealModels(scene3d, batTeam, bowlTeam, whites = false) {
   const loaded = [];
   const hasHigh = await exists('./assets/models/player-high.glb');
@@ -253,17 +269,18 @@ export async function tryLoadBundledRealModels(scene3d, batTeam, bowlTeam, white
       const highGltf = await loader.loadAsync(hasHigh ? './assets/models/player-high.glb' : './assets/models/player-match.glb');
       const matchGltf = hasMatch ? await loader.loadAsync('./assets/models/player-match.glb') : highGltf;
 
-      attachHumanToRig(scene3d.striker, highGltf, { height: 1.82, isBatter: true, team: batTeam, whites });
-      attachHumanToRig(scene3d.nonStriker, matchGltf, { height: 1.80, isBatter: true, team: batTeam, whites });
-      attachHumanToRig(scene3d.bowler, highGltf, { height: 1.88, isBatter: false, team: bowlTeam, whites });
-      attachHumanToRig(scene3d.keeper, matchGltf, { height: 1.78, isBatter: false, isKeeper: true, team: bowlTeam, whites });
+      const skins = ['#c68d64', '#b47a52', '#e5b996', '#8d5d3b', '#d9a47a', '#643f26', '#ecc2a0', '#ba8259', '#9f6b47'];
+      attachHumanToRig(scene3d.striker, highGltf, { height: 1.82, isBatter: true, isNonStriker: false, team: batTeam, whites, skinHex: skins[0] });
+      attachHumanToRig(scene3d.nonStriker, matchGltf, { height: 1.80, isBatter: true, isNonStriker: true, team: batTeam, whites, skinHex: skins[1] });
+      attachHumanToRig(scene3d.bowler, highGltf, { height: 1.88, isBatter: false, team: bowlTeam, whites, skinHex: skins[2] });
+      attachHumanToRig(scene3d.keeper, matchGltf, { height: 1.78, isBatter: false, isKeeper: true, team: bowlTeam, whites, skinHex: skins[3] });
       scene3d.fielders.forEach((f, idx) => {
-        attachHumanToRig(f, matchGltf, { height: 1.76 + (idx % 3) * 0.04, isBatter: false, team: bowlTeam, whites });
+        attachHumanToRig(f, matchGltf, { height: 1.74 + (idx % 4) * 0.045, isBatter: false, team: bowlTeam, whites, skinHex: skins[idx % skins.length] });
       });
       attachHumanToRig(scene3d.umpire, matchGltf, {
         height: 1.80, isBatter: false,
         team: { jersey: '#f8fafc', pants: '#0f172a', accent: '#0f172a', helmet: '#f8fafc' },
-        whites: false
+        whites: false, skinHex: '#a67048'
       });
       scene3d.hasRealHumans = true;
       loaded.push('13× CC0 53-bone real human athletes');

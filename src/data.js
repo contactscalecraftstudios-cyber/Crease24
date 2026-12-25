@@ -702,10 +702,11 @@ export const LIGHTING = {
 };
 
 export const DIFFICULTY_CFG = {
-  easy: { label: 'Easy', windowScale: 1.42, spreadX: 0.62, aiSkill: 0.30, bowlScatter: 0.35, aiLoftChance: 0.04, aiMissBonus: 0.42 },
-  club: { label: 'Club', windowScale: 1.18, spreadX: 0.50, aiSkill: 0.44, bowlScatter: 0.52, aiLoftChance: 0.09, aiMissBonus: 0.28 },
-  pro: { label: 'Pro', windowScale: 0.98, spreadX: 0.38, aiSkill: 0.58, bowlScatter: 0.74, aiLoftChance: 0.14, aiMissBonus: 0.18 },
-  legend: { label: 'Legend', windowScale: 0.80, spreadX: 0.26, aiSkill: 0.76, bowlScatter: 0.92, aiLoftChance: 0.22, aiMissBonus: 0.08 }
+  // Easy = India vs Zimbabwe style (user still dominates, but bot hits real 4s/6s on loose balls!)
+  easy: { label: 'Easy', windowScale: 1.42, spreadX: 0.62, aiSkill: 0.56, aiPower: 0.84, bowlScatter: 0.38, aiLoftChance: 0.14, aiMissBonus: 0.16 },
+  club: { label: 'Club', windowScale: 1.18, spreadX: 0.50, aiSkill: 0.66, aiPower: 0.92, bowlScatter: 0.54, aiLoftChance: 0.18, aiMissBonus: 0.11 },
+  pro: { label: 'Pro', windowScale: 0.98, spreadX: 0.38, aiSkill: 0.76, aiPower: 0.98, bowlScatter: 0.74, aiLoftChance: 0.22, aiMissBonus: 0.08 },
+  legend: { label: 'Legend', windowScale: 0.80, spreadX: 0.26, aiSkill: 0.88, aiPower: 1.04, bowlScatter: 0.92, aiLoftChance: 0.28, aiMissBonus: 0.04 }
 };
 
 export const SHOT_DIRS = [
