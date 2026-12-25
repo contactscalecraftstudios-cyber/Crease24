@@ -1,5 +1,28 @@
 {
-  "updatedAt": "2026-12-25T12:34:06.671Z",
+  "updatedAt": "2026-12-25T13:44:44.349Z",
   "source": "ESPNcricinfo RSS",
-  "matches": []
+  "matches": [
+    {
+      "title": "Australia v New Zealand",
+      "desc": "Australia v New Zealand",
+      "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
+      "teamAName": "Australia",
+      "teamBName": "New Zealand",
+      "teamAId": "AUS",
+      "teamBId": "NZ",
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Sydney Sixers v Brisbane Heat",
+      "desc": "Sydney Sixers v Brisbane Heat",
+      "link": "http://www.cricinfo.com/ci/engine/match/1545509.html?CMP=OTC-RSS",
+      "teamAName": "Sydney Sixers",
+      "teamBName": "Brisbane Heat",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    }
+  ]
 }
