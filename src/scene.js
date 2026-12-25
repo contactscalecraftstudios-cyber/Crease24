@@ -1368,6 +1368,20 @@ export class CricketScene {
     }
   }
 
+  celebrateBowler() {
+    if (this.bowler.realModel) {
+      playRealAnim(this.bowler, 'celebrate', false, 1.0);
+    }
+  }
+
+  resetAllFieldersIdle() {
+    for (const f of this.fielders) {
+      if (f.realModel && f.diveTimer <= 0) {
+        playRealAnim(f, 'idle', true, 1.0);
+      }
+    }
+  }
+
   // Explicitly reset non-striker to calm upright standing backing-up stance (never frozen mid-sprint!)
   resetNonStrikerIdle() {
     this.nonStriker.root.position.set(-1.15, 0, BOWLER_STUMP_Z + 1.0);
@@ -1436,6 +1450,8 @@ export class CricketScene {
       if (!bowling) {
         playRealAnim(this.bowler, 'idle', true, 1.0);
         this.bowler.realModel.position.y = 0;
+        if (this.bowler.realBones?.upperR) this.bowler.realBones.upperR.rotation.set(0.08, 0, -0.08);
+        if (this.bowler.realBones?.upperL) this.bowler.realBones.upperL.rotation.set(0.08, 0, 0.08);
         return;
       }
       playRealAnim(this.bowler, runPhase > 0.35 ? 'sprint' : 'jog', true, 1.25);

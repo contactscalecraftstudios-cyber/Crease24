@@ -24,7 +24,7 @@ import {
   simulateRemainingInnings
 } from './career.js';
 import { audio } from './audio.js';
-import { tryLoadBundledRealModels, loadLocalGlbFile } from './model_loader.js';
+import { tryLoadBundledRealModels, loadLocalGlbFile, playRealAnim } from './model_loader.js';
 import { CricketScene, STRIKER_STUMP_Z, BOWLER_STUMP_Z } from './scene.js';
 
 const GRAVITY = 14.5;
@@ -1018,6 +1018,8 @@ export class CricketGame {
     this.ballSwingAccel = swingAccel;
     this.releaseMs = performance.now();
     this.arrivalMs = this.releaseMs + tTotal * 1000;
+    this.bowlerFollowT = 0.55; // Brief realistic follow-through, then STOP into idle!
+    this.scene3d.poseBowler(1.0, false); // Stop looping sprint immediately after release!
     this.currentBallTrailColor = isSpin ? '#38bdf8' : effKmh > 142 ? '#fb7185' : '#f8fafc';
     this.scene3d.setBallPos(this.ballPos);
 
@@ -1212,6 +1214,7 @@ export class CricketGame {
       color = '#ef4444'; pill = 'W';
       this.scene3d.setUmpireSignal('out', 2.4);
       this.scene3d.spawnCrowdFlashes(32);
+      this.scene3d.celebrateBowler();
       this.cutscene = 'crowd'; this.cutsceneTimer = 1.65;
       audio.stumps(); audio.crowdCheer(0.9); audio.stinger('wicket'); audio.playRealClip('wicket');
       this.commentary = pick(COMMENTARY.wicket);
@@ -1452,6 +1455,11 @@ export class CricketGame {
       if (this.runupP >= 1) this.releaseBall();
     }
     if (this.phase === 'ball') {
+      // Bowler gentle follow-through settle into calm idle standing!
+      if (this.bowlerFollowT > 0) {
+        this.bowlerFollowT -= dt;
+        if (this.bowlerFollowT <= 0) this.scene3d.poseBowler(0, false);
+      }
       const totalMs = Math.max(100, this.arrivalMs - this.releaseMs);
       this.timingRatio = THREE.MathUtils.clamp((now - this.releaseMs) / totalMs, 0, 1.15);
       if (!this.bounced) this.ballVel.x += this.ballSwingAccel * dt;
@@ -1489,6 +1497,8 @@ export class CricketGame {
       }
     }
     if (this.phase === 'hit') {
+      // Never leave bowler or non-striker stuck sprinting after bat connects!
+      this.scene3d.poseBowler(0, false);
       if (this.swingProgress > 0 && this.swingProgress < 1) {
         this.swingProgress = Math.min(1, this.swingProgress + dt * 3.1);
         this.scene3d.poseStriker(this.swingAnim, this.swingProgress, isLH);
@@ -1512,6 +1522,7 @@ export class CricketGame {
           const dir = new THREE.Vector3(this.ballPos.x - f.root.position.x, 0, this.ballPos.z - f.root.position.z).normalize();
           f.root.position.addScaledVector(dir, 7.2 * dt);
           f.root.lookAt(this.ballPos.x, 0, this.ballPos.z);
+          if (f.realModel && f.diveTimer <= 0) playRealAnim(f, 'sprint', true, 1.15);
           if (!this.hitBounced && this.ballPos.y > 0.2 && this.ballPos.y < 2.25 && d < 1.55 && distFromOrigin > 8) {
             if (d > 1.0) { this.scene3d.triggerFielderDive(f, this.ballPos.x >= f.root.position.x ? 1 : -1); audio.dive(); }
             caughtBy = 'CAUGHT!';
@@ -1600,6 +1611,7 @@ export class CricketGame {
       }
     }
     if (this.phase === 'outcome') {
+      this.scene3d.resetAllFieldersIdle();
       this.outcomeTimer -= dt;
       if (this.outcomeTimer <= 0 && !this.checkInningsOrMatchEnd()) this.prepareNextBall();
     }
