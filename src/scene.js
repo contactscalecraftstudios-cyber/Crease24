@@ -672,6 +672,11 @@ export class CricketScene {
       this.scene.add(fl);
       this.floodLights.push(fl);
     });
+
+    // Dedicated broadcast hero fill light behind striker camera so real human jerseys/faces pop!
+    const playerKey = new THREE.DirectionalLight('#f8fafc', 1.15);
+    playerKey.position.set(-4, 9, 22);
+    this.scene.add(playerKey);
   }
 
   _buildStadiumGroup() {
@@ -1262,7 +1267,7 @@ export class CricketScene {
 
   poseStriker(animType = 'idle', p = 0, leftHanded = false, stance = 'orthodox') {
     this.striker.root.scale.x = leftHanded ? -1 : 1;
-    // Drive real 53-bone GLB human skeleton when loaded!
+    // Drive real 53-bone GLB human skeleton with natural cricket batting guard & bat swing!
     if (this.striker.realModel) {
       if (animType === 'run') {
         playRealAnim(this.striker, 'sprint', true, 1.15);
@@ -1270,22 +1275,33 @@ export class CricketScene {
       }
       playRealAnim(this.striker, 'idle', true, 1.0);
       const b = this.striker.realBones;
-      if (b && animType !== 'idle') {
-        const e = Math.sin(Math.min(p, 1) * Math.PI * 0.9);
-        if (animType === 'backlift') {
-          if (b.upperR) b.upperR.rotation.x = -0.95;
-          if (b.upperL) b.upperL.rotation.x = -0.75;
-        } else if (animType === 'defend') {
-          if (b.upperR) b.upperR.rotation.x = -0.45 - e * 0.5;
-          if (b.spine) b.spine.rotation.x = 0.25 * e;
-        } else if (animType === 'drive') {
-          if (b.upperR) b.upperR.rotation.x = -1.2 * e - 0.3;
-          if (b.upperL) b.upperL.rotation.x = -0.9 * e - 0.2;
-          if (b.spine) b.spine.rotation.y = -0.42 * e;
-        } else if (animType === 'loft' || animType === 'helicopter') {
-          if (b.upperR) b.upperR.rotation.x = -1.85 * e - 0.3;
-          if (b.upperL) b.upperL.rotation.x = -1.55 * e - 0.25;
-          if (b.spine) b.spine.rotation.y = (animType === 'helicopter' ? -0.95 : -0.62) * e;
+      if (b) {
+        const tap = Math.sin(this.time * 4.5) * 0.05;
+        if (animType === 'idle') {
+          if (b.upperR) { b.upperR.rotation.set(-0.48 + tap, -0.18, -0.25); }
+          if (b.lowerR) { b.lowerR.rotation.set(-0.42, 0.1, 0); }
+          if (b.upperL) { b.upperL.rotation.set(-0.55, 0.25, 0.22); }
+          if (b.lowerL) { b.lowerL.rotation.set(-0.5, -0.15, 0); }
+          if (b.spine) { b.spine.rotation.set(0.18, 0.08, 0); }
+        } else {
+          const e = Math.sin(Math.min(p, 1) * Math.PI * 0.9);
+          if (animType === 'backlift') {
+            if (b.upperR) b.upperR.rotation.set(-1.15, -0.1, -0.35);
+            if (b.upperL) b.upperL.rotation.set(-0.95, 0.2, 0.2);
+            if (b.spine) b.spine.rotation.set(0.18, 0.24, 0);
+          } else if (animType === 'defend') {
+            if (b.upperR) b.upperR.rotation.set(-0.65 - e * 0.45, -0.1, -0.18);
+            if (b.upperL) b.upperL.rotation.set(-0.62 - e * 0.35, 0.15, 0.15);
+            if (b.spine) b.spine.rotation.set(0.28 * e, -0.1 * e, 0);
+          } else if (animType === 'drive') {
+            if (b.upperR) b.upperR.rotation.set(-1.35 * e - 0.3, -0.25 * e, -0.2);
+            if (b.upperL) b.upperL.rotation.set(-1.1 * e - 0.25, 0.25 * e, 0.18);
+            if (b.spine) b.spine.rotation.set(0.16, -0.52 * e, 0);
+          } else if (animType === 'loft' || animType === 'helicopter') {
+            if (b.upperR) b.upperR.rotation.set(-1.95 * e - 0.3, -0.35 * e, -0.3);
+            if (b.upperL) b.upperL.rotation.set(-1.65 * e - 0.25, 0.3 * e, 0.25);
+            if (b.spine) b.spine.rotation.set(-0.12 * e, (animType === 'helicopter' ? -1.0 : -0.68) * e, 0);
+          }
         }
       }
       return;
