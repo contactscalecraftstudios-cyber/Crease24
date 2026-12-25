@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T15:33:03.766Z",
+  "updatedAt": "2026-12-25T16:33:41.820Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -19,6 +19,17 @@
       "link": "http://www.cricinfo.com/ci/engine/match/1545509.html?CMP=OTC-RSS",
       "teamAName": "Sydney Sixers",
       "teamBName": "Brisbane Heat",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Perth Scorchers v Melbourne Stars",
+      "desc": "Perth Scorchers v Melbourne Stars",
+      "link": "http://www.cricinfo.com/ci/engine/match/1545510.html?CMP=OTC-RSS",
+      "teamAName": "Perth Scorchers",
+      "teamBName": "Melbourne Stars",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
