@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T09:27:28.010Z",
+  "updatedAt": "2026-12-26T10:03:24.881Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "Sydney Sixers 169/7  v Brisbane Heat 52/2 *",
-      "desc": "Sydney Sixers 169/7  v Brisbane Heat 52/2 *",
+      "title": "Sydney Sixers 169/7  v Brisbane Heat 103/5 *",
+      "desc": "Sydney Sixers 169/7  v Brisbane Heat 103/5 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1545509.html?CMP=OTC-RSS",
       "teamAName": "Sydney Sixers",
       "teamBName": "Brisbane Heat",
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 53/3 * v England",
-      "desc": "South Africa 53/3 * v England",
+      "title": "South Africa 72/4 * v England",
+      "desc": "South Africa 72/4 * v England",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
