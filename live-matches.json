@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:03:24.881Z",
+  "updatedAt": "2026-12-26T10:57:40.762Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "Sydney Sixers 169/7  v Brisbane Heat 103/5 *",
-      "desc": "Sydney Sixers 169/7  v Brisbane Heat 103/5 *",
+      "title": "Sydney Sixers 169/7  v Brisbane Heat 142/6 *",
+      "desc": "Sydney Sixers 169/7  v Brisbane Heat 142/6 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1545509.html?CMP=OTC-RSS",
       "teamAName": "Sydney Sixers",
       "teamBName": "Brisbane Heat",
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 72/4 * v England",
-      "desc": "South Africa 72/4 * v England",
+      "title": "South Africa 73/4 * v England",
+      "desc": "South Africa 73/4 * v England",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -36,15 +36,15 @@
       "isLive": true
     },
     {
-      "title": "Perth Scorchers v Melbourne Stars",
-      "desc": "Perth Scorchers v Melbourne Stars",
+      "title": "Perth Scorchers v Melbourne Stars 45 *",
+      "desc": "Perth Scorchers v Melbourne Stars 45 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1545510.html?CMP=OTC-RSS",
       "teamAName": "Perth Scorchers",
       "teamBName": "Melbourne Stars",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
       "title": "Ahmedabad Lions v Falcon Risers Hyderabad",
