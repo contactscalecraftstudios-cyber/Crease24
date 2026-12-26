@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-25T23:29:57.484Z",
+  "updatedAt": "2026-12-26T00:00:24.009Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia v New Zealand",
-      "desc": "Australia v New Zealand",
+      "title": "Australia 28/1 * v New Zealand",
+      "desc": "Australia 28/1 * v New Zealand",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
       "teamAId": "AUS",
       "teamBId": "NZ",
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
       "title": "Sydney Sixers v Brisbane Heat",
