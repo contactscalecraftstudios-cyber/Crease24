@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:59:55.368Z",
+  "updatedAt": "2026-12-26T16:34:07.705Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -10,17 +10,6 @@
       "teamBName": "New Zealand",
       "teamAId": "AUS",
       "teamBId": "NZ",
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Sydney Sixers 169/7  v Brisbane Heat 142/6 *",
-      "desc": "Sydney Sixers 169/7  v Brisbane Heat 142/6 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1545509.html?CMP=OTC-RSS",
-      "teamAName": "Sydney Sixers",
-      "teamBName": "Brisbane Heat",
-      "teamAId": null,
-      "teamBId": null,
       "isTest": false,
       "isLive": true
     },
@@ -58,8 +47,8 @@
       "isLive": true
     },
     {
-      "title": "Bengaluru Strikers 66/10  v Srinagar Ke Veer 46/3 *",
-      "desc": "Bengaluru Strikers 66/10  v Srinagar Ke Veer 46/3 *",
+      "title": "Bengaluru Strikers 66/10  v Srinagar Ke Veer 72/7 *",
+      "desc": "Bengaluru Strikers 66/10  v Srinagar Ke Veer 72/7 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1564803.html?CMP=OTC-RSS",
       "teamAName": "Bengaluru Strikers",
       "teamBName": "Srinagar Ke Veer",
@@ -69,15 +58,15 @@
       "isLive": true
     },
     {
-      "title": "South Africa Women v India Women",
-      "desc": "South Africa Women v India Women",
+      "title": "South Africa Women 55/3 * v India Women",
+      "desc": "South Africa Women 55/3 * v India Women",
       "link": "http://www.cricinfo.com/ci/engine/match/1548868.html?CMP=OTC-RSS",
       "teamAName": "South Africa Women",
       "teamBName": "India Women",
       "teamAId": "SA",
       "teamBId": "IND",
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
       "title": "Sydney Thunder v Melbourne Renegades",
