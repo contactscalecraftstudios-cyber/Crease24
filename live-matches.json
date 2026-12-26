@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:45:23.154Z",
+  "updatedAt": "2026-12-26T08:33:25.448Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "Sydney Sixers 67/2 * v Brisbane Heat",
-      "desc": "Sydney Sixers 67/2 * v Brisbane Heat",
+      "title": "Sydney Sixers 147/7 * v Brisbane Heat",
+      "desc": "Sydney Sixers 147/7 * v Brisbane Heat",
       "link": "http://www.cricinfo.com/ci/engine/match/1545509.html?CMP=OTC-RSS",
       "teamAName": "Sydney Sixers",
       "teamBName": "Brisbane Heat",
@@ -25,15 +25,15 @@
       "isLive": true
     },
     {
-      "title": "South Africa v England",
-      "desc": "South Africa v England",
+      "title": "South Africa 22/2 * v England",
+      "desc": "South Africa 22/2 * v England",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
       "teamAId": "SA",
       "teamBId": "ENG",
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
       "title": "Perth Scorchers v Melbourne Stars",
