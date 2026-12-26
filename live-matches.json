@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T18:27:57.720Z",
+  "updatedAt": "2026-12-26T19:13:17.053Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -25,28 +25,6 @@
       "isLive": true
     },
     {
-      "title": "Perth Scorchers 148/8 * v Melbourne Stars 179/9",
-      "desc": "Perth Scorchers 148/8 * v Melbourne Stars 179/9",
-      "link": "http://www.cricinfo.com/ci/engine/match/1545510.html?CMP=OTC-RSS",
-      "teamAName": "Perth Scorchers",
-      "teamBName": "Melbourne Stars",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Ahmedabad Lions 74/8  v Falcon Risers Hyderabad 76/5 *",
-      "desc": "Ahmedabad Lions 74/8  v Falcon Risers Hyderabad 76/5 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1564802.html?CMP=OTC-RSS",
-      "teamAName": "Ahmedabad Lions",
-      "teamBName": "Falcon Risers Hyderabad",
-      "teamAId": null,
-      "teamBId": "HYD",
-      "isTest": false,
-      "isLive": true
-    },
-    {
       "title": "Bengaluru Strikers 66/10  v Srinagar Ke Veer 72/7 *",
       "desc": "Bengaluru Strikers 66/10  v Srinagar Ke Veer 72/7 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1564803.html?CMP=OTC-RSS",
@@ -58,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa Women 157/9  v India Women 74/2 *",
-      "desc": "South Africa Women 157/9  v India Women 74/2 *",
+      "title": "South Africa Women 157/9  v India Women 159/5 *",
+      "desc": "South Africa Women 157/9  v India Women 159/5 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1548868.html?CMP=OTC-RSS",
       "teamAName": "South Africa Women",
       "teamBName": "India Women",
@@ -69,11 +47,88 @@
       "isLive": true
     },
     {
-      "title": "Sydney Thunder v Melbourne Renegades",
-      "desc": "Sydney Thunder v Melbourne Renegades",
-      "link": "http://www.cricinfo.com/ci/engine/match/1545511.html?CMP=OTC-RSS",
-      "teamAName": "Sydney Thunder",
-      "teamBName": "Melbourne Renegades",
+      "title": "Karnataka v Uttar Pradesh",
+      "desc": "Karnataka v Uttar Pradesh",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546910.html?CMP=OTC-RSS",
+      "teamAName": "Karnataka",
+      "teamBName": "Uttar Pradesh",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Keralam v Odisha",
+      "desc": "Keralam v Odisha",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546908.html?CMP=OTC-RSS",
+      "teamAName": "Keralam",
+      "teamBName": "Odisha",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Puducherry v Assam",
+      "desc": "Puducherry v Assam",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546907.html?CMP=OTC-RSS",
+      "teamAName": "Puducherry",
+      "teamBName": "Assam",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Tripura v Bengal",
+      "desc": "Tripura v Bengal",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546909.html?CMP=OTC-RSS",
+      "teamAName": "Tripura",
+      "teamBName": "Bengal",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Railways v Madhya Pradesh",
+      "desc": "Railways v Madhya Pradesh",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546898.html?CMP=OTC-RSS",
+      "teamAName": "Railways",
+      "teamBName": "Madhya Pradesh",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Tamil Nadu v Baroda",
+      "desc": "Tamil Nadu v Baroda",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546895.html?CMP=OTC-RSS",
+      "teamAName": "Tamil Nadu",
+      "teamBName": "Baroda",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Uttarakhand v Andhra",
+      "desc": "Uttarakhand v Andhra",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546897.html?CMP=OTC-RSS",
+      "teamAName": "Uttarakhand",
+      "teamBName": "Andhra",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Vidarbha v Bihar",
+      "desc": "Vidarbha v Bihar",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546896.html?CMP=OTC-RSS",
+      "teamAName": "Vidarbha",
+      "teamBName": "Bihar",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
