@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T21:29:30.850Z",
+  "updatedAt": "2026-12-26T22:02:08.733Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -21,28 +21,6 @@
       "teamBName": "England",
       "teamAId": "SA",
       "teamBId": "ENG",
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Bengaluru Strikers 66/10  v Srinagar Ke Veer 72/7 *",
-      "desc": "Bengaluru Strikers 66/10  v Srinagar Ke Veer 72/7 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1564803.html?CMP=OTC-RSS",
-      "teamAName": "Bengaluru Strikers",
-      "teamBName": "Srinagar Ke Veer",
-      "teamAId": "BLR",
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "South Africa Women 157/9  v India Women 159/5 *",
-      "desc": "South Africa Women 157/9  v India Women 159/5 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1548868.html?CMP=OTC-RSS",
-      "teamAName": "South Africa Women",
-      "teamBName": "India Women",
-      "teamAId": "SA",
-      "teamBId": "IND",
       "isTest": false,
       "isLive": true
     },
@@ -130,6 +108,28 @@
       "teamAName": "Vidarbha",
       "teamBName": "Bihar",
       "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Gujarat v Mumbai",
+      "desc": "Gujarat v Mumbai",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546901.html?CMP=OTC-RSS",
+      "teamAName": "Gujarat",
+      "teamBName": "Mumbai",
+      "teamAId": "GUJ",
+      "teamBId": "MUM",
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Hyderabad (India) v Jharkhand",
+      "desc": "Hyderabad (India) v Jharkhand",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546900.html?CMP=OTC-RSS",
+      "teamAName": "Hyderabad (India)",
+      "teamBName": "Jharkhand",
+      "teamAId": "IND",
       "teamBId": null,
       "isTest": false,
       "isLive": false
