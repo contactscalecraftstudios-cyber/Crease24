@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T14:58:34.950Z",
+  "updatedAt": "2026-12-26T15:28:51.825Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 242/8 * v England",
-      "desc": "South Africa 242/8 * v England",
+      "title": "South Africa 247/10  v England 7 *",
+      "desc": "South Africa 247/10  v England 7 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -58,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Bengaluru Strikers 25/4 * v Srinagar Ke Veer",
-      "desc": "Bengaluru Strikers 25/4 * v Srinagar Ke Veer",
+      "title": "Bengaluru Strikers 66/10 * v Srinagar Ke Veer",
+      "desc": "Bengaluru Strikers 66/10 * v Srinagar Ke Veer",
       "link": "http://www.cricinfo.com/ci/engine/match/1564803.html?CMP=OTC-RSS",
       "teamAName": "Bengaluru Strikers",
       "teamBName": "Srinagar Ke Veer",
