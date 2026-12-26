@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:39:55.675Z",
+  "updatedAt": "2026-12-26T13:37:18.609Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 150/5 * v England",
-      "desc": "South Africa 150/5 * v England",
+      "title": "South Africa 176/5 * v England",
+      "desc": "South Africa 176/5 * v England",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -36,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "Perth Scorchers 24/1 * v Melbourne Stars 179/9",
-      "desc": "Perth Scorchers 24/1 * v Melbourne Stars 179/9",
+      "title": "Perth Scorchers 113/7 * v Melbourne Stars 179/9",
+      "desc": "Perth Scorchers 113/7 * v Melbourne Stars 179/9",
       "link": "http://www.cricinfo.com/ci/engine/match/1545510.html?CMP=OTC-RSS",
       "teamAName": "Perth Scorchers",
       "teamBName": "Melbourne Stars",
@@ -47,8 +47,8 @@
       "isLive": true
     },
     {
-      "title": "Ahmedabad Lions 41/1 * v Falcon Risers Hyderabad",
-      "desc": "Ahmedabad Lions 41/1 * v Falcon Risers Hyderabad",
+      "title": "Ahmedabad Lions 74/8  v Falcon Risers Hyderabad 47/5 *",
+      "desc": "Ahmedabad Lions 74/8  v Falcon Risers Hyderabad 47/5 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1564802.html?CMP=OTC-RSS",
       "teamAName": "Ahmedabad Lions",
       "teamBName": "Falcon Risers Hyderabad",
@@ -76,6 +76,17 @@
       "teamBName": "India Women",
       "teamAId": "SA",
       "teamBId": "IND",
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Sydney Thunder v Melbourne Renegades",
+      "desc": "Sydney Thunder v Melbourne Renegades",
+      "link": "http://www.cricinfo.com/ci/engine/match/1545511.html?CMP=OTC-RSS",
+      "teamAName": "Sydney Thunder",
+      "teamBName": "Melbourne Renegades",
+      "teamAId": null,
+      "teamBId": null,
       "isTest": false,
       "isLive": false
     }
