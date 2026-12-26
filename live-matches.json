@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:26:11.223Z",
+  "updatedAt": "2026-12-26T11:58:13.106Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 97/4 * v England",
-      "desc": "South Africa 97/4 * v England",
+      "title": "South Africa 119/4 * v England",
+      "desc": "South Africa 119/4 * v England",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -36,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "Perth Scorchers v Melbourne Stars 99/2 *",
-      "desc": "Perth Scorchers v Melbourne Stars 99/2 *",
+      "title": "Perth Scorchers v Melbourne Stars 168/5 *",
+      "desc": "Perth Scorchers v Melbourne Stars 168/5 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1545510.html?CMP=OTC-RSS",
       "teamAName": "Perth Scorchers",
       "teamBName": "Melbourne Stars",
