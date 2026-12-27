@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T11:34:58.436Z",
+  "updatedAt": "2026-12-27T12:32:27.858Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 247/10  v England 165/6 *",
-      "desc": "South Africa 247/10  v England 165/6 *",
+      "title": "South Africa 247/10  v England 232/7 *",
+      "desc": "South Africa 247/10  v England 232/7 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -124,8 +124,8 @@
       "isLive": true
     },
     {
-      "title": "Hyderabad (India) 180 * v Jharkhand 388/10",
-      "desc": "Hyderabad (India) 180 * v Jharkhand 388/10",
+      "title": "Hyderabad (India) 388/10 * v Jharkhand 388/10",
+      "desc": "Hyderabad (India) 388/10 * v Jharkhand 388/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1546900.html?CMP=OTC-RSS",
       "teamAName": "Hyderabad (India)",
       "teamBName": "Jharkhand",
