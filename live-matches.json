@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-27T05:34:57.847Z",
+  "updatedAt": "2026-12-27T06:35:25.433Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia 228/10  v New Zealand 59/1 *",
-      "desc": "Australia 228/10  v New Zealand 59/1 *",
+      "title": "Australia 228/10  v New Zealand 98/2 *",
+      "desc": "Australia 228/10  v New Zealand 98/2 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
@@ -36,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "Karnataka v Uttar Pradesh 171/3 *",
-      "desc": "Karnataka v Uttar Pradesh 171/3 *",
+      "title": "Karnataka v Uttar Pradesh 234/7 *",
+      "desc": "Karnataka v Uttar Pradesh 234/7 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546910.html?CMP=OTC-RSS",
       "teamAName": "Karnataka",
       "teamBName": "Uttar Pradesh",
@@ -47,8 +47,8 @@
       "isLive": true
     },
     {
-      "title": "Keralam 132/5 * v Odisha",
-      "desc": "Keralam 132/5 * v Odisha",
+      "title": "Keralam 171/9 * v Odisha",
+      "desc": "Keralam 171/9 * v Odisha",
       "link": "http://www.cricinfo.com/ci/engine/match/1546908.html?CMP=OTC-RSS",
       "teamAName": "Keralam",
       "teamBName": "Odisha",
@@ -58,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Puducherry v Assam 147/3 *",
-      "desc": "Puducherry v Assam 147/3 *",
+      "title": "Puducherry v Assam 217/6 *",
+      "desc": "Puducherry v Assam 217/6 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546907.html?CMP=OTC-RSS",
       "teamAName": "Puducherry",
       "teamBName": "Assam",
@@ -69,8 +69,8 @@
       "isLive": true
     },
     {
-      "title": "Tripura 103/5 * v Bengal",
-      "desc": "Tripura 103/5 * v Bengal",
+      "title": "Tripura 160/6 * v Bengal",
+      "desc": "Tripura 160/6 * v Bengal",
       "link": "http://www.cricinfo.com/ci/engine/match/1546909.html?CMP=OTC-RSS",
       "teamAName": "Tripura",
       "teamBName": "Bengal",
@@ -80,8 +80,8 @@
       "isLive": true
     },
     {
-      "title": "Auckland 71/4 * v Northern Districts 215/4",
-      "desc": "Auckland 71/4 * v Northern Districts 215/4",
+      "title": "Auckland 174/9 * v Northern Districts 215/4",
+      "desc": "Auckland 174/9 * v Northern Districts 215/4",
       "link": "http://www.cricinfo.com/ci/engine/match/1558093.html?CMP=OTC-RSS",
       "teamAName": "Auckland",
       "teamBName": "Northern Districts",
@@ -91,8 +91,8 @@
       "isLive": true
     },
     {
-      "title": "Otago 176/8  v Canterbury 92/2 *",
-      "desc": "Otago 176/8  v Canterbury 92/2 *",
+      "title": "Otago 176/8  v Canterbury 177/3 *",
+      "desc": "Otago 176/8  v Canterbury 177/3 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1558094.html?CMP=OTC-RSS",
       "teamAName": "Otago",
       "teamBName": "Canterbury",
@@ -102,8 +102,8 @@
       "isLive": true
     },
     {
-      "title": "Railways v Madhya Pradesh 167/1 *",
-      "desc": "Railways v Madhya Pradesh 167/1 *",
+      "title": "Railways v Madhya Pradesh 224/2 *",
+      "desc": "Railways v Madhya Pradesh 224/2 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546898.html?CMP=OTC-RSS",
       "teamAName": "Railways",
       "teamBName": "Madhya Pradesh",
@@ -113,8 +113,8 @@
       "isLive": true
     },
     {
-      "title": "Tamil Nadu 74/2 * v Baroda",
-      "desc": "Tamil Nadu 74/2 * v Baroda",
+      "title": "Tamil Nadu 169/4 * v Baroda",
+      "desc": "Tamil Nadu 169/4 * v Baroda",
       "link": "http://www.cricinfo.com/ci/engine/match/1546895.html?CMP=OTC-RSS",
       "teamAName": "Tamil Nadu",
       "teamBName": "Baroda",
@@ -124,8 +124,8 @@
       "isLive": true
     },
     {
-      "title": "Uttarakhand 115/1 * v Andhra",
-      "desc": "Uttarakhand 115/1 * v Andhra",
+      "title": "Uttarakhand 263/1 * v Andhra",
+      "desc": "Uttarakhand 263/1 * v Andhra",
       "link": "http://www.cricinfo.com/ci/engine/match/1546897.html?CMP=OTC-RSS",
       "teamAName": "Uttarakhand",
       "teamBName": "Andhra",
