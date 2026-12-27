@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-27T06:35:25.433Z",
+  "updatedAt": "2026-12-27T07:44:32.980Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia 228/10  v New Zealand 98/2 *",
-      "desc": "Australia 228/10  v New Zealand 98/2 *",
+      "title": "Australia 228/10  v New Zealand 109/3 *",
+      "desc": "Australia 228/10  v New Zealand 109/3 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
@@ -36,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "Karnataka v Uttar Pradesh 234/7 *",
-      "desc": "Karnataka v Uttar Pradesh 234/7 *",
+      "title": "Karnataka v Uttar Pradesh 263/10 *",
+      "desc": "Karnataka v Uttar Pradesh 263/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546910.html?CMP=OTC-RSS",
       "teamAName": "Karnataka",
       "teamBName": "Uttar Pradesh",
@@ -47,8 +47,8 @@
       "isLive": true
     },
     {
-      "title": "Keralam 171/9 * v Odisha",
-      "desc": "Keralam 171/9 * v Odisha",
+      "title": "Keralam 203/10 * v Odisha",
+      "desc": "Keralam 203/10 * v Odisha",
       "link": "http://www.cricinfo.com/ci/engine/match/1546908.html?CMP=OTC-RSS",
       "teamAName": "Keralam",
       "teamBName": "Odisha",
@@ -58,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Puducherry v Assam 217/6 *",
-      "desc": "Puducherry v Assam 217/6 *",
+      "title": "Puducherry 10/1 * v Assam 240/10",
+      "desc": "Puducherry 10/1 * v Assam 240/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1546907.html?CMP=OTC-RSS",
       "teamAName": "Puducherry",
       "teamBName": "Assam",
@@ -69,8 +69,8 @@
       "isLive": true
     },
     {
-      "title": "Tripura 160/6 * v Bengal",
-      "desc": "Tripura 160/6 * v Bengal",
+      "title": "Tripura 240/9 * v Bengal",
+      "desc": "Tripura 240/9 * v Bengal",
       "link": "http://www.cricinfo.com/ci/engine/match/1546909.html?CMP=OTC-RSS",
       "teamAName": "Tripura",
       "teamBName": "Bengal",
@@ -80,8 +80,8 @@
       "isLive": true
     },
     {
-      "title": "Auckland 174/9 * v Northern Districts 215/4",
-      "desc": "Auckland 174/9 * v Northern Districts 215/4",
+      "title": "Auckland 193/9 * v Northern Districts 215/4",
+      "desc": "Auckland 193/9 * v Northern Districts 215/4",
       "link": "http://www.cricinfo.com/ci/engine/match/1558093.html?CMP=OTC-RSS",
       "teamAName": "Auckland",
       "teamBName": "Northern Districts",
@@ -102,8 +102,8 @@
       "isLive": true
     },
     {
-      "title": "Railways v Madhya Pradesh 224/2 *",
-      "desc": "Railways v Madhya Pradesh 224/2 *",
+      "title": "Railways v Madhya Pradesh 323/6 *",
+      "desc": "Railways v Madhya Pradesh 323/6 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546898.html?CMP=OTC-RSS",
       "teamAName": "Railways",
       "teamBName": "Madhya Pradesh",
@@ -113,8 +113,8 @@
       "isLive": true
     },
     {
-      "title": "Tamil Nadu 169/4 * v Baroda",
-      "desc": "Tamil Nadu 169/4 * v Baroda",
+      "title": "Tamil Nadu 237/8 * v Baroda",
+      "desc": "Tamil Nadu 237/8 * v Baroda",
       "link": "http://www.cricinfo.com/ci/engine/match/1546895.html?CMP=OTC-RSS",
       "teamAName": "Tamil Nadu",
       "teamBName": "Baroda",
@@ -124,8 +124,8 @@
       "isLive": true
     },
     {
-      "title": "Uttarakhand 263/1 * v Andhra",
-      "desc": "Uttarakhand 263/1 * v Andhra",
+      "title": "Uttarakhand 356/7 * v Andhra",
+      "desc": "Uttarakhand 356/7 * v Andhra",
       "link": "http://www.cricinfo.com/ci/engine/match/1546897.html?CMP=OTC-RSS",
       "teamAName": "Uttarakhand",
       "teamBName": "Andhra",
