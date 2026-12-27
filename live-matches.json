@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-27T02:38:58.554Z",
+  "updatedAt": "2026-12-27T03:40:02.193Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia 216/7 * v New Zealand",
-      "desc": "Australia 216/7 * v New Zealand",
+      "title": "Australia 228/10  v New Zealand 16 *",
+      "desc": "Australia 228/10  v New Zealand 16 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
@@ -25,48 +25,81 @@
       "isLive": true
     },
     {
-      "title": "Karnataka v Uttar Pradesh",
-      "desc": "Karnataka v Uttar Pradesh",
+      "title": "Central Districts 121/3 * v Wellington",
+      "desc": "Central Districts 121/3 * v Wellington",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558092.html?CMP=OTC-RSS",
+      "teamAName": "Central Districts",
+      "teamBName": "Wellington",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": true
+    },
+    {
+      "title": "Karnataka v Uttar Pradesh 3 *",
+      "desc": "Karnataka v Uttar Pradesh 3 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546910.html?CMP=OTC-RSS",
       "teamAName": "Karnataka",
       "teamBName": "Uttar Pradesh",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Keralam v Odisha",
-      "desc": "Keralam v Odisha",
+      "title": "Keralam 4 * v Odisha",
+      "desc": "Keralam 4 * v Odisha",
       "link": "http://www.cricinfo.com/ci/engine/match/1546908.html?CMP=OTC-RSS",
       "teamAName": "Keralam",
       "teamBName": "Odisha",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Puducherry v Assam",
-      "desc": "Puducherry v Assam",
+      "title": "Puducherry v Assam 13 *",
+      "desc": "Puducherry v Assam 13 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546907.html?CMP=OTC-RSS",
       "teamAName": "Puducherry",
       "teamBName": "Assam",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Tripura v Bengal",
-      "desc": "Tripura v Bengal",
+      "title": "Tripura * v Bengal",
+      "desc": "Tripura * v Bengal",
       "link": "http://www.cricinfo.com/ci/engine/match/1546909.html?CMP=OTC-RSS",
-      "teamAName": "Tripura",
+      "teamAName": "Tripura *",
       "teamBName": "Bengal",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
+    },
+    {
+      "title": "Auckland v Northern Districts 53/1 *",
+      "desc": "Auckland v Northern Districts 53/1 *",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558093.html?CMP=OTC-RSS",
+      "teamAName": "Auckland",
+      "teamBName": "Northern Districts",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": true
+    },
+    {
+      "title": "Otago 37/2 * v Canterbury",
+      "desc": "Otago 37/2 * v Canterbury",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558094.html?CMP=OTC-RSS",
+      "teamAName": "Otago",
+      "teamBName": "Canterbury",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": true
     },
     {
       "title": "Railways v Madhya Pradesh",
@@ -97,39 +130,6 @@
       "teamAName": "Uttarakhand",
       "teamBName": "Andhra",
       "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": false
-    },
-    {
-      "title": "Vidarbha v Bihar",
-      "desc": "Vidarbha v Bihar",
-      "link": "http://www.cricinfo.com/ci/engine/match/1546896.html?CMP=OTC-RSS",
-      "teamAName": "Vidarbha",
-      "teamBName": "Bihar",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": false
-    },
-    {
-      "title": "Gujarat v Mumbai",
-      "desc": "Gujarat v Mumbai",
-      "link": "http://www.cricinfo.com/ci/engine/match/1546901.html?CMP=OTC-RSS",
-      "teamAName": "Gujarat",
-      "teamBName": "Mumbai",
-      "teamAId": "GUJ",
-      "teamBId": "MUM",
-      "isTest": false,
-      "isLive": false
-    },
-    {
-      "title": "Hyderabad (India) v Jharkhand",
-      "desc": "Hyderabad (India) v Jharkhand",
-      "link": "http://www.cricinfo.com/ci/engine/match/1546900.html?CMP=OTC-RSS",
-      "teamAName": "Hyderabad (India)",
-      "teamBName": "Jharkhand",
-      "teamAId": "IND",
       "teamBId": null,
       "isTest": false,
       "isLive": false
