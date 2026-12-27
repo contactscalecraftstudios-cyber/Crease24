@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:58:31.480Z",
+  "updatedAt": "2026-12-27T11:34:58.436Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 247/10  v England 116/4 *",
-      "desc": "South Africa 247/10  v England 116/4 *",
+      "title": "South Africa 247/10  v England 165/6 *",
+      "desc": "South Africa 247/10  v England 165/6 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -25,19 +25,8 @@
       "isLive": true
     },
     {
-      "title": "Central Districts 194/6  v Wellington 67/10 *",
-      "desc": "Central Districts 194/6  v Wellington 67/10 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1558092.html?CMP=OTC-RSS",
-      "teamAName": "Central Districts",
-      "teamBName": "Wellington",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Karnataka 218/4 * v Uttar Pradesh 263/10",
-      "desc": "Karnataka 218/4 * v Uttar Pradesh 263/10",
+      "title": "Karnataka 268/6 * v Uttar Pradesh 263/10",
+      "desc": "Karnataka 268/6 * v Uttar Pradesh 263/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1546910.html?CMP=OTC-RSS",
       "teamAName": "Karnataka",
       "teamBName": "Uttar Pradesh",
@@ -69,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Tripura 240/9  v Bengal 205/6 *",
-      "desc": "Tripura 240/9  v Bengal 205/6 *",
+      "title": "Tripura 240/9  v Bengal 241/6 *",
+      "desc": "Tripura 240/9  v Bengal 241/6 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546909.html?CMP=OTC-RSS",
       "teamAName": "Tripura",
       "teamBName": "Bengal",
@@ -80,30 +69,8 @@
       "isLive": true
     },
     {
-      "title": "Auckland 193/9 * v Northern Districts 215/4",
-      "desc": "Auckland 193/9 * v Northern Districts 215/4",
-      "link": "http://www.cricinfo.com/ci/engine/match/1558093.html?CMP=OTC-RSS",
-      "teamAName": "Auckland",
-      "teamBName": "Northern Districts",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Otago 176/8  v Canterbury 177/3 *",
-      "desc": "Otago 176/8  v Canterbury 177/3 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1558094.html?CMP=OTC-RSS",
-      "teamAName": "Otago",
-      "teamBName": "Canterbury",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Railways 265/5 * v Madhya Pradesh 323/6",
-      "desc": "Railways 265/5 * v Madhya Pradesh 323/6",
+      "title": "Railways 324/5 * v Madhya Pradesh 323/6",
+      "desc": "Railways 324/5 * v Madhya Pradesh 323/6",
       "link": "http://www.cricinfo.com/ci/engine/match/1546898.html?CMP=OTC-RSS",
       "teamAName": "Railways",
       "teamBName": "Madhya Pradesh",
@@ -124,12 +91,45 @@
       "isLive": true
     },
     {
-      "title": "Uttarakhand 356/7  v Andhra 263/6 *",
-      "desc": "Uttarakhand 356/7  v Andhra 263/6 *",
+      "title": "Uttarakhand 356/7  v Andhra 332/10 *",
+      "desc": "Uttarakhand 356/7  v Andhra 332/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546897.html?CMP=OTC-RSS",
       "teamAName": "Uttarakhand",
       "teamBName": "Andhra",
       "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": true
+    },
+    {
+      "title": "Vidarbha 369/7  v Bihar 202/10 *",
+      "desc": "Vidarbha 369/7  v Bihar 202/10 *",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546896.html?CMP=OTC-RSS",
+      "teamAName": "Vidarbha",
+      "teamBName": "Bihar",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": true
+    },
+    {
+      "title": "Gujarat 346/9  v Mumbai 211/10 *",
+      "desc": "Gujarat 346/9  v Mumbai 211/10 *",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546901.html?CMP=OTC-RSS",
+      "teamAName": "Gujarat",
+      "teamBName": "Mumbai",
+      "teamAId": "GUJ",
+      "teamBId": "MUM",
+      "isTest": false,
+      "isLive": true
+    },
+    {
+      "title": "Hyderabad (India) 180 * v Jharkhand 388/10",
+      "desc": "Hyderabad (India) 180 * v Jharkhand 388/10",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546900.html?CMP=OTC-RSS",
+      "teamAName": "Hyderabad (India)",
+      "teamBName": "Jharkhand",
+      "teamAId": "IND",
       "teamBId": null,
       "isTest": false,
       "isLive": true
