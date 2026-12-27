@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:07:48.822Z",
+  "updatedAt": "2026-12-27T10:58:31.480Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 247/10  v England 106/4 *",
-      "desc": "South Africa 247/10  v England 106/4 *",
+      "title": "South Africa 247/10  v England 116/4 *",
+      "desc": "South Africa 247/10  v England 116/4 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -36,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "Karnataka 163/4 * v Uttar Pradesh 263/10",
-      "desc": "Karnataka 163/4 * v Uttar Pradesh 263/10",
+      "title": "Karnataka 218/4 * v Uttar Pradesh 263/10",
+      "desc": "Karnataka 218/4 * v Uttar Pradesh 263/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1546910.html?CMP=OTC-RSS",
       "teamAName": "Karnataka",
       "teamBName": "Uttar Pradesh",
@@ -58,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Puducherry 184/5 * v Assam 240/10",
-      "desc": "Puducherry 184/5 * v Assam 240/10",
+      "title": "Puducherry 243/5 * v Assam 240/10",
+      "desc": "Puducherry 243/5 * v Assam 240/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1546907.html?CMP=OTC-RSS",
       "teamAName": "Puducherry",
       "teamBName": "Assam",
@@ -69,8 +69,8 @@
       "isLive": true
     },
     {
-      "title": "Tripura 240/9  v Bengal 143/5 *",
-      "desc": "Tripura 240/9  v Bengal 143/5 *",
+      "title": "Tripura 240/9  v Bengal 205/6 *",
+      "desc": "Tripura 240/9  v Bengal 205/6 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546909.html?CMP=OTC-RSS",
       "teamAName": "Tripura",
       "teamBName": "Bengal",
@@ -102,8 +102,8 @@
       "isLive": true
     },
     {
-      "title": "Railways 191/2 * v Madhya Pradesh 323/6",
-      "desc": "Railways 191/2 * v Madhya Pradesh 323/6",
+      "title": "Railways 265/5 * v Madhya Pradesh 323/6",
+      "desc": "Railways 265/5 * v Madhya Pradesh 323/6",
       "link": "http://www.cricinfo.com/ci/engine/match/1546898.html?CMP=OTC-RSS",
       "teamAName": "Railways",
       "teamBName": "Madhya Pradesh",
@@ -124,8 +124,8 @@
       "isLive": true
     },
     {
-      "title": "Uttarakhand 356/7  v Andhra 111/3 *",
-      "desc": "Uttarakhand 356/7  v Andhra 111/3 *",
+      "title": "Uttarakhand 356/7  v Andhra 263/6 *",
+      "desc": "Uttarakhand 356/7  v Andhra 263/6 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1546897.html?CMP=OTC-RSS",
       "teamAName": "Uttarakhand",
       "teamBName": "Andhra",
