@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-28T01:55:07.589Z",
+  "updatedAt": "2026-12-28T09:16:28.040Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia 228/10  v New Zealand 174/5 *",
-      "desc": "Australia 228/10  v New Zealand 174/5 *",
+      "title": "Australia 228/10  v New Zealand 346/7 *",
+      "desc": "Australia 228/10  v New Zealand 346/7 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 83/2 &  247/10 * v England 267/10",
-      "desc": "South Africa 83/2 &  247/10 * v England 267/10",
+      "title": "South Africa 247/10 &  167/2 * v England 267/10",
+      "desc": "South Africa 247/10 &  167/2 * v England 267/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "Burgher Recreation Club 142/10  v Badureliya Sports Club 77/6 *",
-      "desc": "Burgher Recreation Club 142/10  v Badureliya Sports Club 77/6 *",
+      "title": "Burgher Recreation Club 48/1 &  142/10 * v Badureliya Sports Club 179/10",
+      "desc": "Burgher Recreation Club 48/1 &  142/10 * v Badureliya Sports Club 179/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1560165.html?CMP=OTC-RSS",
       "teamAName": "Burgher Recreation Club",
       "teamBName": "Badureliya Sports Club",
@@ -36,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "Colts Cricket Club v Kurunegala Youth Cricket Club 286/9 *",
-      "desc": "Colts Cricket Club v Kurunegala Youth Cricket Club 286/9 *",
+      "title": "Colts Cricket Club 217/4 * v Kurunegala Youth Cricket Club 292/10",
+      "desc": "Colts Cricket Club 217/4 * v Kurunegala Youth Cricket Club 292/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1560164.html?CMP=OTC-RSS",
       "teamAName": "Colts Cricket Club",
       "teamBName": "Kurunegala Youth Cricket Club",
@@ -47,8 +47,8 @@
       "isLive": true
     },
     {
-      "title": "Police Sports Club v Nugegoda Sports Welfare Club 270/6 *",
-      "desc": "Police Sports Club v Nugegoda Sports Welfare Club 270/6 *",
+      "title": "Police Sports Club 35 * v Nugegoda Sports Welfare Club 428/10",
+      "desc": "Police Sports Club 35 * v Nugegoda Sports Welfare Club 428/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1560166.html?CMP=OTC-RSS",
       "teamAName": "Police Sports Club",
       "teamBName": "Nugegoda Sports Welfare Club",
@@ -58,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Colombo Cricket Club v Sinhalese Sports Club 243/7 *",
-      "desc": "Colombo Cricket Club v Sinhalese Sports Club 243/7 *",
+      "title": "Colombo Cricket Club 209/1 * v Sinhalese Sports Club 280/10",
+      "desc": "Colombo Cricket Club 209/1 * v Sinhalese Sports Club 280/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1560169.html?CMP=OTC-RSS",
       "teamAName": "Colombo Cricket Club",
       "teamBName": "Sinhalese Sports Club",
@@ -69,8 +69,8 @@
       "isLive": true
     },
     {
-      "title": "Panadura Sports Club v Ace Capital Cricket Club 241/8 *",
-      "desc": "Panadura Sports Club v Ace Capital Cricket Club 241/8 *",
+      "title": "Panadura Sports Club 84/3 * v Ace Capital Cricket Club 336/10",
+      "desc": "Panadura Sports Club 84/3 * v Ace Capital Cricket Club 336/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1560167.html?CMP=OTC-RSS",
       "teamAName": "Panadura Sports Club",
       "teamBName": "Ace Capital Cricket Club",
@@ -80,8 +80,8 @@
       "isLive": true
     },
     {
-      "title": "Tamil Union Cricket and Athletic Club 103/10  v Bloomfield Cricket and Athletic Club 159/4 *",
-      "desc": "Tamil Union Cricket and Athletic Club 103/10  v Bloomfield Cricket and Athletic Club 159/4 *",
+      "title": "Tamil Union Cricket and Athletic Club 103/10  v Bloomfield Cricket and Athletic Club 407/9 *",
+      "desc": "Tamil Union Cricket and Athletic Club 103/10  v Bloomfield Cricket and Athletic Club 407/9 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560168.html?CMP=OTC-RSS",
       "teamAName": "Tamil Union Cricket and Athletic Club",
       "teamBName": "Bloomfield Cricket and Athletic Club",
@@ -91,37 +91,37 @@
       "isLive": true
     },
     {
-      "title": "Madhesh Province v Tribhuwan Army Club",
-      "desc": "Madhesh Province v Tribhuwan Army Club",
+      "title": "Madhesh Province 16/2 * v Tribhuwan Army Club 241/10",
+      "desc": "Madhesh Province 16/2 * v Tribhuwan Army Club 241/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1568178.html?CMP=OTC-RSS",
       "teamAName": "Madhesh Province",
       "teamBName": "Tribhuwan Army Club",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Nepal APF Club v Sudur Paschim Province",
-      "desc": "Nepal APF Club v Sudur Paschim Province",
+      "title": "Nepal APF Club 159/10  v Sudur Paschim Province 4 *",
+      "desc": "Nepal APF Club 159/10  v Sudur Paschim Province 4 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1568179.html?CMP=OTC-RSS",
       "teamAName": "Nepal APF Club",
       "teamBName": "Sudur Paschim Province",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Brisbane Heat v Adelaide Strikers",
-      "desc": "Brisbane Heat v Adelaide Strikers",
+      "title": "Brisbane Heat 108/3 * v Adelaide Strikers",
+      "desc": "Brisbane Heat 108/3 * v Adelaide Strikers",
       "link": "http://www.cricinfo.com/ci/engine/match/1545512.html?CMP=OTC-RSS",
       "teamAName": "Brisbane Heat",
       "teamBName": "Adelaide Strikers",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
       "title": "Chennai Singams v Falcon Risers Hyderabad",
