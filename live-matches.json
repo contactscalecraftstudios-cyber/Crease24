@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-28T20:14:47.120Z",
+  "updatedAt": "2026-12-29T03:07:25.774Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia 228/10  v New Zealand 346/7 *",
-      "desc": "Australia 228/10  v New Zealand 346/7 *",
+      "title": "Australia 120/3 &  228/10 * v New Zealand 374/10",
+      "desc": "Australia 120/3 &  228/10 * v New Zealand 374/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "Burgher Recreation Club 111/4 &  142/10 * v Badureliya Sports Club 179/10",
-      "desc": "Burgher Recreation Club 111/4 &  142/10 * v Badureliya Sports Club 179/10",
+      "title": "Burgher Recreation Club 142/10 &  111/4 * v Badureliya Sports Club 179/10",
+      "desc": "Burgher Recreation Club 142/10 &  111/4 * v Badureliya Sports Club 179/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1560165.html?CMP=OTC-RSS",
       "teamAName": "Burgher Recreation Club",
       "teamBName": "Badureliya Sports Club",
@@ -113,22 +113,22 @@
       "isLive": true
     },
     {
-      "title": "Srinagar Ke Veer 106/10  v Tiigers Of Kolkata 101/8 *",
-      "desc": "Srinagar Ke Veer 106/10  v Tiigers Of Kolkata 101/8 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1564807.html?CMP=OTC-RSS",
-      "teamAName": "Srinagar Ke Veer",
-      "teamBName": "Tiigers Of Kolkata",
-      "teamAId": null,
-      "teamBId": "KOL",
-      "isTest": false,
-      "isLive": true
-    },
-    {
       "title": "Assam v Bengal",
       "desc": "Assam v Bengal",
       "link": "http://www.cricinfo.com/ci/engine/match/1546925.html?CMP=OTC-RSS",
       "teamAName": "Assam",
       "teamBName": "Bengal",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Karnataka v Odisha",
+      "desc": "Karnataka v Odisha",
+      "link": "http://www.cricinfo.com/ci/engine/match/1546926.html?CMP=OTC-RSS",
+      "teamAName": "Karnataka",
+      "teamBName": "Odisha",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
