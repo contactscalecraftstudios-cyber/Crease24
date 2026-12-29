@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-29T11:28:06.296Z",
+  "updatedAt": "2026-12-29T19:00:39.978Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia 233/4 &  228/10 * v New Zealand 374/10",
-      "desc": "Australia 233/4 &  228/10 * v New Zealand 374/10",
+      "title": "Australia 228/10 &  233/4 * v New Zealand 374/10",
+      "desc": "Australia 228/10 &  233/4 * v New Zealand 374/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "South Africa 247/10 &  428/10  v England 97/5 &  267/10 *",
-      "desc": "South Africa 247/10 &  428/10  v England 97/5 &  267/10 *",
+      "title": "South Africa 428/10 &  247/10  v England 267/10 &  217/10 *",
+      "desc": "South Africa 428/10 &  247/10  v England 267/10 &  217/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
       "teamAName": "South Africa",
       "teamBName": "England",
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "Burgher Recreation Club 369/7 &  142/10  v Badureliya Sports Club 10 &  179/10 *",
-      "desc": "Burgher Recreation Club 369/7 &  142/10  v Badureliya Sports Club 10 &  179/10 *",
+      "title": "Burgher Recreation Club 369/7 &  142/10  v Badureliya Sports Club 49 &  179/10 *",
+      "desc": "Burgher Recreation Club 369/7 &  142/10  v Badureliya Sports Club 49 &  179/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560165.html?CMP=OTC-RSS",
       "teamAName": "Burgher Recreation Club",
       "teamBName": "Badureliya Sports Club",
@@ -36,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 292/10 &  169/5 *",
-      "desc": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 292/10 &  169/5 *",
+      "title": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 292/10 &  187/6 *",
+      "desc": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 292/10 &  187/6 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560164.html?CMP=OTC-RSS",
       "teamAName": "Colts Cricket Club",
       "teamBName": "Kurunegala Youth Cricket Club",
@@ -47,8 +47,8 @@
       "isLive": true
     },
     {
-      "title": "Police Sports Club 35/3 &  176/10 * v Nugegoda Sports Welfare Club 428/10 &  193/6",
-      "desc": "Police Sports Club 35/3 &  176/10 * v Nugegoda Sports Welfare Club 428/10 &  193/6",
+      "title": "Police Sports Club 176/10 &  47/3 * v Nugegoda Sports Welfare Club 428/10 &  193/6",
+      "desc": "Police Sports Club 176/10 &  47/3 * v Nugegoda Sports Welfare Club 428/10 &  193/6",
       "link": "http://www.cricinfo.com/ci/engine/match/1560166.html?CMP=OTC-RSS",
       "teamAName": "Police Sports Club",
       "teamBName": "Nugegoda Sports Welfare Club",
@@ -58,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 26/1 &  280/10 *",
-      "desc": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 26/1 &  280/10 *",
+      "title": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 280/10 &  50/1 *",
+      "desc": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 280/10 &  50/1 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560169.html?CMP=OTC-RSS",
       "teamAName": "Colombo Cricket Club",
       "teamBName": "Sinhalese Sports Club",
@@ -69,8 +69,8 @@
       "isLive": true
     },
     {
-      "title": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 336/10 &  219/6 *",
-      "desc": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 336/10 &  219/6 *",
+      "title": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 336/10 &  241/7 *",
+      "desc": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 336/10 &  241/7 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560167.html?CMP=OTC-RSS",
       "teamAName": "Panadura Sports Club",
       "teamBName": "Ace Capital Cricket Club",
@@ -80,19 +80,8 @@
       "isLive": true
     },
     {
-      "title": "Tamil Union Cricket and Athletic Club 103/10 &  204/10 * v Bloomfield Cricket and Athletic Club 446/10",
-      "desc": "Tamil Union Cricket and Athletic Club 103/10 &  204/10 * v Bloomfield Cricket and Athletic Club 446/10",
-      "link": "http://www.cricinfo.com/ci/engine/match/1560168.html?CMP=OTC-RSS",
-      "teamAName": "Tamil Union Cricket and Athletic Club",
-      "teamBName": "Bloomfield Cricket and Athletic Club",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Madhesh Province 150/10 &  109/7 * v Tribhuwan Army Club 241/10 &  197/10",
-      "desc": "Madhesh Province 150/10 &  109/7 * v Tribhuwan Army Club 241/10 &  197/10",
+      "title": "Madhesh Province 109/7 &  150/10 * v Tribhuwan Army Club 197/10 &  241/10",
+      "desc": "Madhesh Province 109/7 &  150/10 * v Tribhuwan Army Club 197/10 &  241/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1568178.html?CMP=OTC-RSS",
       "teamAName": "Madhesh Province",
       "teamBName": "Tribhuwan Army Club",
@@ -113,26 +102,37 @@
       "isLive": true
     },
     {
-      "title": "Assam 346/10 * v Bengal 452/7",
-      "desc": "Assam 346/10 * v Bengal 452/7",
-      "link": "http://www.cricinfo.com/ci/engine/match/1546925.html?CMP=OTC-RSS",
-      "teamAName": "Assam",
-      "teamBName": "Bengal",
-      "teamAId": null,
-      "teamBId": null,
+      "title": "Chennai Singams 118/7  v Majhi Mumbai 109/7 *",
+      "desc": "Chennai Singams 118/7  v Majhi Mumbai 109/7 *",
+      "link": "http://www.cricinfo.com/ci/engine/match/1564808.html?CMP=OTC-RSS",
+      "teamAName": "Chennai Singams",
+      "teamBName": "Majhi Mumbai",
+      "teamAId": "CHE",
+      "teamBId": "MUM",
       "isTest": false,
       "isLive": true
     },
     {
-      "title": "Karnataka 285/9  v Odisha 279/10 *",
-      "desc": "Karnataka 285/9  v Odisha 279/10 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1546926.html?CMP=OTC-RSS",
-      "teamAName": "Karnataka",
-      "teamBName": "Odisha",
+      "title": "South Africa Women 179/6  v India Women 102/6 *",
+      "desc": "South Africa Women 179/6  v India Women 102/6 *",
+      "link": "http://www.cricinfo.com/ci/engine/match/1548869.html?CMP=OTC-RSS",
+      "teamAName": "South Africa Women",
+      "teamBName": "India Women",
+      "teamAId": "SA",
+      "teamBId": "IND",
+      "isTest": false,
+      "isLive": true
+    },
+    {
+      "title": "Canterbury v Auckland",
+      "desc": "Canterbury v Auckland",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558095.html?CMP=OTC-RSS",
+      "teamAName": "Canterbury",
+      "teamBName": "Auckland",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": true
+      "isLive": false
     }
   ]
 }
