@@ -1,26 +1,15 @@
 {
-  "updatedAt": "2026-12-29T19:00:39.978Z",
+  "updatedAt": "2026-12-30T00:54:35.902Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia 228/10 &  233/4 * v New Zealand 374/10",
-      "desc": "Australia 228/10 &  233/4 * v New Zealand 374/10",
+      "title": "Australia 228/10 &  298/6 * v New Zealand 374/10",
+      "desc": "Australia 228/10 &  298/6 * v New Zealand 374/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
       "teamAId": "AUS",
       "teamBId": "NZ",
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "South Africa 428/10 &  247/10  v England 267/10 &  217/10 *",
-      "desc": "South Africa 428/10 &  247/10  v England 267/10 &  217/10 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1525672.html?CMP=OTC-RSS",
-      "teamAName": "South Africa",
-      "teamBName": "England",
-      "teamAId": "SA",
-      "teamBId": "ENG",
       "isTest": false,
       "isLive": true
     },
@@ -36,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 292/10 &  187/6 *",
-      "desc": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 292/10 &  187/6 *",
+      "title": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 187/6 &  292/10 *",
+      "desc": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 187/6 &  292/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560164.html?CMP=OTC-RSS",
       "teamAName": "Colts Cricket Club",
       "teamBName": "Kurunegala Youth Cricket Club",
@@ -58,8 +47,8 @@
       "isLive": true
     },
     {
-      "title": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 280/10 &  50/1 *",
-      "desc": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 280/10 &  50/1 *",
+      "title": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 50/1 &  280/10 *",
+      "desc": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 50/1 &  280/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560169.html?CMP=OTC-RSS",
       "teamAName": "Colombo Cricket Club",
       "teamBName": "Sinhalese Sports Club",
@@ -69,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 336/10 &  241/7 *",
-      "desc": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 336/10 &  241/7 *",
+      "title": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 241/7 &  336/10 *",
+      "desc": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 241/7 &  336/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560167.html?CMP=OTC-RSS",
       "teamAName": "Panadura Sports Club",
       "teamBName": "Ace Capital Cricket Club",
@@ -80,8 +69,8 @@
       "isLive": true
     },
     {
-      "title": "Madhesh Province 109/7 &  150/10 * v Tribhuwan Army Club 197/10 &  241/10",
-      "desc": "Madhesh Province 109/7 &  150/10 * v Tribhuwan Army Club 197/10 &  241/10",
+      "title": "Madhesh Province 150/10 &  109/7 * v Tribhuwan Army Club 197/10 &  241/10",
+      "desc": "Madhesh Province 150/10 &  109/7 * v Tribhuwan Army Club 197/10 &  241/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1568178.html?CMP=OTC-RSS",
       "teamAName": "Madhesh Province",
       "teamBName": "Tribhuwan Army Club",
@@ -91,8 +80,8 @@
       "isLive": true
     },
     {
-      "title": "Nepal APF Club 159/10 &  209/10 * v Sudur Paschim Province 141/10",
-      "desc": "Nepal APF Club 159/10 &  209/10 * v Sudur Paschim Province 141/10",
+      "title": "Nepal APF Club 209/10 &  159/10 * v Sudur Paschim Province 141/10",
+      "desc": "Nepal APF Club 209/10 &  159/10 * v Sudur Paschim Province 141/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1568179.html?CMP=OTC-RSS",
       "teamAName": "Nepal APF Club",
       "teamBName": "Sudur Paschim Province",
@@ -102,33 +91,44 @@
       "isLive": true
     },
     {
-      "title": "Chennai Singams 118/7  v Majhi Mumbai 109/7 *",
-      "desc": "Chennai Singams 118/7  v Majhi Mumbai 109/7 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1564808.html?CMP=OTC-RSS",
-      "teamAName": "Chennai Singams",
-      "teamBName": "Majhi Mumbai",
-      "teamAId": "CHE",
-      "teamBId": "MUM",
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "South Africa Women 179/6  v India Women 102/6 *",
-      "desc": "South Africa Women 179/6  v India Women 102/6 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1548869.html?CMP=OTC-RSS",
-      "teamAName": "South Africa Women",
-      "teamBName": "India Women",
-      "teamAId": "SA",
-      "teamBId": "IND",
-      "isTest": false,
-      "isLive": true
-    },
-    {
       "title": "Canterbury v Auckland",
       "desc": "Canterbury v Auckland",
       "link": "http://www.cricinfo.com/ci/engine/match/1558095.html?CMP=OTC-RSS",
       "teamAName": "Canterbury",
       "teamBName": "Auckland",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Otago v Wellington",
+      "desc": "Otago v Wellington",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558096.html?CMP=OTC-RSS",
+      "teamAName": "Otago",
+      "teamBName": "Wellington",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Northern Districts v Central Districts",
+      "desc": "Northern Districts v Central Districts",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558097.html?CMP=OTC-RSS",
+      "teamAName": "Northern Districts",
+      "teamBName": "Central Districts",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Perth Scorchers v Sydney Thunder",
+      "desc": "Perth Scorchers v Sydney Thunder",
+      "link": "http://www.cricinfo.com/ci/engine/match/1545514.html?CMP=OTC-RSS",
+      "teamAName": "Perth Scorchers",
+      "teamBName": "Sydney Thunder",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
