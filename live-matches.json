@@ -1,116 +1,17 @@
 {
-  "updatedAt": "2026-12-30T15:44:07.531Z",
+  "updatedAt": "2026-12-30T21:47:00.922Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Burgher Recreation Club 142/10 &  369/7  v Badureliya Sports Club 179/10 &  335/3 *",
-      "desc": "Burgher Recreation Club 142/10 &  369/7  v Badureliya Sports Club 179/10 &  335/3 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1560165.html?CMP=OTC-RSS",
-      "teamAName": "Burgher Recreation Club",
-      "teamBName": "Badureliya Sports Club",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Colts Cricket Club 470/10 &  116/1 * v Kurunegala Youth Cricket Club 293/10 &  292/10",
-      "desc": "Colts Cricket Club 470/10 &  116/1 * v Kurunegala Youth Cricket Club 293/10 &  292/10",
-      "link": "http://www.cricinfo.com/ci/engine/match/1560164.html?CMP=OTC-RSS",
-      "teamAName": "Colts Cricket Club",
-      "teamBName": "Kurunegala Youth Cricket Club",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Police Sports Club 227/10 &  176/10 * v Nugegoda Sports Welfare Club 428/10 &  193/6",
-      "desc": "Police Sports Club 227/10 &  176/10 * v Nugegoda Sports Welfare Club 428/10 &  193/6",
-      "link": "http://www.cricinfo.com/ci/engine/match/1560166.html?CMP=OTC-RSS",
-      "teamAName": "Police Sports Club",
-      "teamBName": "Nugegoda Sports Welfare Club",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 292/5 &  280/10 *",
-      "desc": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 292/5 &  280/10 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1560169.html?CMP=OTC-RSS",
-      "teamAName": "Colombo Cricket Club",
-      "teamBName": "Sinhalese Sports Club",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Panadura Sports Club 218/10 &  249/10 * v Ace Capital Cricket Club 280/10 &  336/10",
-      "desc": "Panadura Sports Club 218/10 &  249/10 * v Ace Capital Cricket Club 280/10 &  336/10",
-      "link": "http://www.cricinfo.com/ci/engine/match/1560167.html?CMP=OTC-RSS",
-      "teamAName": "Panadura Sports Club",
-      "teamBName": "Ace Capital Cricket Club",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Madhesh Province 150/10 &  170/10 * v Tribhuwan Army Club 241/10 &  197/10",
-      "desc": "Madhesh Province 150/10 &  170/10 * v Tribhuwan Army Club 241/10 &  197/10",
-      "link": "http://www.cricinfo.com/ci/engine/match/1568178.html?CMP=OTC-RSS",
-      "teamAName": "Madhesh Province",
-      "teamBName": "Tribhuwan Army Club",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Nepal APF Club 209/10 &  159/10  v Sudur Paschim Province 141/10 &  98/10 *",
-      "desc": "Nepal APF Club 209/10 &  159/10  v Sudur Paschim Province 141/10 &  98/10 *",
-      "link": "http://www.cricinfo.com/ci/engine/match/1568179.html?CMP=OTC-RSS",
-      "teamAName": "Nepal APF Club",
-      "teamBName": "Sudur Paschim Province",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Perth Scorchers 112/10 * v Sydney Thunder 195/7",
-      "desc": "Perth Scorchers 112/10 * v Sydney Thunder 195/7",
-      "link": "http://www.cricinfo.com/ci/engine/match/1545514.html?CMP=OTC-RSS",
-      "teamAName": "Perth Scorchers",
-      "teamBName": "Sydney Thunder",
-      "teamAId": null,
-      "teamBId": null,
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "Falcon Risers Hyderabad 135/5 * v Tiigers Of Kolkata 126/7",
-      "desc": "Falcon Risers Hyderabad 135/5 * v Tiigers Of Kolkata 126/7",
-      "link": "http://www.cricinfo.com/ci/engine/match/1564809.html?CMP=OTC-RSS",
-      "teamAName": "Falcon Risers Hyderabad",
-      "teamBName": "Tiigers Of Kolkata",
-      "teamAId": "HYD",
-      "teamBId": "KOL",
-      "isTest": false,
-      "isLive": true
-    },
-    {
-      "title": "South Africa Women v India Women",
-      "desc": "South Africa Women v India Women",
+      "title": "South Africa Women 136/3 * v India Women 134/7",
+      "desc": "South Africa Women 136/3 * v India Women 134/7",
       "link": "http://www.cricinfo.com/ci/engine/match/1548870.html?CMP=OTC-RSS",
       "teamAName": "South Africa Women",
       "teamBName": "India Women",
       "teamAId": "SA",
       "teamBId": "IND",
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
       "title": "Adelaide Strikers v Melbourne Stars",
