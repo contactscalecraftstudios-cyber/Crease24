@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-30T00:54:35.902Z",
+  "updatedAt": "2026-12-30T07:34:57.037Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Australia 228/10 &  298/6 * v New Zealand 374/10",
-      "desc": "Australia 228/10 &  298/6 * v New Zealand 374/10",
+      "title": "Australia 346/10 &  228/10  v New Zealand 27/1 &  374/10 *",
+      "desc": "Australia 346/10 &  228/10  v New Zealand 27/1 &  374/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1528713.html?CMP=OTC-RSS",
       "teamAName": "Australia",
       "teamBName": "New Zealand",
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "Burgher Recreation Club 369/7 &  142/10  v Badureliya Sports Club 49 &  179/10 *",
-      "desc": "Burgher Recreation Club 369/7 &  142/10  v Badureliya Sports Club 49 &  179/10 *",
+      "title": "Burgher Recreation Club 142/10 &  369/7  v Badureliya Sports Club 179/10 &  153/1 *",
+      "desc": "Burgher Recreation Club 142/10 &  369/7  v Badureliya Sports Club 179/10 &  153/1 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560165.html?CMP=OTC-RSS",
       "teamAName": "Burgher Recreation Club",
       "teamBName": "Badureliya Sports Club",
@@ -25,8 +25,8 @@
       "isLive": true
     },
     {
-      "title": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 187/6 &  292/10 *",
-      "desc": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 187/6 &  292/10 *",
+      "title": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 292/10 &  285/9 *",
+      "desc": "Colts Cricket Club 470/10  v Kurunegala Youth Cricket Club 292/10 &  285/9 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560164.html?CMP=OTC-RSS",
       "teamAName": "Colts Cricket Club",
       "teamBName": "Kurunegala Youth Cricket Club",
@@ -36,8 +36,8 @@
       "isLive": true
     },
     {
-      "title": "Police Sports Club 176/10 &  47/3 * v Nugegoda Sports Welfare Club 428/10 &  193/6",
-      "desc": "Police Sports Club 176/10 &  47/3 * v Nugegoda Sports Welfare Club 428/10 &  193/6",
+      "title": "Police Sports Club 176/10 &  176/6 * v Nugegoda Sports Welfare Club 193/6 &  428/10",
+      "desc": "Police Sports Club 176/10 &  176/6 * v Nugegoda Sports Welfare Club 193/6 &  428/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1560166.html?CMP=OTC-RSS",
       "teamAName": "Police Sports Club",
       "teamBName": "Nugegoda Sports Welfare Club",
@@ -47,8 +47,8 @@
       "isLive": true
     },
     {
-      "title": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 50/1 &  280/10 *",
-      "desc": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 50/1 &  280/10 *",
+      "title": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 280/10 &  156/3 *",
+      "desc": "Colombo Cricket Club 609/5  v Sinhalese Sports Club 280/10 &  156/3 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1560169.html?CMP=OTC-RSS",
       "teamAName": "Colombo Cricket Club",
       "teamBName": "Sinhalese Sports Club",
@@ -58,8 +58,8 @@
       "isLive": true
     },
     {
-      "title": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 241/7 &  336/10 *",
-      "desc": "Panadura Sports Club 218/10  v Ace Capital Cricket Club 241/7 &  336/10 *",
+      "title": "Panadura Sports Club 218/10 &  74/2 * v Ace Capital Cricket Club 280/10 &  336/10",
+      "desc": "Panadura Sports Club 218/10 &  74/2 * v Ace Capital Cricket Club 280/10 &  336/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1560167.html?CMP=OTC-RSS",
       "teamAName": "Panadura Sports Club",
       "teamBName": "Ace Capital Cricket Club",
@@ -69,8 +69,8 @@
       "isLive": true
     },
     {
-      "title": "Madhesh Province 150/10 &  109/7 * v Tribhuwan Army Club 197/10 &  241/10",
-      "desc": "Madhesh Province 150/10 &  109/7 * v Tribhuwan Army Club 197/10 &  241/10",
+      "title": "Madhesh Province 170/10 &  150/10 * v Tribhuwan Army Club 197/10 &  241/10",
+      "desc": "Madhesh Province 170/10 &  150/10 * v Tribhuwan Army Club 197/10 &  241/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1568178.html?CMP=OTC-RSS",
       "teamAName": "Madhesh Province",
       "teamBName": "Tribhuwan Army Club",
@@ -80,8 +80,8 @@
       "isLive": true
     },
     {
-      "title": "Nepal APF Club 209/10 &  159/10 * v Sudur Paschim Province 141/10",
-      "desc": "Nepal APF Club 209/10 &  159/10 * v Sudur Paschim Province 141/10",
+      "title": "Nepal APF Club 159/10 &  209/10  v Sudur Paschim Province 98/10 &  141/10 *",
+      "desc": "Nepal APF Club 159/10 &  209/10  v Sudur Paschim Province 98/10 &  141/10 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1568179.html?CMP=OTC-RSS",
       "teamAName": "Nepal APF Club",
       "teamBName": "Sudur Paschim Province",
@@ -91,37 +91,37 @@
       "isLive": true
     },
     {
-      "title": "Canterbury v Auckland",
-      "desc": "Canterbury v Auckland",
+      "title": "Canterbury 189/4 * v Auckland 188/7",
+      "desc": "Canterbury 189/4 * v Auckland 188/7",
       "link": "http://www.cricinfo.com/ci/engine/match/1558095.html?CMP=OTC-RSS",
       "teamAName": "Canterbury",
       "teamBName": "Auckland",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Otago v Wellington",
-      "desc": "Otago v Wellington",
+      "title": "Otago 156/9  v Wellington 158/5 *",
+      "desc": "Otago 156/9  v Wellington 158/5 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1558096.html?CMP=OTC-RSS",
       "teamAName": "Otago",
       "teamBName": "Wellington",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Northern Districts v Central Districts",
-      "desc": "Northern Districts v Central Districts",
+      "title": "Northern Districts 124/6 * v Central Districts 224/2",
+      "desc": "Northern Districts 124/6 * v Central Districts 224/2",
       "link": "http://www.cricinfo.com/ci/engine/match/1558097.html?CMP=OTC-RSS",
       "teamAName": "Northern Districts",
       "teamBName": "Central Districts",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
       "title": "Perth Scorchers v Sydney Thunder",
