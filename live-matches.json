@@ -1,17 +1,28 @@
 {
-  "updatedAt": "2026-12-31T09:42:25.572Z",
+  "updatedAt": "2026-12-31T17:41:18.059Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Adelaide Strikers 166/4 * v Melbourne Stars",
-      "desc": "Adelaide Strikers 166/4 * v Melbourne Stars",
-      "link": "http://www.cricinfo.com/ci/engine/match/1545515.html?CMP=OTC-RSS",
-      "teamAName": "Adelaide Strikers",
-      "teamBName": "Melbourne Stars",
+      "title": "Melbourne Renegades v Sydney Sixers",
+      "desc": "Melbourne Renegades v Sydney Sixers",
+      "link": "http://www.cricinfo.com/ci/engine/match/1545516.html?CMP=OTC-RSS",
+      "teamAName": "Melbourne Renegades",
+      "teamBName": "Sydney Sixers",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": true
+      "isLive": false
+    },
+    {
+      "title": "Brisbane Heat v Hobart Hurricanes",
+      "desc": "Brisbane Heat v Hobart Hurricanes",
+      "link": "http://www.cricinfo.com/ci/engine/match/1545517.html?CMP=OTC-RSS",
+      "teamAName": "Brisbane Heat",
+      "teamBName": "Hobart Hurricanes",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
     }
   ]
 }
