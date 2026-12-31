@@ -1,7 +1,29 @@
 {
-  "updatedAt": "2026-12-31T17:41:18.059Z",
+  "updatedAt": "2026-12-31T23:05:02.383Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
+    {
+      "title": "Madhesh Province v Nepal Police Club",
+      "desc": "Madhesh Province v Nepal Police Club",
+      "link": "http://www.cricinfo.com/ci/engine/match/1568180.html?CMP=OTC-RSS",
+      "teamAName": "Madhesh Province",
+      "teamBName": "Nepal Police Club",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Lumbini Province v Nepal APF Club",
+      "desc": "Lumbini Province v Nepal APF Club",
+      "link": "http://www.cricinfo.com/ci/engine/match/1568181.html?CMP=OTC-RSS",
+      "teamAName": "Lumbini Province",
+      "teamBName": "Nepal APF Club",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
     {
       "title": "Melbourne Renegades v Sydney Sixers",
       "desc": "Melbourne Renegades v Sydney Sixers",
