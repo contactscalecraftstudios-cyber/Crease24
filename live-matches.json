@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-31T02:06:56.437Z",
+  "updatedAt": "2026-12-31T09:42:25.572Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Adelaide Strikers v Melbourne Stars",
-      "desc": "Adelaide Strikers v Melbourne Stars",
+      "title": "Adelaide Strikers 166/4 * v Melbourne Stars",
+      "desc": "Adelaide Strikers 166/4 * v Melbourne Stars",
       "link": "http://www.cricinfo.com/ci/engine/match/1545515.html?CMP=OTC-RSS",
       "teamAName": "Adelaide Strikers",
       "teamBName": "Melbourne Stars",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     }
   ]
 }
