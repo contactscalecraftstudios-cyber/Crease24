@@ -1,46 +1,79 @@
 {
-  "updatedAt": "2027-01-01T03:54:08.397Z",
+  "updatedAt": "2027-01-01T12:06:21.492Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Madhesh Province v Nepal Police Club",
-      "desc": "Madhesh Province v Nepal Police Club",
+      "title": "Madhesh Province v Nepal Police Club 233/3 *",
+      "desc": "Madhesh Province v Nepal Police Club 233/3 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1568180.html?CMP=OTC-RSS",
       "teamAName": "Madhesh Province",
       "teamBName": "Nepal Police Club",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Lumbini Province v Nepal APF Club",
-      "desc": "Lumbini Province v Nepal APF Club",
+      "title": "Lumbini Province 83/10  v Nepal APF Club 42/1 *",
+      "desc": "Lumbini Province 83/10  v Nepal APF Club 42/1 *",
       "link": "http://www.cricinfo.com/ci/engine/match/1568181.html?CMP=OTC-RSS",
       "teamAName": "Lumbini Province",
       "teamBName": "Nepal APF Club",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Melbourne Renegades v Sydney Sixers",
-      "desc": "Melbourne Renegades v Sydney Sixers",
+      "title": "Melbourne Renegades 163/9 * v Sydney Sixers 164/5",
+      "desc": "Melbourne Renegades 163/9 * v Sydney Sixers 164/5",
       "link": "http://www.cricinfo.com/ci/engine/match/1545516.html?CMP=OTC-RSS",
       "teamAName": "Melbourne Renegades",
       "teamBName": "Sydney Sixers",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Brisbane Heat v Hobart Hurricanes",
-      "desc": "Brisbane Heat v Hobart Hurricanes",
+      "title": "Brisbane Heat 159/2 * v Hobart Hurricanes 155/7",
+      "desc": "Brisbane Heat 159/2 * v Hobart Hurricanes 155/7",
       "link": "http://www.cricinfo.com/ci/engine/match/1545517.html?CMP=OTC-RSS",
       "teamAName": "Brisbane Heat",
       "teamBName": "Hobart Hurricanes",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": true
+    },
+    {
+      "title": "Central Districts v Canterbury",
+      "desc": "Central Districts v Canterbury",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558098.html?CMP=OTC-RSS",
+      "teamAName": "Central Districts",
+      "teamBName": "Canterbury",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Northern Districts v Auckland",
+      "desc": "Northern Districts v Auckland",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558099.html?CMP=OTC-RSS",
+      "teamAName": "Northern Districts",
+      "teamBName": "Auckland",
+      "teamAId": null,
+      "teamBId": null,
+      "isTest": false,
+      "isLive": false
+    },
+    {
+      "title": "Wellington v Otago",
+      "desc": "Wellington v Otago",
+      "link": "http://www.cricinfo.com/ci/engine/match/1558100.html?CMP=OTC-RSS",
+      "teamAName": "Wellington",
+      "teamBName": "Otago",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
