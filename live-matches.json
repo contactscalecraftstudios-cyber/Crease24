@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2027-01-02T01:25:49.900Z",
+  "updatedAt": "2027-01-02T08:05:22.064Z",
   "source": "ESPNcricinfo RSS",
   "matches": [
     {
-      "title": "Madhesh Province v Nepal Police Club 233/3 *",
-      "desc": "Madhesh Province v Nepal Police Club 233/3 *",
+      "title": "Madhesh Province 89/6 * v Nepal Police Club 317/8",
+      "desc": "Madhesh Province 89/6 * v Nepal Police Club 317/8",
       "link": "http://www.cricinfo.com/ci/engine/match/1568180.html?CMP=OTC-RSS",
       "teamAName": "Madhesh Province",
       "teamBName": "Nepal Police Club",
@@ -14,8 +14,8 @@
       "isLive": true
     },
     {
-      "title": "Lumbini Province 83/10  v Nepal APF Club 42/1 *",
-      "desc": "Lumbini Province 83/10  v Nepal APF Club 42/1 *",
+      "title": "Lumbini Province 5/1 &  83/10 * v Nepal APF Club 187/10",
+      "desc": "Lumbini Province 5/1 &  83/10 * v Nepal APF Club 187/10",
       "link": "http://www.cricinfo.com/ci/engine/match/1568181.html?CMP=OTC-RSS",
       "teamAName": "Lumbini Province",
       "teamBName": "Nepal APF Club",
@@ -36,37 +36,37 @@
       "isLive": false
     },
     {
-      "title": "Northern Districts v Auckland",
-      "desc": "Northern Districts v Auckland",
+      "title": "Northern Districts 184/6 * v Auckland 224/7",
+      "desc": "Northern Districts 184/6 * v Auckland 224/7",
       "link": "http://www.cricinfo.com/ci/engine/match/1558099.html?CMP=OTC-RSS",
       "teamAName": "Northern Districts",
       "teamBName": "Auckland",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Vidarbha v Chhattisgarh",
-      "desc": "Vidarbha v Chhattisgarh",
+      "title": "Vidarbha 46/1 * v Chhattisgarh 260/9",
+      "desc": "Vidarbha 46/1 * v Chhattisgarh 260/9",
       "link": "http://www.cricinfo.com/ci/engine/match/1546928.html?CMP=OTC-RSS",
       "teamAName": "Vidarbha",
       "teamBName": "Chhattisgarh",
       "teamAId": null,
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
-      "title": "Mumbai v Uttar Pradesh",
-      "desc": "Mumbai v Uttar Pradesh",
+      "title": "Mumbai 75/1 * v Uttar Pradesh 327/8",
+      "desc": "Mumbai 75/1 * v Uttar Pradesh 327/8",
       "link": "http://www.cricinfo.com/ci/engine/match/1546929.html?CMP=OTC-RSS",
       "teamAName": "Mumbai",
       "teamBName": "Uttar Pradesh",
       "teamAId": "MUM",
       "teamBId": null,
       "isTest": false,
-      "isLive": false
+      "isLive": true
     },
     {
       "title": "Wellington v Otago",
